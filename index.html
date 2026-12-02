@@ -1163,7 +1163,7 @@
 
   /* ── Optional habit cards (Meditation) ── */
   .optional-card {
-    background: var(--card-bg);
+    background: var(--card); /* was var(--card-bg), which doesn't exist */
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 14px 16px;
@@ -1202,6 +1202,96 @@
   }
   .opt-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .optional-card.done .opt-desc { color: #3a5200; }
+
+  /* ── Daily swap ──
+     Once per day you can skip one of the 5 daily habits and do a
+     written-in replacement instead. Purple = swap-related UI. */
+
+  /* Full-width button under the week banner */
+  .swap-btn {
+    width: 100%;
+    background: #1a1530;
+    border: 1px solid #a78bfa;
+    color: #a78bfa;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .swap-btn:focus { outline: none; }
+  .swap-btn.cancel { background: transparent; border-color: #3d2f6b; color: #888; }
+  .swap-btn.used   { background: transparent; border-color: #2a2440; color: #5b5280; cursor: default; }
+
+  .swap-hint { font-size: 12px; color: #a78bfa; text-align: center; margin-top: -4px; }
+
+  /* Pick mode: eligible habits get a dashed purple outline, others dim */
+  .swap-pick { border: 1.5px dashed #a78bfa !important; background: #1a1530 !important; cursor: pointer; }
+  .swap-dim  { opacity: 0.3; }
+
+  /* Swapped habit: crossed-out original on top, replacement row attached below */
+  .swap-block { display: flex; flex-direction: column; }
+  .swap-skipped {
+    border-radius: 12px 12px 0 0 !important;
+    border-color: #3d2f6b !important;
+    border-bottom: none !important;
+    opacity: 0.55;
+    cursor: default;
+  }
+  .swap-skipped .habit-name { text-decoration: line-through; color: #888; }
+
+  .swap-row {
+    background: #1a1530;
+    border: 1px solid #3d2f6b;
+    border-radius: 0 0 12px 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .swap-row.locked { cursor: default; }
+  .swap-row.input-mode { border-color: #a78bfa; flex-direction: column; align-items: stretch; cursor: default; }
+  .swap-arrow  { color: #a78bfa; font-size: 16px; flex-shrink: 0; }
+  .swap-info   { flex: 1; min-width: 0; }
+  .swap-task   { font-size: 13px; font-weight: 500; color: #c4b5fd; overflow-wrap: anywhere; }
+  .swap-sub    { font-size: 11px; color: #8b7fc7; margin-top: 2px; }
+  .swap-row.done .swap-task { text-decoration: line-through; text-decoration-color: #5b5280; }
+
+  .swap-undo {
+    font-size: 10px; color: #a78bfa; border: 1px solid #3d2f6b; background: transparent;
+    border-radius: 20px; padding: 3px 10px; letter-spacing: 1px; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .swap-check {
+    width: 24px; height: 24px; border: 1.5px solid #a78bfa; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .swap-check svg { display: none; }
+  .swap-row.done .swap-check { background: #a78bfa; }
+  .swap-row.done .swap-check svg { display: block; }
+
+  /* Text entry for the replacement task */
+  .swap-input-label { font-size: 10px; color: #8b7fc7; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .swap-input-wrap  { display: flex; gap: 8px; }
+  .swap-input {
+    flex: 1; min-width: 0; background: var(--bg); border: 1px solid #a78bfa; border-radius: 8px;
+    padding: 9px 12px; color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 16px; /* 16px stops iOS from zooming in on focus */
+    outline: none; -webkit-appearance: none;
+  }
+  .swap-save {
+    background: #a78bfa; color: #1a1530; border: none; border-radius: 8px; padding: 0 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .swap-error { font-size: 12px; color: var(--fail-accent); margin-top: 6px; display: none; }
 
   /* Confetti particles ── */
   .confetti { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 100; overflow: hidden; }
@@ -1581,7 +1671,7 @@
         </label>
       </div>
       <!-- Start date sub-row — only visible when meditation is enabled -->
-      <div id="meditationDateRow" style="display:none;" class="srow" style="background:#0f0f0f;">
+      <div id="meditationDateRow" class="srow" style="display:none;background:#0f0f0f;">
         <div class="srow-icon" style="font-size:12px;">📅</div>
         <div class="srow-info">
           <div class="srow-label" style="font-size:12px;">Track from</div>
@@ -1693,7 +1783,11 @@ const BASE_DAYS = 75;
 /** localStorage key for all app data */
 const STORAGE_KEY = 'sweeps_v2';
 
-/** localStorage key for the admin (Owala) mode flag */
+/**
+ * LEGACY: localStorage key for the old hidden admin mode (triple-tap logo).
+ * Admin mode has been removed — its features are now regular features.
+ * Only read once by migrateLegacyModes() so former admins keep their setup.
+ */
 const ADMIN_KEY = 'sweeps_admin';
 
 /** How many hours back a user can edit without seeing the retro warning */
@@ -1717,10 +1811,6 @@ let currentDay = 1;
 /** Whether the celebration overlay has been shown for the current day already */
 let celebrationShownForDay = null;
 
-/** Triple-tap state for unlocking Owala/admin mode */
-let wTapCount = 0;
-let wTapTimer = null;
-
 
 // ════════════════════════════════════════════════════════
 // PERSISTENCE
@@ -1739,34 +1829,41 @@ function saveStore() {
 
 
 // ════════════════════════════════════════════════════════
-// ADMIN / OWALA MODE
-// Unlocked by triple-tapping the SWEEPS logo at the top.
-// Persists in localStorage so it survives app restarts.
+// ONE-TIME MIGRATION: ADMIN MODE → REGULAR FEATURES
+//
+// Admin mode used to unlock two things: forced Owala water bubbles
+// and per-day workout logging. Both are now regular features, so
+// admin mode is gone. This runs once per device (guarded by
+// cfg.workoutsMigrated) and NEVER rewrites any day/week data —
+// it only adds fields to cfg:
+//
+//   Former admins:
+//     - cfg.waterStyle = 'owala'  (they always saw bubbles)
+//     - no cutover — their per-day workout counts were already the source
+//
+//   Everyone else:
+//     - cfg.workoutCutoverDay = today's day number
+//       Weeks that STARTED before this day keep using the old weekly
+//       total (week_N). From this day on, workouts are logged per day.
+//       In the cutover week both are added together (old total covers
+//       the days before the update, per-day covers the rest).
 // ════════════════════════════════════════════════════════
 
-/** Returns true if Owala mode is currently enabled for this device */
-function isAdmin() {
-  return localStorage.getItem(ADMIN_KEY) === '1';
-}
+function migrateLegacyModes() {
+  if (!cfg || cfg.workoutsMigrated) return;
 
-/**
- * Called each time the W letter is tapped.
- * Counts 3 taps within 600ms to toggle admin mode.
- */
-function handleWTripleTap() {
-  wTapCount++;
-  clearTimeout(wTapTimer);
+  const wasAdmin = localStorage.getItem(ADMIN_KEY) === '1';
 
-  if (wTapCount >= 3) {
-    // Three taps detected — toggle admin mode
-    wTapCount = 0;
-    const current = localStorage.getItem(ADMIN_KEY) === '1';
-    localStorage.setItem(ADMIN_KEY, current ? '0' : '1');
-    render();
+  if (wasAdmin) {
+    cfg.waterStyle = 'owala';
   } else {
-    // Reset counter if next tap doesn't come within 600ms
-    wTapTimer = setTimeout(() => { wTapCount = 0; }, 600);
+    cfg.workoutCutoverDay = getTodayDayNum();
   }
+  cfg.workoutsMigrated = true;
+  saveStore();
+
+  // Only clear the old flag after the migration is safely saved
+  localStorage.removeItem(ADMIN_KEY);
 }
 
 
@@ -1876,37 +1973,56 @@ function setDayCheck(n, id, val) {
   saveStore();
 }
 
-/** Get total workouts logged for a week (used by non-admin users) */
-function getWeekWorkouts(w) { return data[`week_${w}`] || 0; }
-
-/** Set total workouts for a week (used by non-admin users) */
-function setWeekWorkouts(w, c) { data[`week_${w}`] = c; saveStore(); }
+// ── Workouts ──
+// Workouts are logged per day (data["day_N"].workoutCount).
+// For users who were in regular mode before the update, weeks that
+// started before cfg.workoutCutoverDay also include the old weekly
+// total (data["week_N"]). See migrateLegacyModes().
 
 /**
- * Admin-only: Count workouts for days from week start up to dayNum.
- * Each day stores workoutCount (number), defaulting to 0.
- * Shows only workouts logged on or before the viewed day — honest daily tracking.
+ * Old-style weekly total for week w, if it still applies.
+ * Returns 0 for former admins (no cutover) and for weeks that
+ * started on/after the cutover day.
  */
-function getWorkoutsUpToDay(dayNum) {
-  const weekStart = (getWeekNum(dayNum) - 1) * 7 + 1;
-  let count = 0;
-  for (let d = weekStart; d <= dayNum; d++) {
-    count += getDayChecks(d).workoutCount || 0;
-  }
-  return count;
+function getLegacyWeekWorkouts(w) {
+  const cutover = cfg && cfg.workoutCutoverDay;
+  if (!cutover) return 0;
+  const weekStart = (w - 1) * 7 + 1;
+  if (weekStart >= cutover) return 0;
+  return data[`week_${w}`] || 0;
+}
+
+/** Overwrite the old-style weekly total (only used when un-tapping into it) */
+function setLegacyWeekWorkouts(w, c) { data[`week_${w}`] = c; saveStore(); }
+
+/**
+ * Per-day workout count for day d. For pre-update regular users,
+ * any per-day counts before the cutover day are ignored (they'd be
+ * leftovers from briefly toggling the old admin mode).
+ */
+function getDayWorkouts(d) {
+  const cutover = cfg && cfg.workoutCutoverDay;
+  if (cutover && d < cutover) return 0;
+  return getDayChecks(d).workoutCount || 0;
 }
 
 /**
- * Admin-only: Count total workouts for an entire completed week.
- * Used in penalty calculation at week's end.
+ * Workouts for the week from its first day up to dayNum.
+ * Shows only workouts logged on or before the viewed day.
  */
-function getWeekWorkoutsAdmin(w) {
+function getWorkoutsUpToDay(dayNum) {
+  const w = getWeekNum(dayNum);
   const weekStart = (w - 1) * 7 + 1;
-  const weekEnd   = w * 7;
-  let count = 0;
-  for (let d = weekStart; d <= weekEnd; d++) {
-    count += getDayChecks(d).workoutCount || 0;
-  }
+  let count = getLegacyWeekWorkouts(w);
+  for (let d = weekStart; d <= dayNum; d++) count += getDayWorkouts(d);
+  return count;
+}
+
+/** Total workouts for the whole of week w (penalties, recaps, celebrations) */
+function getWeekWorkoutsTotal(w) {
+  const weekStart = (w - 1) * 7 + 1;
+  let count = getLegacyWeekWorkouts(w);
+  for (let d = weekStart; d <= w * 7; d++) count += getDayWorkouts(d);
   return count;
 }
 
@@ -1935,28 +2051,84 @@ function weekHasCheatDay(n) {
 
 
 // ════════════════════════════════════════════════════════
+// DAILY SWAP HELPERS
+// Once per day, one of the 5 daily habits can be skipped in
+// exchange for a written-in replacement task.
+//
+// Stored per day as:  data["day_N"].swap = { habit, task, done }
+//   habit — which daily habit was skipped ('stretch', 'water', ...)
+//   task  — the user's free-text replacement
+//   done  — whether the replacement has been checked off
+// Days without a `swap` field simply have no swap (safe default).
+// Swaps stack with the Eat cheat day.
+// ════════════════════════════════════════════════════════
+
+/** The daily habits that can be swapped (exercise is weekly; supplements/meditation don't count) */
+const SWAP_HABITS = ['stretch', 'water', 'eat', 'pages', 'steps'];
+
+/**
+ * Transient UI state for the swap flow (never saved).
+ *   day   — the day this state belongs to (reset when you navigate)
+ *   mode  — null, 'pick' (choosing a habit) or 'type' (typing the replacement)
+ *   habit — the habit chosen in 'pick' mode
+ */
+let swapUI = { day: null, mode: null, habit: null };
+
+/** Returns the swap object for day N, or null if none */
+function getSwap(n) {
+  const s = getDayChecks(n).swap;
+  return (s && s.habit) ? s : null;
+}
+
+/** True if habit `id` on day N was swapped AND the replacement was checked off */
+function isSwapDone(n, id) {
+  const s = getSwap(n);
+  return !!(s && s.habit === id && s.done);
+}
+
+/**
+ * True if habit `id` can be picked for a swap on day N:
+ * no swap used yet that day, the habit isn't already done,
+ * and Eat isn't already covered by a cheat day.
+ */
+function isSwapEligible(n, id) {
+  if (getSwap(n)) return false;
+  if (getDayChecks(n)[id]) return false;
+  if (id === 'eat' && isCheatDay(n)) return false;
+  return true;
+}
+
+/** Escape user-typed text before putting it into HTML */
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+
+// ════════════════════════════════════════════════════════
 // PENALTY & FAILURE LOGIC
 // ════════════════════════════════════════════════════════
 
 /**
  * A day is "failed" if ANY of the 5 daily habits were missed.
- * Exception: the Eat habit is forgiven on cheat days.
+ * Exceptions: the Eat habit is forgiven on cheat days, and a
+ * swapped habit counts as done once its replacement is checked off.
  */
 function isDayFailed(n) {
   const checks = getDayChecks(n);
-  return ['stretch', 'water', 'eat', 'pages', 'steps'].some(id => {
+  return SWAP_HABITS.some(id => {
     if (id === 'eat' && isCheatDay(n)) return false; // cheat day forgives eat
+    if (isSwapDone(n, id)) return false;              // completed swap covers it
     return !checks[id];
   });
 }
 
 /**
  * A week "fails" if the total workouts logged are below the goal.
- * Admin uses per-day workout data; non-admin uses week_N total.
  */
 function isWeekFailed(w) {
-  const total = isAdmin() ? getWeekWorkoutsAdmin(w) : getWeekWorkouts(w);
-  return total < cfg.goalWorkouts;
+  return getWeekWorkoutsTotal(w) < cfg.goalWorkouts;
 }
 
 /**
@@ -2003,21 +2175,18 @@ function isDayComplete(n) { return !isDayFailed(n); }
 function calcStreak(todayNum) {
   let streak = 0;
 
-  // Check today first — include it if all daily habits are done
-  // (workouts are not part of the daily streak calculation)
-  const todayChecks  = getDayChecks(todayNum);
-  const cheatToday   = isCheatDay(todayNum);
-  const todayDailyDone =
-    todayChecks.stretch &&
-    todayChecks.water   &&
-    (todayChecks.eat || cheatToday) &&
-    todayChecks.pages   &&
-    todayChecks.steps;
+  // Reset Streak sets cfg.streakResetDay — days before it don't count.
+  // Safe default: no reset → count from day 1 (original behavior).
+  const floor = (cfg && cfg.streakResetDay) || 1;
+  if (todayNum < floor) return 0;
 
-  if (todayDailyDone) streak++;
+  // Check today first — include it if all daily habits are done
+  // (workouts are not part of the daily streak calculation;
+  //  cheat days and completed swaps are handled inside isDayFullyDone)
+  if (isDayFullyDone(todayNum)) streak++;
 
   // Now count backwards through past days
-  for (let d = todayNum - 1; d >= 1; d--) {
+  for (let d = todayNum - 1; d >= floor; d--) {
     if (!isDayFailed(d)) {
       streak++;
     } else {
@@ -2042,13 +2211,16 @@ function isDayFullyDone(dayNum) {
   const checks     = getDayChecks(dayNum);
   const cheatToday = isCheatDay(dayNum);
 
+  // A habit counts as done if checked, or swapped with the replacement checked off
+  const ok = id => !!checks[id] || isSwapDone(dayNum, id);
+
   // Only check the 5 daily habits — workouts are weekly
-  return !!(
-    checks.stretch &&
-    checks.water   &&
-    (checks.eat || cheatToday) &&
-    checks.pages   &&
-    checks.steps
+  return (
+    ok('stretch') &&
+    ok('water')   &&
+    (ok('eat') || cheatToday) &&
+    ok('pages')   &&
+    ok('steps')
   );
 }
 
@@ -2068,6 +2240,7 @@ function startChallenge() {
     goalSteps:    parseInt(document.getElementById('goalSteps').value)    || 10000,
     goalPages:    parseInt(document.getElementById('goalPages').value)    || 10,
     goalWorkouts: parseInt(document.getElementById('goalWorkouts').value) || 4,
+    workoutsMigrated: true, // new challenges log workouts per day from the start
   };
 
   // Only wipe progress data on a brand-new challenge.
@@ -2273,7 +2446,11 @@ function setUnitsSetting(unit, silent = false) {
  * can fire again, and resets week celebration history.
  */
 function confirmResetStreak() {
-  if (!confirm('Reset your current streak? All other progress will be kept.')) return;
+  if (!confirm('Reset your current streak? It will count from today. All other progress will be kept.')) return;
+  // The streak is calculated from history, so "resetting" it means telling
+  // calcStreak to ignore days before today. Only this cfg field changes —
+  // no habit or workout data is touched.
+  cfg.streakResetDay = getTodayDayNum();
   // Clear week celebration history so they can fire again
   localStorage.removeItem(WEEK_CEL_KEY);
   celebrationShownForDay = -1;
@@ -2296,7 +2473,7 @@ function confirmResetChallenge() {
   cfg  = null;
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(WEEK_CEL_KEY);
-  localStorage.removeItem(ADMIN_KEY);
+  localStorage.removeItem(ADMIN_KEY); // legacy flag, harmless if already gone
   celebrationShownForDay = -1;
 
   closeSettings();
@@ -2328,6 +2505,12 @@ function showTracker() {
 
   // Start on today's day number, clamped to the total goal
   currentDay = Math.min(getTodayDayNum(), getTotalGoal(getTodayDayNum()));
+
+  // If today was already finished before the app opened, the celebration
+  // was already seen — don't replay it on every launch. It still fires
+  // the moment a day goes from incomplete to complete.
+  if (isDayFullyDone(getTodayDayNum())) celebrationShownForDay = getTodayDayNum();
+
   render();
 
   // Check for week celebration once on load — not on every tap
@@ -2342,6 +2525,9 @@ function showTracker() {
 // ════════════════════════════════════════════════════════
 
 function render() {
+  // Cancel any half-finished swap if we've navigated to a different day
+  if (swapUI.day !== currentDay) swapUI = { day: currentDay, mode: null, habit: null };
+
   const todayNum  = getTodayDayNum();
   const baseDays  = cfg.challengeDays || 75;
   const penalty   = calcPenaltyDays(todayNum);
@@ -2349,13 +2535,10 @@ function render() {
   const streak    = calcStreak(todayNum);
   const checks    = getDayChecks(currentDay);
   const weekNum   = getWeekNum(currentDay);
-  const workouts  = getWeekWorkouts(weekNum);
   const isFuture  = currentDay > todayNum;
   const isPenalty = isPenaltyDay(currentDay);
   const isPast    = currentDay < todayNum;
 
-  // Admin uses per-day workout count; non-admin uses week total
-  const exDone = (isAdmin() ? getWorkoutsUpToDay(currentDay) : workouts) >= cfg.goalWorkouts;
 
   // ── Subtitle (start date) ──
   document.getElementById('mainSubtitle').textContent =
@@ -2512,7 +2695,7 @@ function render() {
     for (let d = wStart; d <= wEnd; d++) {
       if (!isDayFailed(d)) completedDays++; else failedDays++;
     }
-    const wWorkouts  = isAdmin() ? getWeekWorkoutsAdmin(viewedWeek) : getWeekWorkouts(viewedWeek);
+    const wWorkouts  = getWeekWorkoutsTotal(viewedWeek);
     const wExerciseOk = wWorkouts >= cfg.goalWorkouts;
     const wPerfect    = completedDays === 7 && wExerciseOk;
 
@@ -2575,7 +2758,7 @@ function render() {
     daySquares += `<div class="${cls}">${letter}</div>`;
   }
 
-  const workoutCount     = isAdmin() ? getWeekWorkoutsAdmin(weekNum) : getWeekWorkouts(weekNum);
+  const workoutCount     = getWeekWorkoutsTotal(weekNum);
   const bannerBorderColor =
     weekNum < getWeekNum(todayNum) && isWeekFailed(weekNum) ? 'var(--fail-border)' :
     weekNum === getWeekNum(todayNum)                        ? '#c8f135' :
@@ -2608,18 +2791,24 @@ function render() {
     return;
   }
 
+  // ── Daily swap button (directly under the week banner) ──
+  if (!isFuture) renderSwapButton(container);
+
   // ── S — Stretch ──
-  container.appendChild(makeHabitCard(
+  const stretchCard = makeHabitCard(
     { id: 'stretch', letter: 'S', name: 'Stretch', desc: 'Once daily' },
     !!checks.stretch, isFuture
-  ));
+  );
+  container.appendChild(stretchCard);
+  applySwapState(stretchCard, { id: 'stretch', letter: 'S', name: 'Stretch', desc: 'Once daily' }, isFuture);
 
   // ── W — Water ──
   // Shows Owala bubble UI if cfg.waterStyle === 'owala', otherwise checkbox.
-  // Admin users also get Owala UI by default (isAdmin() overrides).
   // The owalaCount comes from cfg.owalaCount (set in Settings).
-  const useOwalaUI  = isAdmin() || cfg.waterStyle === 'owala';
+  const useOwalaUI  = cfg.waterStyle === 'owala';
   const OWALA_COUNT = useOwalaUI ? (cfg.owalaCount || 5) : 0;
+  let waterCard;     // whichever water card gets built — used for swap styling below
+  let waterDescText; // its subtitle, reused if water is swapped
 
   if (useOwalaUI) {
     const owalaFilled = getDayChecks(currentDay).owala || 0;
@@ -2650,6 +2839,8 @@ function render() {
       </div>
       <div class="owala-bubbles" id="OwalasBubbles"></div>`;
     container.appendChild(owalaCard);
+    waterCard     = owalaCard;
+    waterDescText = `${owalaFilled}/${OWALA_COUNT} Owalas · ${displayUnit}`;
 
     // Sync the boolean water check with owala completion
     if (!isFuture) setDayCheck(currentDay, 'water', allDone);
@@ -2687,7 +2878,10 @@ function render() {
       !!checks.water, isFuture
     );
     container.appendChild(regularCard);
+    waterCard     = regularCard;
+    waterDescText = waterDesc;
   }
+  applySwapState(waterCard, { id: 'water', letter: 'W', name: 'Water', desc: waterDescText }, isFuture);
 
   // Build diet label for the Eat card (safe defaults for users without dietType set)
   let eatDesc = cfg.dietType || 'Calorie deficit';
@@ -2756,9 +2950,10 @@ function render() {
       };
     }
   }
+  applySwapState(eatCard, { id: 'eat', letter: 'E', name: 'Eat', desc: eatDesc }, isFuture);
 
   // ── E — Exercise (weekly) ──
-  const workoutsToShow = isAdmin() ? getWorkoutsUpToDay(currentDay) : workouts;
+  const workoutsToShow = getWorkoutsUpToDay(currentDay);
   const exDoneDisplay  = workoutsToShow >= cfg.goalWorkouts;
 
   const exCard = document.createElement('div');
@@ -2785,26 +2980,34 @@ function render() {
 
     if (!isFuture) {
       dot.onclick = () => {
-        if (isAdmin()) {
-          // Admin: dots show cumulative weekly total up to currentDay.
-          // Tapping dot i means "I want the running total this week to be i".
-          // We store the delta on today's day so prior days are never touched.
-          const priorDaysTotal = getWorkoutsUpToDay(currentDay) - (getDayChecks(currentDay).workoutCount || 0);
-          const curTotal       = getWorkoutsUpToDay(currentDay);
-          const nextTotal      = i <= curTotal ? i - 1 : i;
-          // Today's count = desired weekly total minus what prior days already logged
-          const todayCount = Math.max(0, nextTotal - priorDaysTotal);
-          if (!data[`day_${currentDay}`]) data[`day_${currentDay}`] = {};
-          data[`day_${currentDay}`].workoutCount = todayCount;
-          saveStore();
-          if (nextTotal > curTotal) triggerCheckAnimation();
+        // Dots show the running weekly total up to the viewed day.
+        // Tapping dot i means "I want the running total to be i"
+        // (tapping a lit dot steps back to i - 1).
+        const curTotal  = getWorkoutsUpToDay(currentDay);
+        const nextTotal = i <= curTotal ? i - 1 : i;
+        const cutover   = cfg.workoutCutoverDay;
+
+        if (cutover && currentDay < cutover) {
+          // Viewing a day from before the update: that week's workouts live
+          // in the old weekly total, so edit that (same as the old behavior).
+          setLegacyWeekWorkouts(weekNum, nextTotal);
         } else {
-          // Non-admin: tap dot N to set workout count to N (tap again to reduce)
-          const cur  = getWeekWorkouts(weekNum);
-          const next = i <= cur ? i - 1 : i;
-          setWeekWorkouts(weekNum, next);
-          if (next > cur) triggerCheckAnimation();
+          // Store the change on the viewed day so other days are never touched.
+          const legacy  = getLegacyWeekWorkouts(weekNum);
+          const prior   = curTotal - getDayWorkouts(currentDay); // earlier days + old total
+          let dayCount  = nextTotal - prior;
+          // Un-tapping below what earlier days hold: if part of that is the
+          // old weekly total (cutover week only), take it from there.
+          if (dayCount < 0 && legacy > 0) {
+            setLegacyWeekWorkouts(weekNum, Math.max(0, legacy + dayCount));
+          }
+          dayCount = Math.max(0, dayCount);
+          if (!data[`day_${currentDay}`]) data[`day_${currentDay}`] = {};
+          data[`day_${currentDay}`].workoutCount = dayCount;
+          saveStore();
         }
+
+        if (nextTotal > curTotal) triggerCheckAnimation();
         render();
         checkForCelebration();
       };
@@ -2812,25 +3015,30 @@ function render() {
     document.getElementById('workoutDots').appendChild(dot);
   }
 
+  // During swap pick/type mode, Exercise can't be swapped — dim it
+  if (swapUI.mode) dimForSwap(exCard);
+
   // ── P — Pages ──
-  container.appendChild(makeHabitCard(
-    { id: 'pages', letter: 'P', name: 'Pages', desc: `${cfg.goalPages} pages / day` },
-    !!checks.pages, isFuture
-  ));
+  const pagesMeta = { id: 'pages', letter: 'P', name: 'Pages', desc: `${cfg.goalPages} pages / day` };
+  const pagesCard = makeHabitCard(pagesMeta, !!checks.pages, isFuture);
+  container.appendChild(pagesCard);
+  applySwapState(pagesCard, pagesMeta, isFuture);
 
   // ── S — Steps ──
-  container.appendChild(makeHabitCard(
-    { id: 'steps', letter: 'S', name: 'Steps', desc: `${cfg.goalSteps.toLocaleString()} steps / day` },
-    !!checks.steps, isFuture
-  ));
+  const stepsMeta = { id: 'steps', letter: 'S', name: 'Steps', desc: `${cfg.goalSteps.toLocaleString()} steps / day` };
+  const stepsCard = makeHabitCard(stepsMeta, !!checks.steps, isFuture);
+  container.appendChild(stepsCard);
+  applySwapState(stepsCard, stepsMeta, isFuture);
 
   // ── Supplements ──
   // Tracking-only: always visible, no Settings toggle, no penalty/streak effect
   // (intentionally excluded from isDayFailed / calcStreak / isDayFullyDone).
-  container.appendChild(makeHabitCard(
+  const suppCard = makeHabitCard(
     { id: 'supplements', letter: '✓', name: 'Supplements', desc: 'Daily dose' },
     !!checks.supplements, isFuture
-  ));
+  );
+  container.appendChild(suppCard);
+  if (swapUI.mode) dimForSwap(suppCard); // not swappable
 
   // ── Optional: Meditation ──
   // Only show if enabled AND current day is on/after the meditation start date
@@ -2860,6 +3068,7 @@ function render() {
       });
     }
     container.appendChild(medCard);
+    if (swapUI.mode) dimForSwap(medCard); // not swappable
   }
 
   // Check if today is fully done after rendering (catches edge cases)
@@ -2908,6 +3117,224 @@ function makeHabitCard(h, checked, isFuture) {
   }
 
   return card;
+}
+
+
+// ════════════════════════════════════════════════════════
+// DAILY SWAP UI
+// Flow: tap "Swap a habit" → eligible habits get a dashed purple
+// outline (pick mode) → tap one → a text box opens under it (type
+// mode) → Save → the habit is crossed out with the replacement
+// attached below it. The replacement has its own check circle; the
+// day only counts as complete once that's checked off.
+// ════════════════════════════════════════════════════════
+
+/** Small check-mark SVG reused by the swap row */
+const SWAP_CHECK_SVG = `<svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+  <path d="M1 5L4.5 8.5L11 1" stroke="#1a1530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+/**
+ * Render the full-width swap button (+ hint text in pick mode)
+ * at the top of the habits container, right under the week banner.
+ */
+function renderSwapButton(container) {
+  const swap = getSwap(currentDay);
+  const btn  = document.createElement('button');
+
+  if (swap) {
+    // Already used for this day — greyed out, not tappable
+    btn.className   = 'swap-btn used';
+    btn.textContent = currentDay === getTodayDayNum() ? 'SWAP USED TODAY' : 'SWAP USED';
+  } else if (!swapUI.mode && !SWAP_HABITS.some(id => isSwapEligible(currentDay, id))) {
+    // Every daily habit is already done/covered — nothing to swap, so grey it out
+    btn.className   = 'swap-btn used';
+    btn.textContent = 'NOTHING TO SWAP';
+  } else if (swapUI.mode) {
+    // Mid-flow — button becomes Cancel
+    btn.className   = 'swap-btn cancel';
+    btn.textContent = 'CANCEL';
+    btn.onclick = (e) => {
+      e.target.blur();
+      swapUI.mode  = null;
+      swapUI.habit = null;
+      render();
+    };
+  } else {
+    btn.className   = 'swap-btn';
+    btn.textContent = '⇄ SWAP A HABIT';
+    btn.onclick = (e) => {
+      e.target.blur();
+      swapUI.mode = 'pick';
+      render();
+    };
+  }
+  container.appendChild(btn);
+
+  if (swapUI.mode === 'pick') {
+    const hint = document.createElement('div');
+    hint.className   = 'swap-hint';
+    hint.textContent = 'Tap the habit you’re replacing';
+    container.appendChild(hint);
+  }
+}
+
+/**
+ * Dim a card and block all taps on it (including child buttons like
+ * Owala bubbles or the cheat-day pill) while the swap flow is active.
+ * A capture-phase listener on the card stops clicks before they reach children.
+ */
+function dimForSwap(card) {
+  card.onclick = null;
+  card.classList.add('swap-dim');
+  card.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); }, true);
+}
+
+/**
+ * Adjust a daily habit card for the swap feature, based on its state:
+ *  - this habit is swapped        → replace with crossed-out card + replacement row
+ *  - pick mode, habit eligible    → dashed purple outline; tap to choose it
+ *  - pick mode, not eligible      → dimmed and untappable
+ *  - type mode, chosen habit      → replace with crossed-out card + text box
+ *  - type mode, any other habit   → dimmed and untappable
+ * Otherwise the card is left exactly as built.
+ * @param {HTMLElement} card - the card already appended to the container
+ * @param {object} meta      - { id, letter, name, desc }
+ * @param {boolean} isFuture
+ */
+function applySwapState(card, meta, isFuture) {
+  if (!card) return;
+  const swap = getSwap(currentDay);
+
+  if (swap && swap.habit === meta.id) {
+    card.replaceWith(buildSwappedBlock(meta, swap, isFuture));
+    return;
+  }
+
+  if (swapUI.mode === 'pick') {
+    if (isSwapEligible(currentDay, meta.id)) {
+      card.onclick = null;
+      card.classList.add('swap-pick');
+      const desc = card.querySelector('.habit-desc');
+      if (desc) { desc.textContent = 'Tap to swap this'; desc.style.color = '#8b7fc7'; }
+      // Capture phase so Owala bubbles / cheat pill inside don't fire
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        swapUI.mode  = 'type';
+        swapUI.habit = meta.id;
+        render();
+      }, true);
+    } else {
+      dimForSwap(card);
+    }
+  } else if (swapUI.mode === 'type') {
+    if (swapUI.habit === meta.id) {
+      const block = buildSwapInputBlock(meta);
+      card.replaceWith(block);
+      // Focus right away (no timeout): this runs inside the tap that picked
+      // the habit, which is the only time iOS Safari lets the keyboard open.
+      block.querySelector('.swap-input').focus();
+    } else {
+      dimForSwap(card);
+    }
+  }
+}
+
+/** The dimmed, crossed-out top half shown for a swapped (or being-swapped) habit */
+function buildSkippedTop(meta) {
+  const top = document.createElement('div');
+  top.className = 'habit-card swap-skipped';
+  top.innerHTML = `
+    <div class="letter">${meta.letter}</div>
+    <div class="habit-info">
+      <div class="habit-name">${meta.name}</div>
+      <div class="habit-desc">${meta.desc} · skipped</div>
+    </div>`;
+  return top;
+}
+
+/**
+ * Crossed-out habit + attached replacement row.
+ * Tap the row to check the replacement off (or un-check it).
+ * Undo removes the swap entirely and frees up the day's swap.
+ */
+function buildSwappedBlock(meta, swap, isFuture) {
+  const block = document.createElement('div');
+  block.className = 'swap-block';
+  block.appendChild(buildSkippedTop(meta));
+
+  const row = document.createElement('div');
+  row.className = 'swap-row' + (swap.done ? ' done' : '') + (isFuture ? ' locked' : '');
+  row.innerHTML = `
+    <div class="swap-arrow">↳</div>
+    <div class="swap-info">
+      <div class="swap-task">${escapeHtml(swap.task)}</div>
+      <div class="swap-sub">Swapped in for ${meta.name}${swap.done ? '' : ' · tap to check off'}</div>
+    </div>
+    ${!isFuture ? '<button class="swap-undo">Undo</button>' : ''}
+    <div class="swap-check">${SWAP_CHECK_SVG}</div>`;
+
+  if (!isFuture) {
+    // Tap row → toggle the replacement's done state
+    row.onclick = (e) => {
+      if (e.target.closest('.swap-undo')) return;
+      const s = getSwap(currentDay);
+      if (!s) return;
+      s.done = !s.done;
+      saveStore();
+      if (s.done) triggerCheckAnimation();
+      render();
+      checkForCelebration();
+    };
+    // Undo → remove the swap for this day (only the swap field — nothing else)
+    row.querySelector('.swap-undo').onclick = (e) => {
+      e.stopPropagation();
+      if (!confirm(`Undo this swap? ${meta.name} goes back to normal.`)) return;
+      delete data[`day_${currentDay}`].swap;
+      saveStore();
+      render();
+    };
+  }
+
+  block.appendChild(row);
+  return block;
+}
+
+/** Crossed-out habit + text box for typing the replacement task */
+function buildSwapInputBlock(meta) {
+  const block = document.createElement('div');
+  block.className = 'swap-block';
+  block.appendChild(buildSkippedTop(meta));
+
+  const row = document.createElement('div');
+  row.className = 'swap-row input-mode';
+  row.innerHTML = `
+    <div class="swap-input-label">Doing instead of ${meta.name}</div>
+    <div class="swap-input-wrap">
+      <input class="swap-input" type="text" maxlength="60" placeholder="20 min of yoga" enterkeyhint="done" />
+      <button class="swap-save">Save</button>
+    </div>
+    <div class="swap-error">Type what you’re doing instead first.</div>`;
+
+  const input = row.querySelector('.swap-input');
+  const error = row.querySelector('.swap-error');
+
+  const save = () => {
+    const task = input.value.trim();
+    if (!task) { error.style.display = 'block'; input.focus(); return; }
+    setDayCheck(currentDay, 'swap', { habit: meta.id, task, done: false });
+    swapUI.mode  = null;
+    swapUI.habit = null;
+    render();
+  };
+
+  row.querySelector('.swap-save').onclick = save;
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+  input.addEventListener('input', () => { error.style.display = 'none'; });
+
+  block.appendChild(row);
+  return block;
 }
 
 
@@ -3007,7 +3434,7 @@ function checkForWeekCelebration() {
   markWeekCelebrated(prevWeek);
 
   // Previous week must have hit the workout goal to show celebration
-  const prevWorkouts = isAdmin() ? getWeekWorkoutsAdmin(prevWeek) : getWeekWorkouts(prevWeek);
+  const prevWorkouts = getWeekWorkoutsTotal(prevWeek);
   if (prevWorkouts < cfg.goalWorkouts) return;
 
   // Small delay so the tracker renders first
@@ -3022,7 +3449,7 @@ function showWeekCelebration(weekNum) {
   const todayNum  = getTodayDayNum();
   const weekStart = (weekNum - 1) * 7 + 1;
   const weekEnd   = weekNum * 7;
-  const workouts  = isAdmin() ? getWeekWorkoutsAdmin(weekNum) : getWeekWorkouts(weekNum);
+  const workouts  = getWeekWorkoutsTotal(weekNum);
   const streak    = calcStreak(todayNum);
 
   // Count days completed vs failed in the week
@@ -3176,7 +3603,7 @@ function drawShareCard() {
   const streak   = calcStreak(todayNum);
   const checks   = getDayChecks(todayNum);
   const weekNum  = getWeekNum(todayNum);
-  const workouts = getWeekWorkouts(weekNum);
+  const workouts = getWeekWorkoutsTotal(weekNum); // was week-only total — showed 0 for per-day loggers
 
   // Count completed and failed days.
   // Include today if all daily habits are done — same logic as streak.
@@ -3185,8 +3612,8 @@ function drawShareCard() {
     if (!isDayFailed(d)) completedDays++; else failedDays++;
   }
   // Include today if fully done (daily habits only — workouts are weekly)
+  // (today still in progress isn't counted as failed)
   if (isDayFullyDone(todayNum)) completedDays++;
-  else if (todayNum > 1) failedDays; // today still in progress — don't count as failed
 
   // ── Background ──
   const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -3241,18 +3668,29 @@ function drawShareCard() {
   ctx.fillStyle = '#555'; ctx.font = '500 10px "DM Sans", sans-serif';
   ctx.fillText(`TODAY · ${formatDate(todayNum).toUpperCase()}`, 32, 208);
 
-  // Water is "done" for admin if all Owalas filled
-  const waterDone = isAdmin()
-    ? (getDayChecks(todayNum).owala || 0) >= 5
+  // Water is "done" if all Owalas are filled (Owala mode, using the user's
+  // configured Owala count — previously hard-coded to 5), otherwise the checkbox.
+  const useOwala  = cfg.waterStyle === 'owala';
+  const waterDone = useOwala
+    ? (getDayChecks(todayNum).owala || 0) >= (cfg.owalaCount || 5)
     : !!checks.water;
 
+  // Daily swap: the swapped habit shows "Pages → yoga" and counts as done
+  // once the replacement is checked off. Task text is shortened to fit the row.
+  const swap = getSwap(todayNum);
+  const swapName = (id, name) => {
+    if (!swap || swap.habit !== id) return name;
+    const t = swap.task.length > 18 ? swap.task.slice(0, 17) + '…' : swap.task;
+    return `${name} → ${t}`;
+  };
+
   const habits = [
-    { letter: 'S', name: 'Stretch',     done: !!checks.stretch },
-    { letter: 'W', name: 'Water',       done: waterDone },
-    { letter: 'E', name: 'Eat',         done: !!checks.eat || isCheatDay(todayNum) },
+    { letter: 'S', name: swapName('stretch', 'Stretch'), done: !!checks.stretch || isSwapDone(todayNum, 'stretch') },
+    { letter: 'W', name: swapName('water', 'Water'),     done: waterDone       || isSwapDone(todayNum, 'water') },
+    { letter: 'E', name: swapName('eat', 'Eat'),         done: !!checks.eat || isCheatDay(todayNum) || isSwapDone(todayNum, 'eat') },
     { letter: 'E', name: 'Exercise',    done: workouts >= cfg.goalWorkouts, weekly: true, workouts, goal: cfg.goalWorkouts },
-    { letter: 'P', name: 'Pages',       done: !!checks.pages },
-    { letter: 'S', name: 'Steps',       done: !!checks.steps },
+    { letter: 'P', name: swapName('pages', 'Pages'),     done: !!checks.pages   || isSwapDone(todayNum, 'pages') },
+    { letter: 'S', name: swapName('steps', 'Steps'),     done: !!checks.steps   || isSwapDone(todayNum, 'steps') },
     { letter: '✓', name: 'Supplements', done: !!checks.supplements },
   ];
 
@@ -3414,10 +3852,6 @@ document.getElementById('nextBtn').addEventListener('click', (e) => {
   const urlParams = readUrlParams();
   const stored    = loadStore();
 
-  // Attach triple-tap to the SWEEPS logo to toggle admin/Owala mode.
-  // Intentionally invisible — tap logo 3 times quickly to unlock.
-  document.querySelector('.title').addEventListener('click', handleWTripleTap);
-
   // Settings back button — closes panel without saving
   document.getElementById('settingsBackBtn').addEventListener('click', (e) => {
     e.preventDefault();
@@ -3440,6 +3874,7 @@ document.getElementById('nextBtn').addEventListener('click', (e) => {
     if (stored.cfg) {
       // Returning user opened an invite link — keep their existing progress
       cfg = stored.cfg; data = stored.data || {};
+      migrateLegacyModes(); // one-time: admin mode → regular features
       showTracker();
     } else {
       // New user — show setup with pre-filled goals
@@ -3448,6 +3883,7 @@ document.getElementById('nextBtn').addEventListener('click', (e) => {
   } else if (stored.cfg) {
     // Regular returning user — jump straight to tracker
     cfg = stored.cfg; data = stored.data || {};
+    migrateLegacyModes(); // one-time: admin mode → regular features
     showTracker();
   } else {
     // Brand new user — show setup screen
