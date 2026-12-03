@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SWEEPS</title>
+<title>SWEEPS Beta</title>
 <!-- PWA meta tags for iOS home screen support -->
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SWEEPS">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="SWEEPS β">
+<link rel="manifest" href="/beta-manifest.json">
+<link rel="apple-touch-icon" href="/beta-icon-180.png">
 <style>
 /* ── Design tokens ──
    Light and dark follow the phone unless the user picks one in Settings
@@ -1090,6 +1090,500 @@ h1 {
     transition: none
   }
 }
+
+
+/* Share + avatar buttons in the Today header */
+.hbtns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: none;
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--acc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ghost svg.i {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
+
+
+/* Left-column cards for wide screens (hidden on phones) */
+.wideonly {
+  display: none;
+}
+.card.pad {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.big-nm {
+  font-size: 18px;
+  letter-spacing: -.2px;
+}
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ds.right {
+  text-align: right;
+}
+.wkrow {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.wkc {
+  flex: 1;
+  text-align: center;
+}
+.wkc small {
+  display: block;
+  font-size: 11px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.wkd {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+.why {
+  font-size: 17px;
+  font-style: italic;
+  color: var(--sub);
+}
+@media (min-width: 820px) {
+  .wideonly {
+    display: block;
+  }
+}
+
+
+/* ── Fun features ── */
+.narrowonly {
+  display: block;
+}
+.block {
+  display: block;
+}
+.plant {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 14px !important;
+  width: 100%;
+  text-align: left;
+}
+.stages {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+.stages div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: .35;
+}
+.stages div.on {
+  opacity: 1;
+}
+.stages small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.moods {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 2px;
+}
+.moods button {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--track);
+  font-size: 24px;
+  filter: grayscale(.6);
+  opacity: .75;
+}
+.moods button.on {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+  box-shadow: inset 0 0 0 2px var(--acc);
+  filter: none;
+  opacity: 1;
+}
+.note-in {
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-height: 44px;
+  width: 100%;
+}
+.tpill {
+  min-height: 36px;
+  padding: 0 10px;
+}
+.tpill svg.i {
+  width: 18px;
+  height: 18px;
+}
+.tm {
+  display: block;
+  margin: 8px auto 12px;
+}
+.center-row {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.moment {
+  color: var(--acc) !important;
+  font-weight: 700;
+}
+.wraps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.wraps button {
+  min-height: 56px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--acc) 16%, var(--card));
+  color: var(--acc);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+.mrow {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 2px;
+}
+.mc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.mc span {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.mc i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.mc small {
+  font-size: 10px;
+  color: var(--sub);
+}
+.sheet.wrap {
+  padding-top: 16px;
+}
+.slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 10px;
+  border-radius: 22px;
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  min-height: min(62dvh, 520px);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.slide small {
+  font-size: 12px;
+  opacity: .7;
+  margin-bottom: auto;
+}
+.slide b {
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -2px;
+  overflow-wrap: anywhere;
+}
+.slide b.long {
+  font-size: 40px;
+  letter-spacing: -1px;
+}
+.slide span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.slide em {
+  font-style: normal;
+  opacity: .85;
+  margin-bottom: auto;
+}
+.wshare {
+  align-self: flex-start;
+  color: inherit !important;
+  min-height: 44px;
+  font-size: 15px;
+}
+.wnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.swui {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: var(--track);
+  flex: none;
+  transition: .2s;
+}
+.swui i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+  transition: .2s;
+}
+.swui.on {
+  background: var(--acc);
+}
+.swui.on i {
+  transform: translateX(20px);
+}
+@media (min-width: 820px) {
+  .narrowonly {
+    display: none;
+  }
+}
+
+
+/* ── Training + Fuel cards ── */
+.train { border-left: 0; position: relative; }
+.train::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--tc); }
+.thead { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.thead svg.i { width: 14px; height: 14px; }
+.tres { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 4px; }
+.tres b { font-size: 22px; letter-spacing: -.4px; }
+.tres span { color: var(--sub); font-size: 14px; }
+.tres .tbadge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: var(--track); color: var(--ink); display: inline-flex; align-items: center; gap: 4px; }
+.tres .tbadge.ok { background: color-mix(in srgb, #30D158 18%, transparent); color: #30D158; }
+.tres .tbadge.warn { background: color-mix(in srgb, #FF9F0A 18%, transparent); color: #FF9F0A; }
+.tbadge svg.i { width: 13px; height: 13px; stroke-width: 3; }
+.tlift { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 10px 0 2px; border-top: .5px solid var(--line); margin-top: 4px; }
+.ck.sm { width: 26px; height: 26px; }
+.ck.sm svg.i { width: 15px; height: 15px; }
+.tweek { display: flex; align-items: flex-end; gap: 12px; margin-top: 6px; }
+.tbars { flex: 1; display: flex; gap: 6px; }
+.tday { flex: 1; text-align: center; }
+.tday small { display: block; font-size: 11px; color: var(--sub); margin-top: 4px; }
+.tday.sel small { color: var(--ink); font-weight: 700; }
+.tcol, .mcol { position: relative; height: 44px; border-radius: 6px; background: color-mix(in srgb, var(--track) 50%, transparent); overflow: hidden; }
+.tcol i, .mcol i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px; display: block; }
+.tcol i.tp, .mcol i.tp { background: var(--track); }
+.tcol i.td.miss { background: transparent !important; }
+.tsum { text-align: right; line-height: 1.1; }
+.tsum b { font-size: 24px; display: block; letter-spacing: -.5px; }
+.tsum span { font-size: 11px; color: var(--sub); }
+.tbtns { display: flex; gap: 8px; margin-top: 6px; }
+.tbtns button { flex: 1; min-height: 40px; border-radius: 12px; background: var(--track); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; }
+.tbtns button.pri { background: var(--acc); color: #fff; }
+.tbtns svg.i { width: 16px; height: 16px; }
+.fuel .inl { font-size: 14px; font-weight: 500; }
+.fleft { font-size: 22px; letter-spacing: -.4px; display: block; text-align: right; }
+.fleft.over { color: #FF9F0A; }
+.right { text-align: right; }
+.okc { color: #30D158; display: inline-flex; align-items: center; gap: 3px; }
+.okc svg.i { width: 13px; height: 13px; stroke-width: 3; }
+.fuel .wbar { position: relative; height: 10px; margin-top: 2px; }
+.fuel .wbar u { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: .35; }
+.mlist { border-top: .5px solid var(--line); margin-top: 4px; }
+.mrow2 { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-bottom: .5px solid var(--line); }
+.mrow2 .x { width: 34px; height: 34px; }
+.mrow2 .x svg.i { width: 14px; height: 14px; }
+.qfood { display: flex; flex-wrap: wrap; gap: 6px; }
+.qfood button { min-height: 36px; border-radius: 18px; padding: 0 12px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--acc); }
+.qfood button small { color: var(--sub); font-weight: 500; margin-left: 2px; }
+.qfood.big { margin-bottom: 8px; max-height: 40dvh; overflow: auto; }
+.qfood.big button { min-height: 40px; }
+.tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 6px; }
+.tgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tin { width: 100%; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 50px; margin-bottom: 8px; font-family: inherit; }
+.tin.code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; min-height: 96px; resize: vertical; }
+.sheet .lbl { margin-top: 4px; }
+.set .sin { max-width: 60%; }
+.mbars { display: flex; gap: 8px; }
+.mbars > div { flex: 1; text-align: center; }
+.mcol { height: 90px; }
+.mbars b { display: block; font-size: 13px; margin-top: 4px; }
+.mbars small { font-size: 11px; color: var(--sub); }
+.tiles.in { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.tiles.in .tile { background: var(--bg); padding: 10px; border-radius: 14px; }
+.tiles.in .tile b { font-size: 22px; }
+.tiles.in .tile span { font-size: 12px; }
+.duo2 > .card, .duo2 > .nowide > .card { margin-bottom: 12px; }
+.w2only { display: none; }
+@media (min-width: 820px) {
+  .w2only { display: block; }
+  .nowide { display: none; }
+}
+/* Inner screen upright (640–819 wide): pair cards side by side so the width isn't wasted */
+@media (min-width: 640px) and (max-width: 819px) {
+  .duo2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: start; }
+  .wideonly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: start; }
+  .wideonly > .card { margin-bottom: 12px; }
+  .wideonly > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .narrowonly { display: none; }
+  .duo2 .tbtns { flex-direction: column; }
+  #app .cols { display: flex; flex-direction: column; }
+  .colA, .colB { display: contents; }
+  .colA > .wideonly { order: 2; }
+}
+/* Outer screen (short): tighter cards so more fits above the fold */
+@media (max-height: 720px) and (max-width: 639px) {
+  .card.pad.train, .card.pad.fuel { padding: 12px 14px; gap: 4px; }
+  .tcol { height: 32px; }
+}
+
+/* ── iPhone Duo (and any short or wide screen) ──
+   Outer display: ~382–466 wide but short (~580–680 tall), so the ring sits beside the headline.
+   Inner display: ~669 wide portrait / ~951 landscape, so screens split into two columns.
+   The gap between columns lands on the fold crease. Folding/unfolding just re-flows. */
+.cols {
+  display: block;
+}
+
+/* Short screens (outer display): ring beside the headline, tighter spacing */
+@media (max-height: 720px) and (max-width: 639px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .hero svg.ring {
+    width: 92px;
+    height: 92px;
+    flex: none;
+  }
+  .hero h2 {
+    font-size: 22px;
+  }
+  .strip {
+    margin-bottom: 10px;
+  }
+  .dy {
+    min-height: 50px;
+    padding: 4px 0;
+  }
+  .chips {
+    margin-bottom: 10px;
+  }
+  .chip {
+    padding: 8px 4px;
+  }
+}
+
+/* Inner display, upright (~669 wide): one roomy column + centered pop-up cards */
+@media (min-width: 640px) {
+  #app {
+    max-width: 640px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .ov {
+    align-items: center;
+    padding: 24px;
+  }
+  .sheet {
+    border-radius: 28px;
+    max-width: 520px;
+    max-height: 88dvh;
+  }
+  .shimg.story {
+    width: 56%;
+  }
+}
+
+/* Inner display, sideways (~951 wide) and other big screens: two columns.
+   The gap between them lands on the fold crease. */
+@media (min-width: 820px) {
+  #app {
+    max-width: 1040px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 48px;
+    align-items: start;
+  }
+  .colB > .sec.first {
+    margin-top: 4px;
+  }
+  .scols {
+    column-count: 2;
+    column-gap: 48px;
+  }
+  .sgrp {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    display: block;
+    padding-bottom: 1px;
+  }
+  .sgrp > .sec {
+    margin-top: 4px;
+  }
+  .sgrp + .sgrp > .sec {
+    margin-top: 18px;
+  }
+}
+
+/* Two columns with room to spare vertically: left column stays in view while habits scroll */
+@media (min-width: 820px) and (min-height: 800px) {
+  .colA {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* Wide but short (inner display, sideways): smaller ring */
+@media (min-width: 640px) and (max-height: 700px) {
+  .hero svg.ring {
+    width: 104px;
+    height: 104px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1809,6 +2303,10 @@ function habitRow(h, n, fut) {
     const on = isCheatDay(n);
     extra = `<button class="pill" style="${on ? 'color:#fff;background:#FF9F0A;border-color:#FF9F0A' : 'color:#FF9F0A'}" data-a="cheat">${on ? 'Cheat day on' : 'Cheat day'}</button>`;
   }
+  // Stretch and Pages get a timer button (until they're checked off)
+  if ((h.id === 'stretch' || h.id === 'pages') && !mode && !fut && !lit) {
+    extra = `<button class="pill tpill" style="color:${h.color}" data-a="timerOpen" data-id="${h.id}" aria-label="Start ${esc(h.name)} timer">${ico('timer')}</button>`;
+  }
   const nameExtra = h.id === 'eat' && isCheatDay(n) ? ' <span class="tag">Cheat day</span>' : '';
   return `<div class="row${dim}">${rowIcon(h)}<button class="grow txt" data-a="toggle" data-id="${h.id}" ${fut ? 'disabled' : ''}><div class="nm">${esc(h.name)}${nameExtra}</div><div class="ds">${sub}</div></button>${extra}
     <button class="ck" data-a="toggle" data-id="${h.id}" ${fut ? 'disabled' : ''} aria-label="Check off ${esc(h.name)}" style="${lit ? `background:${h.color};border-color:${h.color};color:${onColor(h.color)}` : ''}">${lit ? ico('check') : ''}</button></div>`;
@@ -1867,15 +2365,53 @@ function renderToday() {
   const initials = (name || 'You').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
   const hour = new Date().getHours(), greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
-  return `<div class="top"><div><div class="hi">${greet}${name ? `, ${esc(name)}` : ''} · ${esc(P.challenge())}</div><div class="hn">${n === today ? 'Today' : fmtDate(n, { weekday: 'long', month: 'short', day: 'numeric' })}</div></div><button class="av" style="background:${P.avatar()};color:${onColor(P.avatar())}" data-a="tab" data-t="settings" aria-label="Your settings">${esc(initials)}</button></div>
+  return `<div class="top"><div><div class="hi">${greet}${name ? `, ${esc(name)}` : ''} · ${esc(P.challenge())}</div><div class="hn">${n === today ? 'Today' : fmtDate(n, { weekday: 'long', month: 'short', day: 'numeric' })}</div></div><div class="hbtns"><button class="iconbtn" data-a="shareOpen" aria-label="Share your progress">${ico('share')}</button><button class="av" style="background:${P.avatar()};color:${onColor(P.avatar())}" data-a="tab" data-t="settings" aria-label="Your settings">${esc(initials)}</button></div></div>
   ${backupNudgeHtml()}
   <div class="strip">${strip}</div>
+  <div class="cols"><div class="colA">
   ${n !== today ? `<div class="past"><span>${isPenaltyDay(n) ? 'Penalty day · ' : ''}Editing a past day · Day ${n}</span><button data-a="view" data-n="${today}">Back to today</button></div>` : (isPenaltyDay(n) ? '<div class="past"><span>Penalty day — added by a missed habit. You’ve got this.</span></div>' : '')}
-  <div class="hero">${ringSvg(n, 132)}<h2>${h2}</h2><p>${p}</p></div>
-  <div class="chips"><div class="chip"><b>${ico('flame', '#FF9F0A')}${calcStreak(today)}</b><span>day streak</span></div><div class="chip"><b>${Math.max(0, total - today)}</b><span>days to go</span></div>${cfg.showPenalty !== false ? `<button class="chip" data-a="penOpen"><b style="color:${pen ? 'var(--red)' : 'inherit'}">+${pen}</b><span>penalty days ›</span></button>` : ''}</div>
+  <div class="hero">${ringSvg(n, 132)}<div class="htxt"><h2>${h2}</h2><p>${p}</p></div></div>
+  <div class="chips"><div class="chip"><b>${ico('flame', flameColor(calcStreak(today)))}${calcStreak(today)}</b><span>day streak</span></div><div class="chip"><b>${Math.max(0, total - today)}</b><span>days to go</span></div>${cfg.showPenalty !== false ? `<button class="chip" data-a="penOpen"><b style="color:${pen ? 'var(--red)' : 'inherit'}">+${pen}</b><span>penalty days ›</span></button>` : ''}</div>
   ${sbtn}
+  ${sidePanels(n)}
+  </div><div class="colB">
   <div class="card">${hs.filter(h => !h.extra).map(h => habitRow(h, n, fut)).join('')}</div>
-  ${hs.some(h => h.extra) ? `<div class="card">${hs.filter(h => h.extra).map(h => habitRow(h, n, fut)).join('')}</div>` : ''}`;
+  ${hs.some(h => h.extra) ? `<div class="card">${hs.filter(h => h.extra).map(h => habitRow(h, n, fut)).join('')}</div>` : ''}
+  ${funTodayCards(n, fut)}
+  </div></div>`;
+}
+
+/**
+ * Extra cards that fill the left column when the screen is wide (iPhone Duo
+ * opened sideways). Hidden on narrower screens by CSS (.wideonly).
+ *  - This week: the 7 days at a glance + workouts so far
+ *  - Next milestone: the closest reward not yet earned, with a progress bar
+ *  - The user's "why", if they set one
+ */
+function sidePanels(n) {
+  const today = getTodayDayNum(), w = getWeekNum(n), ws = (w - 1) * 7 + 1;
+  let done = 0;
+  const cells = Array.from({ length: 7 }, (_, i) => {
+    const k = ws + i, past = k < today || (k === today && isDayFullyDone(k));
+    let st = 'background:var(--track)', cl = 'wkd';
+    if (past && !isDayFailed(k)) { done++; st = `background:${usedSwap(k) ? 'var(--swap)' : 'var(--acc)'}`; }
+    else if (k < today) { cl += ' hatch'; st = '--hc:var(--red);background:transparent'; }
+    else if (k === today) st = 'box-shadow:inset 0 0 0 2px var(--acc);background:transparent';
+    return `<div class="wkc"><small>${fmtDate(k, { weekday: 'narrow' })}</small><i class="${cl}" style="${st}"></i></div>`;
+  }).join('');
+  const st = calcStreak(today);
+  const next = [...P.rewards()].filter(r => !rewardEarned(r)).sort((a, b) => (a.kind === 'day' ? a.n - today : a.n - st) - (b.kind === 'day' ? b.n - today : b.n - st))[0];
+  let ms = '';
+  if (next) {
+    const have = next.kind === 'day' ? today : st, pct = Math.min(100, have / next.n * 100), left = next.n - have;
+    ms = `<div class="card pad"><div class="ds">Next milestone</div><div class="nm big-nm">${rewardTitle(next)}${next.text ? ` · ${esc(next.text)}` : ''}</div><div class="wbar"><i style="width:${pct}%;background:#FF9F0A"></i></div><div class="ds">${left} day${left === 1 ? '' : 's'} away</div></div>`;
+  }
+  return `<div class="wideonly">
+    ${plantCard()}
+    <div class="card pad"><div class="row-between"><div><div class="ds">Week ${w}</div><div class="nm big-nm">${done} of 7 days done</div></div><div class="ds right">${getWeekWorkoutsTotal(w)}/${cfg.goalWorkouts}<br>workouts</div></div><div class="wkrow">${cells}</div></div>
+    ${ms}
+    ${P.why() ? `<div class="card pad why">“${esc(P.why())}”</div>` : ''}
+  </div>`;
 }
 
 // ════════════════════════════════════════════════════════
@@ -1928,12 +2464,18 @@ function renderStats() {
     })];
 
   return `<div class="top"><h1>Stats</h1><button class="pill big-pill" style="color:var(--acc)" data-a="shareOpen">${ico('share')} Share</button></div>
+  <div class="cols"><div class="colA">
   <div class="tiles"><div class="tile"><b style="color:var(--acc)">${pct}%</b><span>days complete</span></div><div class="tile"><b style="color:#FF9F0A">${longestStreak()}</b><span>longest streak</span></div><div class="tile"><b>${hitW}/${doneWeeks}</b><span>weeks hit workouts</span></div><div class="tile"><b style="color:var(--swap)">${swaps}</b><span>swaps used</span></div></div>
+  <div class="wraps"><button data-a="wrapWeek">${ico('sparkle')}<span>Week Wrapped</span></button><button data-a="wrapAll">${ico('sparkle')}<span>${esc(P.challenge())} Wrapped</span></button></div>
   <div class="sec">Your ${total} days · tap one to open it</div><div class="grid">${g}</div>
   <div class="lg"><span><i style="background:var(--acc)"></i>Complete</span><span><i style="background:var(--swap)"></i>With a swap</span><span><i class="hatch" style="--hc:var(--red)"></i>Missed</span><span><i style="border:1.5px dashed var(--sub)"></i>Penalty day</span></div>
-  <div class="sec">Habit success · through yesterday</div><div class="bars">${bars}</div>
+  ${coachStats()}
+  </div><div class="colB">
+  <div class="sec first">Habit success · through yesterday</div><div class="bars">${bars}</div>
   <div class="lg"><span><i style="background:var(--ink)"></i>Done</span><span><i style="background:var(--swap)"></i>Swapped</span><span><i class="hatch" style="--hc:var(--sub)"></i>Cheat day (striped)</span></div>
-  <div class="sec">Milestones</div><div class="badges">${B.map(b => `<div class="bd${b.ok ? '' : ' lock'}"><div class="ic" style="background:${b.ok ? tint('#FF9F0A', 20) : 'var(--track)'};color:${b.ok ? '#FF9F0A' : 'var(--sub)'}">${ico(b.ok ? 'trophy' : 'lock')}</div><b>${b.t}</b><span>${b.d}</span></div>`).join('')}</div>`;
+  ${moodChart()}
+  <div class="sec">Milestones and badges</div><div class="badges">${[...B, ...funBadges()].sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0)).map(b => { const c = b.c || '#FF9F0A'; return `<div class="bd${b.ok ? '' : ' lock'}"><div class="ic" style="background:${b.ok ? tint(c, 20) : 'var(--track)'};color:${b.ok ? c : 'var(--sub)'}">${ico(b.ok ? (b.ic || 'trophy') : 'lock')}</div><b>${b.t}</b><span>${b.d}</span></div>`; }).join('')}</div>
+  </div></div>`;
 }
 
 // ════════════════════════════════════════════════════════
@@ -1990,15 +2532,17 @@ function renderSettings() {
     <div class="stp"><span class="grow">${r.kind === 'day' ? 'Day number' : 'Days in a row'}</span><button data-a="rstep" data-i="${i}" data-d="-1" aria-label="Fewer days">−</button><input type="number" inputmode="numeric" min="1" value="${r.n}" data-f="rn" data-i="${i}" aria-label="${r.kind === 'day' ? 'Day number' : 'Days in a row'}" class="num"><button data-a="rstep" data-i="${i}" data-d="1" aria-label="More days">+</button></div>
     <div class="cont"><input type="text" maxlength="40" placeholder="Reward, like new running shoes" value="${esc(r.text)}" data-f="rtext" data-i="${i}" aria-label="Reward for ${rewardTitle(r)}"><button class="x" data-a="rdel" data-i="${i}" aria-label="Remove ${rewardTitle(r)} reward">${ico('x')}</button></div></div>`).join('');
   const last = parseInt(lsGet(LAST_BACKUP_KEY), 10);
-  return `<h1>Settings</h1>
-  <div class="sec">You</div><div class="card">${field('Name', 'userName', 'Your first name', cfg.userName || '')}${field('Your why', 'userWhy', 'Ready for summer', cfg.userWhy || '')}<div class="set wrap"><span>Avatar</span><div class="grow"></div>${swatches(P.avatar(), 'avatar')}</div></div>
-  <div class="sec">Challenge</div><div class="card">${field('Name', 'challengeName', 'SWEEPS', cfg.challengeName || '')}<div class="set">${stepper('Length (days)', 'challengeDays', P.days(), 5)}</div><div class="set"><label for="f-start">Started</label><div class="grow"></div><input id="f-start" type="date" value="${esc(cfg.startDate)}" data-f="startDate" class="date"></div><div class="set"><span class="grow">Show penalty days</span><label class="tg"><input type="checkbox" data-f="showPenalty" ${cfg.showPenalty !== false ? 'checked' : ''}><i></i></label></div><button class="set wide" data-a="invite">${ico('link')}<span class="grow">Invite a friend</span></button></div>
-  <div class="sec">Appearance</div><div class="card"><div class="set">${segc([['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']], P.mode(), 'mode')}</div><div class="set wrap"><span>Accent</span><div class="grow"></div>${swatches(P.accent(), 'accent')}</div></div>
-  <div class="sec">Habits · tap one to change its goal</div><div class="card">${habits}${addable.map(([a, l]) => `<button class="set wide acc" data-a="${a}">${ico('plus')}<span class="grow">${l}</span></button>`).join('')}<button class="set wide acc" data-a="addHabit">${ico('plus')}<span class="grow">Add your own habit</span></button></div>
-  <p class="note left">Extras are tracked, but only the five daily habits and weekly workouts count toward your streak.</p>
-  <div class="sec">Rewards · treat yourself at any milestone</div><div class="card">${rw}<button class="set wide acc bt" data-a="radd">${ico('plus')}<span class="grow">Add a reward</span></button></div>
-  <div class="sec">Backup · your data stays on this phone</div><div class="card"><button class="set wide" data-a="backup">${ico('down')}<span class="grow">Export backup<span class="ds block">${last ? `Last backup ${daysAgoText(last)}` : 'Never backed up'} · Files, AirDrop or email</span></span></button><button class="set wide" data-a="restore">${ico('up')}<span class="grow">Import backup<span class="ds block">Replaces what’s on this phone</span></span></button>${lsGet(PRE_IMPORT_KEY) ? `<button class="set wide" data-a="undoImport">${ico('undo')}<span class="grow">Undo last import</span></button>` : ''}<input type="file" id="importFile" accept=".json,application/json" hidden></div>
-  <div class="sec">Danger zone</div><div class="card"><button class="set wide dang" data-a="resetStreak">${ico('flame')}<span class="grow">Reset streak<span class="ds block">Progress stays</span></span></button><button class="set wide dang" data-a="resetAll">${ico('x')}<span class="grow">Reset challenge<span class="ds block">Deletes all progress</span></span></button></div>
+  return `<h1>Settings</h1><div class="scols">
+  <div class="sgrp"><div class="sec">You</div><div class="card">${field('Name', 'userName', 'Your first name', cfg.userName || '')}${field('Your why', 'userWhy', 'Ready for summer', cfg.userWhy || '')}<div class="set wrap"><span>Avatar</span><div class="grow"></div>${swatches(P.avatar(), 'avatar')}</div></div></div>
+  <div class="sgrp"><div class="sec">Challenge</div><div class="card">${field('Name', 'challengeName', 'SWEEPS', cfg.challengeName || '')}<div class="set">${stepper('Length (days)', 'challengeDays', P.days(), 5)}</div><div class="set"><label for="f-start">Started</label><div class="grow"></div><input id="f-start" type="date" value="${esc(cfg.startDate)}" data-f="startDate" class="date"></div><div class="set"><span class="grow">Show penalty days</span><label class="tg"><input type="checkbox" data-f="showPenalty" ${cfg.showPenalty !== false ? 'checked' : ''}><i></i></label></div><button class="set wide" data-a="invite">${ico('link')}<span class="grow">Invite a friend</span></button></div></div>
+  <div class="sgrp"><div class="sec">Appearance</div><div class="card"><div class="set">${segc([['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']], P.mode(), 'mode')}</div><div class="set wrap"><span>Accent</span><div class="grow"></div>${swatches(P.accent(), 'accent')}</div><button class="set wide" data-a="sounds" role="switch" aria-checked="${cfg.sounds !== false}"><span class="grow">Check-off sounds<span class="ds block">A little pop and a chime when you finish a day</span></span><span class="swui${cfg.sounds !== false ? ' on' : ''}"><i></i></span></button></div></div>
+  <div class="sgrp"><div class="sec">Habits · tap one to change its goal</div><div class="card">${habits}${addable.map(([a, l]) => `<button class="set wide acc" data-a="${a}">${ico('plus')}<span class="grow">${l}</span></button>`).join('')}<button class="set wide acc" data-a="addHabit">${ico('plus')}<span class="grow">Add your own habit</span></button></div>
+  <p class="note left">Extras are tracked, but only the five daily habits and weekly workouts count toward your streak.</p></div>
+  ${coachSettings()}
+  <div class="sgrp"><div class="sec">Rewards · treat yourself at any milestone</div><div class="card">${rw}<button class="set wide acc bt" data-a="radd">${ico('plus')}<span class="grow">Add a reward</span></button></div></div>
+  <div class="sgrp"><div class="sec">Backup · your data stays on this phone</div><div class="card"><button class="set wide" data-a="backup">${ico('down')}<span class="grow">Export backup<span class="ds block">${last ? `Last backup ${daysAgoText(last)}` : 'Never backed up'} · Files, AirDrop or email</span></span></button><button class="set wide" data-a="restore">${ico('up')}<span class="grow">Import backup<span class="ds block">Replaces what’s on this phone</span></span></button>${lsGet(PRE_IMPORT_KEY) ? `<button class="set wide" data-a="undoImport">${ico('undo')}<span class="grow">Undo last import</span></button>` : ''}<input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+  <div class="sgrp"><div class="sec">Danger zone</div><div class="card"><button class="set wide dang" data-a="resetStreak">${ico('flame')}<span class="grow">Reset streak<span class="ds block">Progress stays</span></span></button><button class="set wide dang" data-a="resetAll">${ico('x')}<span class="grow">Reset challenge<span class="ds block">Deletes all progress</span></span></button></div>
+</div></div>
   <p class="note">SWEEPS · everything stays on this device</p>`;
 }
 
@@ -2039,14 +2583,14 @@ function penaltySheet() {
 function celebrationSheet() {
   const n = getTodayDayNum(), st = calcStreak(n), name = P.name();
   const rw = P.rewards().filter(r => r.text && ((r.kind === 'day' && r.n === n) || (r.kind === 'streak' && r.n === st))).map(r => esc(r.text)).join(' + ');
-  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true">${ringSvg(n, 150)}<h2>Day ${n} done${name ? `, ${esc(name)}` : ''}</h2><p>${P.why() ? esc(P.why()) : st > 1 ? `${st}-day streak and counting.` : 'Great start — keep it up.'}${rw ? `<br><b class="acc">You earned it: ${rw}</b>` : ''}</p><button class="big" data-a="closeSheet">Keep going</button></div></div>`;
+  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true">${ringSvg(n, 150)}<h2>Day ${n} done${name ? `, ${esc(name)}` : ''}</h2>${bigMoment(n) ? `<p class="moment">${bigMoment(n)}</p>` : ''}<p>${P.why() ? esc(P.why()) : st > 1 ? `${st}-day streak and counting.` : 'Great start — keep it up.'}${rw ? `<br><b class="acc">You earned it: ${rw}</b>` : ''}</p><button class="big" data-a="closeSheet">Keep going</button><button class="ghost acc" data-a="shareOpen">${ico('share')} Share your day</button></div></div>`;
 }
 
 /** Week-complete celebration (fires on day 1 of the next week if the workout goal was hit). */
 function weekSheet(w) {
   const ws = (w - 1) * 7 + 1; let done = 0; for (let d = ws; d < ws + 7; d++) if (!isDayFailed(d)) done++;
   const cells = Array.from({ length: 7 }, (_, i) => { const d = ws + i, ok = !isDayFailed(d); return `<div class="wc ${ok ? 'ok' : 'no'}"><small>${fmtDate(d, { weekday: 'narrow' })}</small>${ico(ok ? 'check' : 'x')}</div>`; }).join('');
-  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true"><div class="ic big-ic" style="background:${tint('#FF9F0A', 20)};color:#FF9F0A">${ico('trophy')}</div><h2>Week ${w} complete${P.name() ? `, ${esc(P.name())}` : ''}</h2><p>${done === 7 ? 'Perfect week — every single habit done.' : `${done} of 7 days complete and all your workouts in.`}</p><div class="wcs">${cells}</div><div class="chips"><div class="chip"><b>${done}/7</b><span>days</span></div><div class="chip"><b>${getWeekWorkoutsTotal(w)}/${cfg.goalWorkouts}</b><span>workouts</span></div><div class="chip"><b>${ico('flame', '#FF9F0A')}${calcStreak(getTodayDayNum())}</b><span>streak</span></div></div><button class="big" data-a="closeSheet">Start week ${w + 1}</button></div></div>`;
+  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true"><div class="ic big-ic" style="background:${tint('#FF9F0A', 20)};color:#FF9F0A">${ico('trophy')}</div><h2>Week ${w} complete${P.name() ? `, ${esc(P.name())}` : ''}</h2><p>${done === 7 ? 'Perfect week — every single habit done.' : `${done} of 7 days complete and all your workouts in.`}</p><div class="wcs">${cells}</div><div class="chips"><div class="chip"><b>${done}/7</b><span>days</span></div><div class="chip"><b>${getWeekWorkoutsTotal(w)}/${cfg.goalWorkouts}</b><span>workouts</span></div><div class="chip"><b>${ico('flame', '#FF9F0A')}${calcStreak(getTodayDayNum())}</b><span>streak</span></div></div><button class="big" data-a="closeSheet">Start week ${w + 1}</button><button class="ghost acc" data-a="wrapWeek">${ico('sparkle')} See your Week ${w} Wrapped</button></div></div>`;
 }
 
 /** Share card color styles. Bold uses the user's accent color as the background. */
@@ -2160,6 +2704,12 @@ function render() {
   else if (ui.sheet === 'cel') sheet = celebrationSheet();
   else if (ui.sheet && ui.sheet.week) sheet = weekSheet(ui.sheet.week);
   else if (ui.sheet === 'share') sheet = shareSheet();
+  else if (ui.sheet === 'plant') sheet = plantSheet();
+  else if (ui.sheet === 'timer' && ui.timer) sheet = timerSheet();
+  else if (ui.sheet && ui.sheet.wrapped) sheet = wrappedSheet(ui.sheet.wrapped);
+  else if (ui.sheet === 'run') sheet = runSheet();
+  else if (ui.sheet === 'meal') sheet = mealSheet();
+  else if (ui.sheet === 'paste') sheet = pasteSheet();
   appEl().innerHTML = scr + tabs + sheet;
   drawToast();
 }
@@ -2177,6 +2727,7 @@ function afterDayChange(was) {
     celebrationShownForDay = t;
     ui.sheet = 'cel';
     confetti();
+    sfx('chime');
   }
 }
 /** Get day n's data object, creating an empty one if needed. */
@@ -2196,7 +2747,7 @@ function confetti() {
 // ════════════════════════════════════════════════════════
 /** Min/max for each − / + setting. */
 function stepLimits(k) {
-  return { challengeDays: [21, 150], owalaCount: [1, 12], dietCalTarget: [1000, 4000], dietProtein: [50, 300], goalWorkouts: [1, 7], goalPages: [1, 100], goalSteps: [1000, 30000] }[k];
+  return { challengeDays: [21, 150], owalaCount: [1, 12], dietCalTarget: [1000, 4000], dietProtein: [50, 300], goalWorkouts: [1, 7], goalPages: [1, 100], goalSteps: [1000, 30000], calRest: [1000, 4000], calRun: [1000, 4500], calLong: [1000, 5000], protMin: [40, 300], protMax: [40, 350] }[k];
 }
 /** Change the habit order: fn gets the current list of ids to rearrange; the result is saved to cfg.habitOrder. */
 function setOrder(fn) { const order = habitList().map(h => h.id); fn(order); cfg.habitOrder = order; }
@@ -2213,7 +2764,7 @@ const A = {
   view: e => { currentDay = +e.dataset.n; swapUI.mode = null; ui.pour = false; },
   jump: e => { const n = +e.dataset.n; if (n > getTodayDayNum()) return; currentDay = n; ui.sheet = null; ui.tab = 'today'; scrollTo(0, 0); },
 
-  toggle: e => { const id = e.dataset.id, n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n); d[id] = !d[id]; afterDayChange(was); },
+  toggle: e => { const id = e.dataset.id, n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n); d[id] = !d[id]; if (d[id]) sfx('pop'); afterDayChange(was); },
   cheat: () => {
     const n = currentDay, was = isDayFullyDone(getTodayDayNum());
     if (isCheatDay(n)) dayObj(n).cheatDay = false;
@@ -2223,7 +2774,7 @@ const A = {
   },
   owala: e => {
     const n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n), i = +e.dataset.i, cur = d.owala || 0;
-    d.owala = i <= cur ? i - 1 : i; d.water = d.owala >= P.owalas(); afterDayChange(was);
+    d.owala = i <= cur ? i - 1 : i; d.water = d.owala >= P.owalas(); if (d.owala > cur) sfx('pop'); afterDayChange(was);
   },
   owalaFill: () => { const n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n), full = !!d.water || (d.owala || 0) >= P.owalas(); d.owala = full ? 0 : P.owalas(); d.water = !full; afterDayChange(was); },
   pour: e => { addWater(P.containers()[+e.dataset.i].oz); },
@@ -2242,6 +2793,7 @@ const A = {
   workout: e => {
     // Same algorithm as before: tapping dot i sets the running weekly total to i
     const i = +e.dataset.i, weekNum = getWeekNum(currentDay), curTotal = getWorkoutsUpToDay(currentDay), nextTotal = i <= curTotal ? i - 1 : i, cutover = cfg.workoutCutoverDay;
+    if (nextTotal > curTotal) sfx('pop');
     if (cutover && currentDay < cutover) setLegacyWeekWorkouts(weekNum, nextTotal);
     else {
       const legacy = getLegacyWeekWorkouts(weekNum), prior = curTotal - getDayWorkouts(currentDay);
@@ -2261,7 +2813,7 @@ const A = {
     setDayCheck(currentDay, 'swap', { habit: swapUI.habit, task: v, done: false });
     swapUI.mode = null; ui.err = '';
   },
-  swapCheck: () => { const was = isDayFullyDone(getTodayDayNum()), s = getSwap(currentDay); if (!s) return; s.done = !s.done; afterDayChange(was); },
+  swapCheck: () => { const was = isDayFullyDone(getTodayDayNum()), s = getSwap(currentDay); if (!s) return; s.done = !s.done; if (s.done) sfx('pop'); afterDayChange(was); },
   swapUndo: () => { const n = currentDay, old = getSwap(n); delete dayObj(n).swap; saveStore(); toast('Swap removed', () => { dayObj(n).swap = old; saveStore(); }); },
 
   undo: () => { const f = ui.toast && ui.toast.undo; ui.toast = null; if (f) f(); },
@@ -2284,7 +2836,7 @@ const A = {
   step: e => {
     const k = e.dataset.k, d = +e.dataset.d;
     if (k === 'goalWater') { const ml = P.unit() === 'ml', cur = waterVal(cfg.goalWater), nv = Math.max(ml ? 1000 : 32, Math.min(ml ? 7500 : 256, cur + d)); cfg.goalWater = ml ? Math.round(nv / ML_PER_OZ) : nv; saveStore(); return; }
-    const L = stepLimits(k), cur = k === 'challengeDays' ? P.days() : k === 'owalaCount' ? P.owalas() : Number(cfg[k] || 0) || (k === 'dietCalTarget' ? 1800 : k === 'dietProtein' ? 150 : 0);
+    const L = stepLimits(k), cur = k === 'challengeDays' ? P.days() : k === 'owalaCount' ? P.owalas() : Number(cfg[k] || 0) || ({ dietCalTarget: 1800, dietProtein: 150, calRest: 1650, calRun: 1800, calLong: 2150, protMin: 170, protMax: 185 }[k] || 0);
     cfg[k] = Math.min(L[1], Math.max(L[0], cur + d)); saveStore();
   },
   waterMode: e => { cfg.waterStyle = e.dataset.k === 'owala' ? 'owala' : 'amount'; saveStore(); },
@@ -2330,6 +2882,7 @@ function addWater(oz) {
   if (d.waterOz == null && d.water) d.waterOz = cfg.goalWater;
   d.waterOz = (d.waterOz || 0) + oz; (d.waterLog || (d.waterLog = [])).push(oz);
   d.water = d.waterOz >= cfg.goalWater;
+  sfx('pop');
   afterDayChange(was);
 }
 
@@ -2406,7 +2959,8 @@ document.addEventListener('input', e => {
   } else if (f === 'hnote') {
     const x = (cfg.extraHabits || []).find(h => h.id === id);
     if (x) x.note = v; else cfg.habitNotes = { ...(cfg.habitNotes || {}), [id]: v };
-  } else if (f === 'cname') { const list = P.containers().map(b => ({ ...b })); list[+e.target.dataset.i].name = v || 'Container'; cfg.waterContainers = list; }
+  } else if (f === 'dnote') { const d = dayObj(currentDay); if (v.trim()) d.note = v; else delete d.note; }
+  else if (f === 'cname') { const list = P.containers().map(b => ({ ...b })); list[+e.target.dataset.i].name = v || 'Container'; cfg.waterContainers = list; }
   else if (f === 'rtext') { const r = P.rewards().map(x => ({ ...x })); r[+e.target.dataset.i].text = v; cfg.rewards = r; }
   else if (f === 'rn') { const x = parseInt(v, 10); if (x > 0) { const r = P.rewards().map(y => ({ ...y })); r[+e.target.dataset.i].n = Math.min(365, x); cfg.rewards = r; } }
   else if (f === 'startDate') { if (ui.newUser && v) ui.newUser.startDate = v; return; } // existing users: handled on change (confirm first)
@@ -2428,6 +2982,754 @@ document.addEventListener('change', e => {
   setTimeout(() => { const a = document.activeElement; if (!a || a.tagName !== 'INPUT') render(); }, 0);
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => cfg && applyTheme());
+
+// ════════════════════════════════════════════════════════
+// FUN FEATURES
+// Everything here is optional and on-device. It only ADDS three optional
+// per-day fields — day.mood (1–5), day.note (text), day.quest (true/false) —
+// plus cfg.sounds and timer lengths. None of them affect streaks or penalties
+// (isDayFailed only looks at the five daily habits).
+// ════════════════════════════════════════════════════════
+
+ICONS.timer = 'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z';
+ICONS.sprout = 'M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6 7-6 0 3-3 6-7 6z';
+ICONS.sparkle = 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4';
+ICONS.play = 'M7 4l13 8-13 8z';
+ICONS.pause = 'M7 4h3v16H7zM14 4h3v16h-3z';
+
+// ── Sounds (Web Audio — no files needed). Off when cfg.sounds === false. ──
+let audioCtx = null;
+/** Play a short synthesized sound: 'pop' for a check-off, 'chime' for a finished day or timer. */
+function sfx(kind) {
+  if (cfg && cfg.sounds === false) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const notes = kind === 'chime' ? [[784, 0], [988, .09], [1319, .18]] : [[620, 0]];
+    notes.forEach(([f, dt]) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, t + dt);
+      if (kind === 'pop') o.frequency.exponentialRampToValueAtTime(940, t + dt + .07);
+      g.gain.setValueAtTime(0.0001, t + dt);
+      g.gain.exponentialRampToValueAtTime(kind === 'chime' ? .16 : .12, t + dt + .012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + (kind === 'chime' ? .55 : .14));
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t + dt); o.stop(t + dt + .6);
+    });
+  } catch (e) {}
+}
+
+// ── Flame levels: the streak flame changes color as it grows ──
+/** Flame color for a streak: orange → red-orange (7) → pink (14) → blue, the hottest (30+). */
+function flameColor(st) {
+  return st >= 30 ? '#64D2FF' : st >= 14 ? '#FF375F' : st >= 7 ? '#FF6B35' : '#FF9F0A';
+}
+
+// ── The plant ──
+// Grows a stage at set numbers of completed days; droops (never dies) after a miss.
+const PLANT_STAGES = [
+  { at: 0,  name: 'Seed' }, { at: 1, name: 'Sprout' }, { at: 3, name: 'Seedling' }, { at: 7, name: 'Young plant' },
+  { at: 14, name: 'Growing' }, { at: 24, name: 'Budding' }, { at: 36, name: 'Blooming' }, { at: 52, name: 'Flourishing' }, { at: 70, name: 'Full bloom' }
+];
+/** How many days have been completed so far (today counts once it's done). */
+function completedDays() {
+  const t = getTodayDayNum(); let c = 0;
+  for (let d = 1; d < t; d++) if (!isDayFailed(d)) c++;
+  return c + (isDayFullyDone(t) ? 1 : 0);
+}
+/** Plant state: { stage, name, next (days to next stage or null), droop } */
+function plantState() {
+  const done = completedDays(), t = getTodayDayNum();
+  let stage = 0; PLANT_STAGES.forEach((s, i) => { if (done >= s.at) stage = i; });
+  const nxt = PLANT_STAGES[stage + 1];
+  // Droops when yesterday was missed and today isn't finished yet
+  const droop = t > 1 && isDayFailed(t - 1) && !isDayFullyDone(t);
+  return { stage, name: PLANT_STAGES[stage].name, next: nxt ? nxt.at - done : null, droop };
+}
+/** Draw the plant (stage 0–8) in a pot. Drooping leaves tilt down and lose color. */
+function plantSvg(stage, droop, size) {
+  const leafCol = droop ? '#9AA05A' : '#34C759', stemCol = droop ? '#8A9A50' : '#2FA84F';
+  const soilY = 84, stemH = stage === 0 ? 0 : 8 + stage * 7.5, topY = soilY - stemH;
+  let g = '';
+  if (stage === 0) g += `<ellipse cx="50" cy="${soilY - 2}" rx="4" ry="3" fill="#8B5E3C"/>`;
+  else {
+    const bend = droop ? 6 : 0;
+    g += `<path d="M50 ${soilY} Q ${50 + bend} ${(soilY + topY) / 2} ${50 + bend * 1.4} ${topY}" stroke="${stemCol}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const pairs = Math.min(stage, 5);
+    for (let i = 0; i < pairs; i++) {
+      const y = soilY - 6 - i * (stemH - 8) / Math.max(1, pairs), side = i % 2 ? 1 : -1, ang = droop ? side * 70 : side * 35;
+      const s = 1 + Math.min(stage, 6) * .08;
+      g += `<ellipse cx="${50 + side * 9 * s}" cy="${y}" rx="${9 * s}" ry="${4 * s}" fill="${leafCol}" transform="rotate(${ang} ${50 + side * 9 * s} ${y})"/>`;
+    }
+    const fx = 50 + (droop ? 8 : 0), acc = P.accent();
+    if (stage === 5) g += `<ellipse cx="${fx}" cy="${topY - 3}" rx="5" ry="7" fill="${acc}"/>`;
+    if (stage >= 6) {
+      const r = stage >= 8 ? 8 : stage === 7 ? 7 : 6;
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g += `<circle cx="${fx + Math.cos(a) * r}" cy="${topY - 4 + Math.sin(a) * r}" r="${r * .75}" fill="${acc}" opacity="${droop ? .6 : 1}"/>`; }
+      g += `<circle cx="${fx}" cy="${topY - 4}" r="${r * .6}" fill="#FFD60A"/>`;
+    }
+    if (stage >= 8) { // a second, smaller flower
+      const y2 = soilY - stemH * .55;
+      for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5; g += `<circle cx="${34 + Math.cos(a) * 4}" cy="${y2 + Math.sin(a) * 4}" r="3.2" fill="${acc}"/>`; }
+      g += `<circle cx="34" cy="${y2}" r="2.4" fill="#FFD60A"/>`;
+    }
+  }
+  return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 100 120" role="img" aria-label="Your plant: ${PLANT_STAGES[stage].name}${droop ? ', drooping' : ''}">${g}
+    <path d="M30 84h40l-5 28a4 4 0 0 1-4 3H39a4 4 0 0 1-4-3z" fill="#C07A4F"/><rect x="27" y="80" width="46" height="8" rx="3" fill="#A9643C"/><ellipse cx="50" cy="83" rx="20" ry="2.5" fill="#5B3A24"/></svg>`;
+}
+/** The plant card on Today (and in the wide left column). */
+function plantCard() {
+  const p = plantState();
+  const line = p.droop ? 'It’s drooping — finish today to perk it up' : p.next != null ? `${p.next} more complete day${p.next === 1 ? '' : 's'} to the next stage` : 'Fully grown. Look at that.';
+  return `<button class="card pad plant" data-a="plantOpen" aria-label="Your plant">${plantSvg(p.stage, p.droop, 54)}<span class="grow"><span class="ds">Your plant · stage ${p.stage + 1} of 9</span><span class="nm big-nm block">${p.name}</span><span class="ds block">${line}</span></span></button>`;
+}
+function plantSheet() {
+  const p = plantState(), done = completedDays();
+  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true">${plantSvg(p.stage, p.droop, 150)}<h2>${p.name}</h2><p>${done} complete day${done === 1 ? '' : 's'} so far. Your plant grows with every complete day — a miss makes it droop, but it never dies.</p>
+  <div class="stages">${PLANT_STAGES.map((s, i) => `<div class="${i <= p.stage ? 'on' : ''}">${plantSvg(i, false, 30)}<small>${s.at}</small></div>`).join('')}</div>
+  <button class="big" data-a="closeSheet">Nice</button></div></div>`;
+}
+
+// ── Daily bonus quest (optional; never affects the streak) ──
+const QUESTS = ['Do 20 squats', 'Drink one extra glass of water', 'Take the stairs every chance you get', 'Text a friend who’d do this with you',
+  'Take a 10-minute walk after dinner', 'No phone for the first 30 minutes', 'Hold a plank for one minute', 'Read 5 bonus pages',
+  'Eat a vegetable at every meal', 'Get to bed 30 minutes early', 'Do 2 minutes of deep breathing', 'Tidy one small space',
+  'Write down 3 things you’re grateful for', 'Try a new healthy recipe', 'Stretch your hips for 2 minutes', 'Walk while you take a call',
+  'Skip sugary drinks today', 'Do 10 pushups', 'Spend 10 minutes outside', 'Compliment someone for real'];
+/** Today's quest — the same for everyone on the same challenge day. */
+const questFor = n => QUESTS[(n * 7 + 3) % QUESTS.length];
+function questCard(n, fut) {
+  const done = !!getDayChecks(n).quest;
+  return `<div class="card"><div class="row">${rowIcon({ color: '#FFD60A', icon: 'sparkle' })}<button class="grow txt" data-a="quest" ${fut ? 'disabled' : ''}><div class="ds">Bonus quest · optional</div><div class="nm">${esc(questFor(n))}</div></button><button class="ck" data-a="quest" ${fut ? 'disabled' : ''} aria-label="Bonus quest done" style="${done ? 'background:#FFD60A;border-color:#FFD60A;color:#1C1C1E' : ''}">${done ? ico('check') : ''}</button></div></div>`;
+}
+
+// ── Day mood + note ──
+const MOODS = ['😫', '😕', '😐', '🙂', '😄'];
+function moodCard(n, fut) {
+  const d = getDayChecks(n);
+  return `<div class="card pad"><div class="nm">How was ${n === getTodayDayNum() ? 'today' : `day ${n}`}?</div>
+    <div class="moods">${MOODS.map((m, i) => `<button class="${d.mood === i + 1 ? 'on' : ''}" data-a="mood" data-v="${i + 1}" ${fut ? 'disabled' : ''} aria-label="Mood ${i + 1} of 5">${m}</button>`).join('')}</div>
+    <input type="text" class="note-in" maxlength="120" placeholder="A note for future you (optional)" value="${esc(d.note || '')}" data-f="dnote" ${fut ? 'disabled' : ''} aria-label="Day note"></div>`;
+}
+
+/** Extra Today cards: quest, mood/note, and the plant (phones; wide screens show the plant on the left) */
+function funTodayCards(n, fut) {
+  return `${fut ? '' : questCard(n, fut)}${fut ? '' : moodCard(n, fut)}<div class="narrowonly">${plantCard()}</div>`;
+}
+
+// ── Timers for Stretch and Pages ──
+const TIMER_DEFAULT = { stretch: 5, pages: 15 };
+const timerMins = id => (cfg.timerMins || {})[id] || TIMER_DEFAULT[id] || 10;
+let timerTick = null;
+/** Start/continue the timer loop: updates the numbers without re-rendering the page. */
+function timerLoop() {
+  clearInterval(timerTick);
+  timerTick = setInterval(() => {
+    const t = ui.timer; if (!t) { clearInterval(timerTick); return; }
+    const left = t.end ? Math.max(0, t.end - Date.now()) : t.left;
+    const el = document.getElementById('tmText'), arc = document.getElementById('tmArc');
+    if (el) el.textContent = mmss(left);
+    if (arc) arc.setAttribute('stroke-dasharray', `${(1 - left / t.total) * 565} 565`);
+    if (t.end && left <= 0) { t.end = null; t.left = 0; t.finished = true; clearInterval(timerTick); sfx('chime'); render(); }
+  }, 250);
+}
+const mmss = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function timerSheet() {
+  const t = ui.timer, h = habitById(t.id), left = t.end ? Math.max(0, t.end - Date.now()) : t.left, running = !!t.end;
+  const already = !!getDayChecks(currentDay)[t.id];
+  return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true"><div class="ds">${esc(h.name)} timer</div>
+    <svg width="200" height="200" viewBox="0 0 200 200" class="tm"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--track)" stroke-width="14"/><circle id="tmArc" cx="100" cy="100" r="90" fill="none" stroke="${h.color}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(1 - left / t.total) * 565} 565" transform="rotate(-90 100 100)"/><text id="tmText" x="100" y="112" text-anchor="middle" font-size="40" font-weight="700" fill="var(--ink)">${mmss(left)}</text></svg>
+    ${t.finished ? `<h2>Time’s up</h2><p>${already ? `${esc(h.name)} is already checked off.` : `Nice work. Check off ${esc(h.name)}?`}</p>${already ? '' : `<button class="big" data-a="timerDone">Mark ${esc(h.name)} done</button>`}`
+      : `<div class="stp center-row">${running ? '' : `<button data-a="timerMins" data-d="-1" aria-label="One minute less">−</button>`}<b>${Math.round(t.total / 60000)} min</b>${running ? '' : `<button data-a="timerMins" data-d="1" aria-label="One minute more">+</button>`}</div>
+         <button class="big" data-a="timerGo">${running ? 'Pause' : left < t.total ? 'Resume' : 'Start'}</button>`}
+    <button class="ghost" data-a="timerClose">Close</button></div></div>`;
+}
+
+// ── Badges (computed from history; nothing stored) ──
+/** Longest run of consecutive days where habit `id` was covered. */
+function longestHabitRun(id) {
+  const t = getTodayDayNum(); let best = 0, cur = 0;
+  for (let d = 1; d <= t; d++) { if (covered(d, id)) { cur++; best = Math.max(best, cur); } else if (d < t) cur = 0; }
+  return best;
+}
+function funBadges() {
+  const t = getTodayDayNum(), lastDone = isDayFullyDone(t) ? t : t - 1;
+  let pagesDays = 0, quests = 0, notes = 0, comeback = false, noSwapWeek = false;
+  for (let d = 1; d <= t; d++) {
+    const c = getDayChecks(d);
+    if (c.pages) pagesDays++; if (c.quest) quests++; if ((c.note || '').trim()) notes++;
+    if (d >= 2 && d <= lastDone && isDayFailed(d - 1) && !isDayFailed(d)) comeback = true;
+  }
+  for (let w = 1; w <= Math.floor((t - 1) / 7); w++) {
+    let ok = !isWeekFailed(w); for (let d = (w - 1) * 7 + 1; d <= w * 7; d++) if (isDayFailed(d) || usedSwap(d)) ok = false;
+    if (ok) noSwapWeek = true;
+  }
+  const pagesRead = pagesDays * cfg.goalPages;
+  return [
+    { t: 'Hydration Hero', d: '7 water days in a row', ok: longestHabitRun('water') >= 7, ic: 'drop', c: '#0A84FF' },
+    { t: 'Bookworm', d: `100 pages read · ${pagesRead} so far`, ok: pagesRead >= 100, ic: 'book', c: '#FFD60A' },
+    { t: 'Comeback', d: 'A full day right after a miss', ok: comeback, ic: 'undo', c: '#30D158' },
+    { t: 'No-Swap Week', d: 'A perfect week without swaps', ok: noSwapWeek, ic: 'star', c: '#BF5AF2' },
+    { t: 'Halfway', d: `Past day ${Math.ceil(P.days() / 2)}`, ok: t > Math.ceil(P.days() / 2), ic: 'flame', c: '#FF9F0A' },
+    { t: 'Perfect Month', d: '30 complete days in a row', ok: longestStreak() >= 30, ic: 'trophy', c: '#FF375F' },
+    { t: 'Quest Master', d: `10 bonus quests · ${quests} so far`, ok: quests >= 10, ic: 'sparkle', c: '#FFD60A' },
+    { t: 'Reflective', d: `7 day notes · ${notes} so far`, ok: notes >= 7, ic: 'book', c: '#64D2FF' }
+  ];
+}
+
+/** Mood row for the Stats tab: last 14 days, with a dot showing whether each day was complete. */
+function moodChart() {
+  const t = getTodayDayNum(), from = Math.max(1, t - 13);
+  let any = false;
+  const cells = [];
+  for (let d = from; d <= t; d++) {
+    const m = getDayChecks(d).mood; if (m) any = true;
+    const st = d < t || isDayFullyDone(d) ? (isDayFailed(d) ? 'var(--red)' : 'var(--acc)') : 'var(--track)';
+    cells.push(`<div class="mc"><span>${m ? MOODS[m - 1] : '·'}</span><i style="background:${st}"></i><small>${fmtDate(d, { day: 'numeric' })}</small></div>`);
+  }
+  return `<div class="sec">Mood · last 14 days</div><div class="card pad">${any ? `<div class="mrow">${cells.join('')}</div><div class="ds">Dot = day complete (your color) or missed (red)</div>` : '<div class="ds">Tap a mood on Today and it shows up here — handy for spotting patterns.</div>'}</div>`;
+}
+
+// ── SWEEPS Wrapped ──
+/** Collect stats for a range of days (from..to, inclusive, only days that have happened). */
+function wrapStats(from, to) {
+  const t = getTodayDayNum(); to = Math.min(to, isDayFullyDone(t) ? t : t - 1);
+  const n = Math.max(0, to - from + 1), daily = habitList().filter(h => SWAP_HABITS.includes(h.id));
+  let done = 0, swaps = 0, cheats = 0, owalas = 0, oz = 0, pages = 0, quests = 0, moodSum = 0, moodN = 0, best = 0, cur = 0;
+  const swapTasks = {};
+  const hit = Object.fromEntries(daily.map(h => [h.id, 0]));
+  for (let d = from; d <= to; d++) {
+    const c = getDayChecks(d), ok = !isDayFailed(d);
+    if (ok) { done++; cur++; best = Math.max(best, cur); } else cur = 0;
+    const s = getSwap(d); if (s) { swaps++; swapTasks[s.task] = (swapTasks[s.task] || 0) + 1; }
+    if (c.cheatDay) cheats++;
+    owalas += c.owala || 0; oz += c.waterOz || 0; if (c.pages) pages += cfg.goalPages; if (c.quest) quests++;
+    if (c.mood) { moodSum += c.mood; moodN++; }
+    daily.forEach(h => { if (covered(d, h.id)) hit[h.id]++; });
+  }
+  const ranked = daily.map(h => ({ h, r: n ? hit[h.id] / n : 0 })).sort((a, b) => b.r - a.r);
+  const favSwap = Object.entries(swapTasks).sort((a, b) => b[1] - a[1])[0];
+  let workouts = 0; for (let w = getWeekNum(from); w <= getWeekNum(Math.max(from, to)); w++) workouts += getWeekWorkoutsTotal(w);
+  return { n, done, swaps, cheats, owalas, oz, pages, quests, mood: moodN ? Math.round(moodSum / moodN) : 0, best, top: ranked[0], low: ranked[ranked.length - 1], favSwap, workouts };
+}
+function wrappedSheet(kind) {
+  const t = getTodayDayNum(), w = kind === 'week' ? Math.max(1, getWeekNum(t) - (isDayFullyDone(t) && (t % 7 === 0) ? 0 : 1)) : 0;
+  const from = kind === 'week' ? (w - 1) * 7 + 1 : 1, to = kind === 'week' ? w * 7 : t;
+  const s = wrapStats(from, to), name = P.name();
+  const title = kind === 'week' ? `Week ${w} Wrapped` : `${esc(P.challenge())} Wrapped`;
+  if (!s.n) return `<div class="ov"><div class="sheet center" role="dialog" aria-modal="true"><h2>${title}</h2><p>Nothing to wrap yet — finish a day first.</p><button class="big" data-a="closeSheet">OK</button></div></div>`;
+  const water = P.waterMode() === 'owala' ? `${s.owalas} Owalas` : `${waterText(s.oz)}`;
+  const slides = [
+    { bg: P.accent(), big: name ? `${esc(name)}’s` : 'Your', mid: title, small: kind === 'week' ? `${fmtDate(from, { month: 'short', day: 'numeric' })} – ${fmtDate(Math.min(to, t), { month: 'short', day: 'numeric' })}` : `${s.n} days so far` },
+    { bg: '#0A84FF', big: `${s.done}/${s.n}`, mid: 'days complete', small: s.done === s.n ? 'Every single one. Wow.' : `${s.n - s.done} missed — and you kept going.` },
+    { bg: '#FF9F0A', big: `${s.best}`, mid: 'best streak', small: s.best >= 7 ? 'That’s a real habit now.' : 'Momentum is building.' },
+    { bg: s.top.h.color, big: esc(s.top.h.name), mid: 'your most consistent habit', small: `${Math.round(s.top.r * 100)}% of days${s.low.h.id !== s.top.h.id && s.low.r < 1 ? ` · ${esc(s.low.h.name)} needs some love (${Math.round(s.low.r * 100)}%)` : ''}` },
+    { bg: '#64D2FF', big: water, mid: 'of water', small: `${s.pages.toLocaleString()} pages read · ${s.workouts} workout${s.workouts === 1 ? '' : 's'}` },
+    { bg: '#BF5AF2', big: `${s.swaps}`, mid: `swap${s.swaps === 1 ? '' : 's'} used`, small: s.favSwap ? `Favorite swap: ${esc(s.favSwap[0])}` : 'No swaps needed. Respect.' },
+    { bg: '#30D158', big: s.mood ? MOODS[s.mood - 1] : `${s.quests}`, mid: s.mood ? 'your average mood' : `bonus quest${s.quests === 1 ? '' : 's'} done`, small: s.mood ? `${s.quests} bonus quest${s.quests === 1 ? '' : 's'} done` : 'Tap a mood each day to see it here.' },
+    { bg: '#1C1C1E', big: P.why() ? `“${esc(P.why())}”` : 'Keep going.', mid: kind === 'week' ? `On to week ${w + 1}` : `${Math.max(0, getTotalGoal(t) - t)} days to go`, small: 'Share your progress', share: true }
+  ];
+  return `<div class="ov"><div class="sheet wrap" role="dialog" aria-modal="true" aria-label="${title}"><div class="slides" id="slides">${slides.map((sl, i) => `<section class="slide" style="background:${sl.bg};color:${onColor(sl.bg)}"><small>${i + 1} / ${slides.length}</small><b class="${sl.big.length > 12 ? 'long' : ''}">${sl.big}</b><span>${sl.mid}</span><em>${sl.small}</em>${sl.share ? '<button class="pill wshare" data-a="shareOpen">Share image</button>' : ''}</section>`).join('')}</div>
+    <div class="wnav"><button class="pill" style="color:var(--sub)" data-a="slidePrev" aria-label="Previous">‹ Back</button><span class="ds">Swipe or tap</span><button class="pill" style="color:var(--acc)" data-a="slideNext" aria-label="Next">Next ›</button></div>
+    <button class="ghost" data-a="closeSheet">Close</button></div></div>`;
+}
+/** Scroll the Wrapped slides by one */
+function slideBy(dir) { const el = document.getElementById('slides'); if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' }); }
+
+// ── Big moments: halfway and the final 10 days ──
+function bigMoment(n) {
+  const half = Math.ceil(P.days() / 2), left = getTotalGoal(n) - n;
+  if (n === half) return 'Halfway there. Everything from here is downhill.';
+  if (left === 10) return 'Final 10 days. Finish strong.';
+  if (left === 0) return 'That’s the whole challenge. You did it.';
+  return '';
+}
+
+// ── Actions for the fun features ──
+Object.assign(A, {
+  quest: () => { const d = dayObj(currentDay); d.quest = !d.quest; if (d.quest) { sfx('pop'); } saveStore(); },
+  mood: e => { const d = dayObj(currentDay), v = +e.dataset.v; d.mood = d.mood === v ? undefined : v; if (d.mood === undefined) delete d.mood; saveStore(); },
+  plantOpen: () => { ui.sheet = 'plant'; },
+  wrapWeek: () => { ui.sheet = { wrapped: 'week' }; },
+  wrapAll: () => { ui.sheet = { wrapped: 'all' }; },
+  slideNext: () => { slideBy(1); return 'keep'; },
+  slidePrev: () => { slideBy(-1); return 'keep'; },
+  timerOpen: e => { const id = e.dataset.id, total = timerMins(id) * 60000; ui.timer = { id, total, left: total, end: null, finished: false }; ui.sheet = 'timer'; },
+  timerMins: e => { const t = ui.timer, m = Math.max(1, Math.min(60, Math.round(t.total / 60000) + +e.dataset.d)); t.total = t.left = m * 60000; cfg.timerMins = { ...(cfg.timerMins || {}), [t.id]: m }; saveStore(); },
+  timerGo: () => { const t = ui.timer; if (t.end) { t.left = Math.max(0, t.end - Date.now()); t.end = null; clearInterval(timerTick); } else { t.end = Date.now() + t.left; timerLoop(); } },
+  timerDone: () => { const was = isDayFullyDone(getTodayDayNum()), id = ui.timer.id; dayObj(currentDay)[id] = true; ui.timer = null; ui.sheet = null; clearInterval(timerTick); sfx('pop'); afterDayChange(was); },
+  timerClose: () => { ui.timer = null; ui.sheet = null; clearInterval(timerTick); },
+  sounds: () => { cfg.sounds = cfg.sounds === false; saveStore(); if (cfg.sounds) sfx('pop'); }
+});
+
+// ════════════════════════════════════════════════════════
+// TRAINING + FUEL (both optional; off unless turned on in Settings)
+//
+// Training: shows the day's session from a plan, lets you log a run
+//   (distance, average heart rate, minutes) and a strength session.
+// Fuel: a quick calories + protein log against a target that depends on
+//   the day's session (rest / run / long run). It checks off Eat on its own
+//   when the day lands in range.
+// Coach codes: Claude reads your screenshots in chat and hands back a short
+//   code ("SWEEPS:…"). Pasting it fills in a run, meals or the training plan.
+//   Nothing is sent anywhere; the app only reads what you paste.
+//
+// NEW STORED FIELDS (all optional, safe defaults):
+//   cfg.trainOn, cfg.mealsOn            switches (default off)
+//   cfg.trainRace, cfg.trainRaceDate    race name + 'YYYY-MM-DD'
+//   cfg.trainBlocks  [{ to:'YYYY-MM-DD', name }]  training phases, in order
+//   cfg.trainWeek    { 0..6: session }   weekly pattern (0 = Sunday)
+//   cfg.trainPlan    { 'YYYY-MM-DD': session }  exact sessions (from codes)
+//   cfg.calRest, cfg.calRun, cfg.calLong, cfg.protMin, cfg.protMax  targets
+//   cfg.foods        [{ n, cal, p, u }]  saved foods (u = times used)
+//   day.run  { mi, hr, min }   day.lift  true   day.meals [{ n, cal, p }]
+//   day.eatAuto  true when Eat was checked by the meal log (so it can undo it)
+// A session is { t, mi, hr, s, note }: t = type (see SESS), mi = miles,
+//   hr = heart-rate cap, s = 'full' | 'short' strength after, note = details.
+// ════════════════════════════════════════════════════════
+
+/** Session types: label + color. Purple and red stay reserved for swaps/misses. */
+const SESS = {
+  easy:      { l: 'Easy run',  c: '#30D158', run: true },
+  long:      { l: 'Long run',  c: '#0A84FF', run: true, long: true },
+  tempo:     { l: 'Tempo',     c: '#FF9F0A', run: true },
+  intervals: { l: 'Intervals', c: '#FF375F', run: true },
+  shake:     { l: 'Shakeout',  c: '#64D2FF', run: true },
+  race:      { l: 'Race day',  c: '#FFD60A', run: true, long: true },
+  strength:  { l: 'Strength',  c: '#AC8E68' },
+  rest:      { l: 'Rest day',  c: '#8E8E93' }
+};
+/** Default weekly pattern (0 = Sunday). Used for any date without an exact plan entry. */
+const TRAIN_WEEK_DEFAULT = {
+  0: { t: 'rest' }, 1: { t: 'easy', mi: 3, hr: 155 }, 2: { t: 'rest' }, 3: { t: 'easy', mi: 4, hr: 155, s: 'full' },
+  4: { t: 'rest' }, 5: { t: 'strength', s: 'short' }, 6: { t: 'long', mi: 6, hr: 160 }
+};
+const STRENGTH = {
+  full: 'Squats ×15–20 · lunges ×12/leg · single-leg deadlifts ×10/leg · plank 30s ×3 · glute bridges ×20 · calf raises ×20 · push-ups ×12–15',
+  short: 'Single-leg deadlifts ×10/leg · glute bridges ×20 · calf raises ×20 · plank 30s ×3 (~20 min)'
+};
+
+/** Training/fuel preferences, each with a safe default. */
+const T = {
+  on:      () => !!cfg.trainOn,
+  meals:   () => !!cfg.mealsOn,
+  race:    () => (cfg.trainRace || '').trim(),
+  raceDate:() => cfg.trainRaceDate || '',
+  blocks:  () => Array.isArray(cfg.trainBlocks) ? cfg.trainBlocks : [],
+  week:    () => ({ ...TRAIN_WEEK_DEFAULT, ...(cfg.trainWeek || {}) }),
+  foods:   () => Array.isArray(cfg.foods) ? cfg.foods : [],
+  targets: () => ({ rest: cfg.calRest || 1650, run: cfg.calRun || 1800, long: cfg.calLong || 2150, pMin: cfg.protMin || 170, pMax: cfg.protMax || 185 })
+};
+
+// ── Dates ──
+/** 'YYYY-MM-DD' for a Date, in local time. */
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** 'YYYY-MM-DD' of challenge day n. */
+const isoOfDay = n => { const d = parseDate(cfg.startDate); d.setDate(d.getDate() + n - 1); return isoDate(d); };
+/** Challenge day number of a 'YYYY-MM-DD' date (can be < 1 or past the end). */
+const dayOfIso = s => Math.round((parseDate(s) - parseDate(cfg.startDate)) / 86400000) + 1;
+/** Whole days from today (real calendar) to a 'YYYY-MM-DD' date. */
+const daysUntil = s => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((parseDate(s) - t) / 86400000); };
+
+// ── Plan lookups ──
+/** The planned session for challenge day n: an exact plan entry if there is one, else the weekly pattern. */
+function sessionFor(n) {
+  const iso = isoOfDay(n), p = (cfg.trainPlan || {})[iso];
+  const s = p ? { ...p } : { ...(T.week()[parseDate(iso).getDay()] || { t: 'rest' }) };
+  if (!SESS[s.t]) s.t = 'rest';
+  return s;
+}
+/** Short title, e.g. "Easy run · 3 mi". */
+const sessTitle = s => `${SESS[s.t].l}${s.mi ? ` · ${s.mi} mi` : ''}`;
+/** Detail line, e.g. "5.0–5.2 mph · HR under 155 · + strength". */
+function sessDetail(s) {
+  const bits = [];
+  if (s.note) bits.push(esc(s.note));
+  if (SESS[s.t].run && s.hr) bits.push(`HR under ${s.hr}`);
+  if (s.s && s.t !== 'strength') bits.push('+ strength after');
+  if (s.t === 'strength' && !s.note) bits.push(s.s === 'full' ? 'Full circuit' : 'Legs + core, about 20 min');
+  if (s.t === 'rest' && !s.note) bits.push('Recovery is part of the plan');
+  return bits.join(' · ');
+}
+/** Which training block a date falls in (first block whose end date is on/after it). */
+const blockFor = iso => T.blocks().find(b => b.to && iso <= b.to);
+/** Food target type for day n: long run → 'long', any run → 'run', otherwise 'rest'. */
+function dayType(n) {
+  if (!T.on()) return 'run';
+  const s = sessionFor(n);
+  return SESS[s.t].long ? 'long' : SESS[s.t].run ? 'run' : 'rest';
+}
+/** Pace text from miles + minutes, e.g. "11:20/mi". */
+const paceText = (mi, min) => { if (!(mi > 0 && min > 0)) return ''; const s = Math.round(min * 60 / mi); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}/mi`; };
+/** Days of the calendar week (Mon–Sun) containing day n, limited to the challenge. */
+function calWeek(n) {
+  const dow = (parseDate(isoOfDay(n)).getDay() + 6) % 7; // Monday = 0
+  return Array.from({ length: 7 }, (_, i) => n - dow + i);
+}
+
+/** Logging a run (or strength) also counts as that day's workout for the Exercise habit, if none is logged yet. */
+function creditWorkout(n) {
+  if (cfg.workoutCutoverDay && n < cfg.workoutCutoverDay) return; // old weekly-total days: leave alone
+  if (!(getDayWorkouts(n) > 0)) dayObj(n).workoutCount = 1;
+}
+
+// ── Meals ──
+const mealTotals = n => (getDayChecks(n).meals || []).reduce((a, m) => ({ cal: a.cal + (m.cal || 0), p: a.p + (m.p || 0) }), { cal: 0, p: 0 });
+const calTarget = n => T.targets()[dayType(n)];
+/**
+ * Keep Eat in step with the meal log. Checks Eat when calories are at or
+ * under target AND protein reached the minimum. If the log checked it and the
+ * day later goes out of range, it unchecks it again. A check the user made by
+ * hand (no eatAuto flag) is never removed.
+ */
+function syncEat(n) {
+  if (!T.meals()) return;
+  const d = dayObj(n), m = d.meals || [];
+  if (!m.length) { if (d.eatAuto) { d.eat = false; delete d.eatAuto; } return; }
+  const t = mealTotals(n), met = t.cal <= calTarget(n) && t.p >= T.targets().pMin;
+  if (met && !d.eat) { d.eat = true; d.eatAuto = true; }
+  else if (!met && d.eatAuto) { d.eat = false; delete d.eatAuto; }
+}
+/** Save a food for one-tap re-logging (same name → updated numbers, use count +1). Keeps the 60 most used. */
+function rememberFood(n, cal, p) {
+  const list = T.foods().map(f => ({ ...f })), k = n.trim().toLowerCase();
+  if (!k || k === 'meal') return;
+  const f = list.find(x => x.n.toLowerCase() === k);
+  if (f) { f.cal = cal; f.p = p; f.u = (f.u || 0) + 1; } else list.push({ n: n.trim().slice(0, 40), cal, p, u: 1 });
+  cfg.foods = list.sort((a, b) => (b.u || 0) - (a.u || 0)).slice(0, 60);
+}
+/** Add a meal to day n (and remember the food). */
+function addMeal(n, name, cal, p) {
+  const d = dayObj(n);
+  (d.meals || (d.meals = [])).push({ n: (name || 'Meal').trim().slice(0, 40) || 'Meal', cal: Math.max(0, Math.round(cal)), p: Math.max(0, Math.round(p)) });
+  rememberFood(name || '', Math.round(cal), Math.round(p));
+  syncEat(n);
+}
+
+// ════════════════════════════════════════════════════════
+// TODAY CARDS
+// ════════════════════════════════════════════════════════
+/** The Training card: race countdown, today's session, the logged run and this week's miles. */
+function trainingCard(n, fut) {
+  const s = sessionFor(n), meta = SESS[s.t], d = getDayChecks(n), today = getTodayDayNum(), iso = isoOfDay(n);
+  const head = [];
+  if (T.race()) head.push(esc(T.race()));
+  if (T.raceDate()) { const k = daysUntil(T.raceDate()); if (k >= 0) head.push(k === 0 ? 'today!' : `${k} days`); }
+  const b = blockFor(iso); if (b) head.push(esc(b.name));
+
+  const when = n === today ? 'Today' : fmtDate(n, { weekday: 'long' });
+  let result = '';
+  if (d.run) {
+    const r = d.run, cap = s.hr, over = cap && r.hr ? r.hr - cap : 0;
+    const badge = !r.hr ? '' : !cap ? `<span class="tbadge">${r.hr} avg HR</span>`
+      : over <= 0 ? `<span class="tbadge ok">${ico('check')} ${r.hr} avg · under ${cap}</span>` : `<span class="tbadge warn">${r.hr} avg · ${over} over ${cap}</span>`;
+    result = `<div class="tres"><b>${r.mi} mi</b>${r.min ? `<span>${Math.round(r.min)} min</span>` : ''}${paceText(r.mi, r.min) ? `<span>${paceText(r.mi, r.min)}</span>` : ''}${badge}</div>`;
+  }
+  const needLift = !!s.s || s.t === 'strength';
+  const lift = needLift ? `<button class="tlift${d.lift ? ' on' : ''}" data-a="liftToggle" ${fut ? 'disabled' : ''} aria-pressed="${!!d.lift}"><span class="ck sm" style="${d.lift ? 'background:#AC8E68;border-color:#AC8E68;color:#fff' : ''}">${d.lift ? ico('check') : ''}</span><span class="grow"><span class="nm">Strength${s.s === 'short' ? ' · short' : s.s === 'full' ? ' · full circuit' : ''}</span><span class="ds block">${STRENGTH[s.s] || STRENGTH.short}</span></span></button>` : '';
+  const logBtn = fut ? '' : meta.run || d.run ? `<button class="pill" style="color:${meta.run ? meta.c : 'var(--acc)'}" data-a="runOpen">${d.run ? 'Edit run' : 'Log run'}</button>` : `<button class="pill plain" data-a="runOpen">Log a run</button>`;
+
+  // This week's miles (Mon–Sun): planned vs done
+  const wk = calWeek(n); let plan = 0, done = 0;
+  const pmOf = k => { if (k < 1) return 0; const x = sessionFor(k); return SESS[x.t].run ? x.mi || 0 : 0; };
+  const top = Math.max(1, ...wk.map(k => Math.max(pmOf(k), k >= 1 ? (getDayChecks(k).run || {}).mi || 0 : 0)));
+  const bars = wk.map(k => {
+    const ok = k >= 1, ss = ok ? sessionFor(k) : { t: 'rest' }, dd = ok ? getDayChecks(k) : {}, pm = SESS[ss.t].run ? (ss.mi || 0) : 0, dm = dd.run ? (dd.run.mi || 0) : 0;
+    plan += pm; done += dm;
+    const missed = ok && k < today && pm && !dm;
+    return `<div class="tday${k === n ? ' sel' : ''}"><div class="tcol"><i class="tp" style="height:${pm / top * 100}%"></i><i class="td${missed ? ' miss' : ''}" style="height:${dm / top * 100}%;background:${SESS[ss.t].c}"></i></div><small>${ok ? fmtDate(k, { weekday: 'narrow' }) : ''}</small></div>`;
+  }).join('');
+  const r1 = x => Math.round(x * 10) / 10;
+
+  return `<div class="card pad train" style="--tc:${meta.c}">
+    ${head.length ? `<div class="ds thead">${ico('flag')} ${head.join(' · ')}</div>` : ''}
+    <div class="row-between"><div class="grow"><div class="ds">${when}</div><div class="nm big-nm">${sessTitle(s)}</div><div class="ds">${sessDetail(s)}</div></div>${logBtn}</div>
+    ${result}${lift}
+    <div class="tweek"><div class="tbars">${bars}</div><div class="tsum"><b>${r1(done)}</b><span>of ${r1(plan)} mi<br>this week</span></div></div>
+    <div class="tbtns"><button data-a="coachShare">${ico('share')} Send week to coach</button><button data-a="pasteOpen">${ico('paste')} Paste code</button></div>
+  </div>`;
+}
+
+/** The Fuel card: calories and protein against today's target, the meals logged, quick re-log chips. */
+function mealCard(n, fut) {
+  const tg = T.targets(), type = dayType(n), cap = tg[type], tot = mealTotals(n), meals = getDayChecks(n).meals || [];
+  const left = cap - tot.cal, cpct = Math.min(100, tot.cal / cap * 100), ppct = Math.min(100, tot.p / tg.pMax * 100);
+  const label = { rest: 'Rest day', run: 'Run day', long: 'Long-run day' }[type];
+  const quick = fut ? '' : T.foods().slice(0, 4).map((f, i) => `<button data-a="foodLog" data-i="${i}">+ ${esc(f.n)} <small>${f.cal}</small></button>`).join('');
+  const pOk = tot.p >= tg.pMin;
+  return `<div class="card pad fuel">
+    <div class="row-between"><div class="grow"><div class="ds">Fuel · ${label}</div><div class="nm big-nm">${tot.cal.toLocaleString()} <span class="ds inl">/ ${cap.toLocaleString()} kcal</span></div></div><div class="right"><b class="fleft${left < 0 ? ' over' : ''}">${Math.abs(left).toLocaleString()}</b><div class="ds">${left < 0 ? 'over' : 'left'}</div></div></div>
+    <div class="wbar"><i style="width:${cpct}%;background:${left < 0 ? '#FF9F0A' : 'var(--acc)'}"></i></div>
+    <div class="row-between ds"><span>Protein <b class="${pOk ? 'okc' : ''}">${tot.p} g</b> of ${tg.pMin}–${tg.pMax}</span>${pOk ? `<span class="okc">${ico('check')} hit</span>` : `<span>${tg.pMin - tot.p} g to go</span>`}</div>
+    <div class="wbar"><i style="width:${ppct}%;background:#0A84FF"></i><u style="left:${tg.pMin / tg.pMax * 100}%"></u></div>
+    ${meals.length ? `<div class="mlist">${meals.map((m, i) => `<div class="mrow2"><span class="grow">${esc(m.n)}</span><span class="ds">${m.cal} kcal · ${m.p} g</span>${fut ? '' : `<button class="x" data-a="mealDel" data-i="${i}" aria-label="Remove ${esc(m.n)}">${ico('x')}</button>`}</div>`).join('')}</div>` : `<div class="ds">Nothing logged yet. Eat checks itself off when you land under ${cap.toLocaleString()} with ${tg.pMin} g+ protein.</div>`}
+    ${quick ? `<div class="qfood">${quick}</div>` : ''}
+    ${fut ? '' : `<div class="tbtns"><button class="pri" data-a="mealOpen">${ico('plus')} Add meal</button><button data-a="pasteOpen">${ico('paste')} Paste code</button></div>`}
+  </div>`;
+}
+
+/**
+ * Extra Today cards, in pairs. On the Duo's inner screen held upright, each
+ * pair sits side by side (.duo2) so the width is used; elsewhere they stack.
+ */
+funTodayCards = function (n, fut) {
+  const coach2 = (T.on() ? `<div class="nowide">${trainingCard(n, fut)}</div>` : '') + (T.meals() ? mealCard(n, fut) : '');
+  return `${coach2 ? `<div class="duo2">${coach2}</div>` : ''}${fut ? '' : `<div class="duo2">${questCard(n, fut)}${moodCard(n, fut)}</div>`}<div class="narrowonly">${plantCard()}</div>`;
+};
+
+/** On the Duo opened sideways, the Training card moves to the left column (beside the habits). */
+const _sidePanels = sidePanels;
+sidePanels = function (n) {
+  return (T.on() ? `<div class="w2only">${trainingCard(n, n > getTodayDayNum())}</div>` : '') + _sidePanels(n);
+};
+
+/** With the meal log on, the Eat row shows the running total instead of the diet goal. */
+const _habitSub = habitSub;
+habitSub = function (h) {
+  if (h.id === 'eat' && T.meals() && ui.tab === 'today') { const t = mealTotals(currentDay); return `${t.cal.toLocaleString()} / ${calTarget(currentDay).toLocaleString()} kcal · ${t.p} g protein`; }
+  if (h.id === 'exercise' && T.on() && ui.tab === 'today') { const s = sessionFor(currentDay); return `${sessTitle(s)} today`; }
+  return _habitSub(h);
+};
+
+// ════════════════════════════════════════════════════════
+// SHEETS
+// ════════════════════════════════════════════════════════
+/** Log or edit the day's run. */
+function runSheet() {
+  const n = currentDay, s = sessionFor(n), r = getDayChecks(n).run || {};
+  const num = (id, lbl, v, ph, mode) => `<label class="lbl" for="${id}">${lbl}</label><input id="${id}" class="tin" type="number" inputmode="${mode}" step="any" min="0" value="${v || ''}" placeholder="${ph}">`;
+  return `<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><div class="ds">${n === getTodayDayNum() ? 'Today' : fmtDate(n, { weekday: 'long', month: 'short', day: 'numeric' })} · planned: ${sessTitle(s)}</div><h2>${r.mi ? 'Edit run' : 'Log your run'}</h2>
+    <div class="tgrid">${num('runMi', 'Miles', r.mi, s.mi || '3', 'decimal')}${num('runHr', 'Avg HR', r.hr, s.hr ? `under ${s.hr}` : '150', 'numeric')}${num('runMin', 'Minutes', r.min, '35', 'decimal')}</div>
+    ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+    <p class="ds">Use the treadmill’s distance and the watch’s heart rate. Logging counts as today’s workout.</p>
+    <button class="big" data-a="runSave">Save run</button>${r.mi ? '<button class="ghost dang" data-a="runDel">Delete this run</button>' : ''}<button class="ghost" data-a="closeSheet">Cancel</button></div></div>`;
+}
+/** Add a meal: type it, or tap a saved food. */
+function mealSheet() {
+  const foods = T.foods();
+  return `<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Add a meal</h2>
+    <label class="lbl" for="mealN">What was it?</label><input id="mealN" class="tin" type="text" maxlength="40" placeholder="Chicken burrito bowl" enterkeyhint="next">
+    <div class="tgrid two"><div><label class="lbl" for="mealCal">Calories</label><input id="mealCal" class="tin" type="number" inputmode="numeric" min="0" placeholder="650"></div><div><label class="lbl" for="mealP">Protein (g)</label><input id="mealP" class="tin" type="number" inputmode="numeric" min="0" placeholder="45"></div></div>
+    ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+    <button class="big" data-a="mealSave">Add meal</button>
+    ${foods.length ? `<div class="lbl">Saved foods · tap to add</div><div class="qfood big">${foods.map((f, i) => `<button data-a="foodLog" data-i="${i}">${esc(f.n)} <small>${f.cal} kcal · ${f.p} g</small></button>`).join('')}</div>` : '<p class="ds">Every meal you add is saved here for one-tap logging next time.</p>'}
+    <p class="ds">Not sure of the numbers? Send Claude a photo with the total weight, then paste the code it gives you.</p>
+    <button class="ghost" data-a="pasteOpen">Paste a code instead</button><button class="ghost" data-a="closeSheet">Cancel</button></div></div>`;
+}
+/** Paste a code from Claude (a run, meals, or a training plan). */
+function pasteSheet() {
+  return `<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Paste a code from Claude</h2>
+    <p>Send Claude a screenshot of your run or a photo of your meal. It replies with a code that starts with <b>SWEEPS:</b>. Paste it here.</p>
+    <textarea id="pasteIn" class="tin code" rows="4" placeholder="SWEEPS:…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+    <button class="big" data-a="pasteGo">Add to SWEEPS</button>${navigator.clipboard && navigator.clipboard.readText ? '<button class="ghost" data-a="pasteClip">Paste from clipboard</button>' : ''}<button class="ghost" data-a="closeSheet">Cancel</button></div></div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// COACH CODES
+// ════════════════════════════════════════════════════════
+/** Decode "SWEEPS:<base64 JSON>" (or plain JSON). Throws on anything it can't read. */
+function decodeCoachCode(raw) {
+  const s = (raw || '').trim(), m = s.match(/SWEEPS:\s*([A-Za-z0-9+/=_-]+)/);
+  if (m) { const b = m[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+  return JSON.parse(s);
+}
+/** Make an encoded code (used by tests and by "Send week to coach" round-trips). */
+const encodeCoachCode = obj => 'SWEEPS:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+/** Keep only known fields of a session, with sane types. */
+function cleanSession(x) {
+  if (!x || !SESS[x.t]) return null;
+  const o = { t: x.t };
+  if (+x.mi > 0) o.mi = Math.min(60, Math.round(+x.mi * 10) / 10);
+  if (+x.hr > 0) o.hr = Math.min(220, Math.round(+x.hr));
+  if (x.s === 'full' || x.s === 'short') o.s = x.s;
+  if (x.note) o.note = String(x.note).slice(0, 80);
+  return o;
+}
+/**
+ * Apply a decoded code. Items:
+ *   { k:'run',  d:'YYYY-MM-DD', mi, hr, min, lift }
+ *   { k:'meal', d, n, cal, p }
+ *   { k:'plan', days: { 'YYYY-MM-DD': session } }
+ *   { k:'setup', race, raceDate, blocks, week, cal:{rest,run,long}, prot:[min,max], meals:true }
+ * A code can be one item, an array, or { items: [...] }. Dates outside the
+ * challenge (or in the future, for runs/meals) are skipped. Returns a summary.
+ */
+function applyCoachCode(obj) {
+  const items = Array.isArray(obj) ? obj : Array.isArray(obj.items) ? obj.items : [obj], today = getTodayDayNum(), out = { run: 0, meal: 0, plan: 0, setup: 0, skip: 0 };
+  for (const it of items) {
+    if (!it || typeof it !== 'object') { out.skip++; continue; }
+    const n = it.d ? dayOfIso(it.d) : currentDay;
+    if (it.k === 'run' || it.k === 'meal') { if (!(n >= 1 && n <= today)) { out.skip++; continue; } }
+    if (it.k === 'run') {
+      if (!(+it.mi > 0)) { out.skip++; continue; }
+      dayObj(n).run = { mi: Math.round(+it.mi * 100) / 100, hr: Math.round(+it.hr || 0), min: Math.round((+it.min || 0) * 10) / 10 };
+      if (it.lift) dayObj(n).lift = true;
+      creditWorkout(n); out.run++;
+    } else if (it.k === 'meal') {
+      addMeal(n, String(it.n || 'Meal'), +it.cal || 0, +it.p || 0); out.meal++;
+    } else if (it.k === 'plan' && it.days && typeof it.days === 'object') {
+      const plan = { ...(cfg.trainPlan || {}) };
+      for (const [k, v] of Object.entries(it.days)) { const c = cleanSession(v); if (/^\d{4}-\d{2}-\d{2}$/.test(k) && c) { plan[k] = c; out.plan++; } }
+      // Drop exact entries older than 60 days so storage stays small
+      const cut = new Date(); cut.setDate(cut.getDate() - 60); const ci = isoDate(cut);
+      Object.keys(plan).forEach(k => { if (k < ci) delete plan[k]; });
+      cfg.trainPlan = plan; cfg.trainOn = true;
+    } else if (it.k === 'setup') {
+      if (it.race != null) cfg.trainRace = String(it.race).slice(0, 40);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(it.raceDate || '')) cfg.trainRaceDate = it.raceDate;
+      if (Array.isArray(it.blocks)) cfg.trainBlocks = it.blocks.filter(b => b && /^\d{4}-\d{2}-\d{2}$/.test(b.to)).map(b => ({ to: b.to, name: String(b.name || '').slice(0, 30) }));
+      if (it.week && typeof it.week === 'object') { const w = {}; for (let i = 0; i < 7; i++) { const c = cleanSession(it.week[i]); if (c) w[i] = c; } cfg.trainWeek = w; }
+      if (it.cal) { if (+it.cal.rest) cfg.calRest = +it.cal.rest; if (+it.cal.run) cfg.calRun = +it.cal.run; if (+it.cal.long) cfg.calLong = +it.cal.long; }
+      if (Array.isArray(it.prot)) { if (+it.prot[0]) cfg.protMin = +it.prot[0]; if (+it.prot[1]) cfg.protMax = +it.prot[1]; }
+      if (it.meals) cfg.mealsOn = true;
+      cfg.trainOn = true; out.setup++;
+    } else out.skip++;
+  }
+  return out;
+}
+
+/** Plain-text summary of the last 7 days, for sending to Claude in chat. */
+function coachWeekText() {
+  const today = getTodayDayNum(), lines = [`SWEEPS week for coach · ${P.name() || 'me'} · through ${fmtDate(today, { month: 'short', day: 'numeric' })}`];
+  let miles = 0;
+  for (let k = Math.max(1, today - 6); k <= today; k++) {
+    const s = sessionFor(k), d = getDayChecks(k), t = mealTotals(k), bits = [];
+    bits.push(`planned ${sessTitle(s)}${s.hr ? ` (HR<${s.hr})` : ''}`);
+    if (d.run) { miles += d.run.mi || 0; bits.push(`RAN ${d.run.mi} mi${d.run.hr ? `, ${d.run.hr} avg HR` : ''}${d.run.min ? `, ${d.run.min} min` : ''}`); }
+    else if (SESS[s.t].run) bits.push(k < today ? 'NO RUN LOGGED' : 'not yet');
+    if (s.s || s.t === 'strength') bits.push(d.lift ? 'strength done' : 'strength not logged');
+    if ((d.meals || []).length) bits.push(`food ${t.cal}/${calTarget(k)} kcal, ${t.p} g protein`);
+    bits.push(`habits ${doneCount(k)}/5`);
+    if (d.mood) bits.push(`mood ${d.mood}/5`);
+    if ((d.note || '').trim()) bits.push(`note: “${d.note.trim()}”`);
+    lines.push(`${fmtDate(k, { weekday: 'short', month: 'short', day: 'numeric' })}: ${bits.join('; ')}`);
+  }
+  lines.push(`Total: ${Math.round(miles * 10) / 10} mi`);
+  return lines.join('\n');
+}
+
+// ════════════════════════════════════════════════════════
+// STATS + SETTINGS PIECES
+// ════════════════════════════════════════════════════════
+/** Stats tab: weekly miles (last 6 calendar weeks), easy-run HR discipline, and a 7-day fuel summary. */
+function coachStats() {
+  if (!T.on() && !T.meals()) return '';
+  const today = getTodayDayNum(); let out = '';
+  if (T.on()) {
+    const weeks = []; let wk = calWeek(today);
+    for (let i = 0; i < 6; i++) { weeks.unshift(wk); wk = wk.map(k => k - 7); }
+    const vals = weeks.map(w => w.reduce((a, k) => a + (k >= 1 && k <= today ? ((getDayChecks(k).run || {}).mi || 0) : 0), 0));
+    const plans = weeks.map(w => w.reduce((a, k) => { if (k < 1) return a; const s = sessionFor(k); return a + (SESS[s.t].run ? s.mi || 0 : 0); }, 0));
+    const top = Math.max(...vals, ...plans, 1);
+    let runs = 0, under = 0, capped = 0, total = 0;
+    for (let k = 1; k <= today; k++) { const r = getDayChecks(k).run; if (r) { runs++; total += r.mi || 0; const s = sessionFor(k); if (s.hr && r.hr) { capped++; if (r.hr <= s.hr) under++; } } }
+    out += `<div class="sec">Training</div><div class="card pad"><div class="mbars">${weeks.map((w, i) => `<div><div class="mcol"><i class="tp" style="height:${plans[i] / top * 100}%"></i><i style="height:${vals[i] / top * 100}%;background:#0A84FF"></i></div><b>${Math.round(vals[i] * 10) / 10}</b><small>${fmtDate(Math.max(1, w[0]), { month: 'numeric', day: 'numeric' })}</small></div>`).join('')}</div>
+      <div class="lg"><span><i style="background:#0A84FF"></i>Miles run</span><span><i style="background:var(--track)"></i>Planned</span></div>
+      <div class="tiles in"><div class="tile"><b>${runs}</b><span>runs logged</span></div><div class="tile"><b>${Math.round(total * 10) / 10}</b><span>total miles</span></div><div class="tile"><b style="color:#30D158">${capped ? Math.round(under / capped * 100) : 0}%</b><span>runs under HR cap</span></div></div></div>`;
+  }
+  if (T.meals()) {
+    let days = 0, cal = 0, tgt = 0, p = 0, inR = 0;
+    for (let k = Math.max(1, today - 6); k <= today; k++) { const m = getDayChecks(k).meals || []; if (!m.length) continue; const t = mealTotals(k); days++; cal += t.cal; p += t.p; tgt += calTarget(k); if (t.cal <= calTarget(k) && t.p >= T.targets().pMin) inR++; }
+    out += `<div class="sec">Fuel · last 7 days</div><div class="card pad"><div class="tiles in"><div class="tile"><b>${days ? Math.round(cal / days).toLocaleString() : '—'}</b><span>avg kcal${days ? ` (target ${Math.round(tgt / days).toLocaleString()})` : ''}</span></div><div class="tile"><b style="color:#0A84FF">${days ? Math.round(p / days) : '—'}</b><span>avg protein (g)</span></div><div class="tile"><b style="color:var(--acc)">${inR}/${days}</b><span>days in range</span></div></div></div>`;
+  }
+  return out;
+}
+
+/** Settings group: Training & fuel. */
+function coachSettings() {
+  const sw = (a, on, title, sub) => `<button class="set wide" data-a="${a}" role="switch" aria-checked="${on}"><span class="grow">${title}<span class="ds block">${sub}</span></span><span class="swui${on ? ' on' : ''}"><i></i></span></button>`;
+  let h = sw('trainToggle', T.on(), 'Training plan', 'Today’s session, run log and weekly miles');
+  if (T.on()) {
+    h += `<div class="set"><label for="f-race">Race</label><div class="grow"></div><input id="f-race" class="sin" type="text" maxlength="40" value="${esc(T.race())}" placeholder="Maui Marathon" data-f="trainRace"></div>
+      <div class="set"><label for="f-rdate">Race date</label><div class="grow"></div><input id="f-rdate" type="date" class="date" value="${esc(T.raceDate())}" data-f="trainRaceDate"></div>`;
+  }
+  h += sw('mealsToggle', T.meals(), 'Meal log', 'Calories + protein; checks off Eat when you’re in range');
+  if (T.meals()) {
+    h += `<div class="set">${stepper('Rest day kcal', 'calRest', T.targets().rest, 50)}</div><div class="set">${stepper('Run day kcal', 'calRun', T.targets().run, 50)}</div><div class="set">${stepper('Long-run day kcal', 'calLong', T.targets().long, 50)}</div><div class="set">${stepper('Protein min (g)', 'protMin', T.targets().pMin, 5)}</div><div class="set">${stepper('Protein max (g)', 'protMax', T.targets().pMax, 5)}</div>
+      ${T.foods().length ? `<button class="set wide dang" data-a="foodsClear">${ico('x')}<span class="grow">Clear saved foods<span class="ds block">${T.foods().length} saved</span></span></button>` : ''}`;
+  }
+  h += `<button class="set wide acc" data-a="pasteOpen">${ico('paste')}<span class="grow">Paste a code from Claude<span class="ds block">Runs, meals or your training plan</span></span></button>`;
+  return `<div class="sgrp"><div class="sec">Training & fuel · optional</div><div class="card">${h}</div></div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// ACTIONS
+// ════════════════════════════════════════════════════════
+Object.assign(ICONS, {
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  paste: 'M9 4h6v3H9zM8 5H6v16h12V5h-2M9 12h6M9 16h4'
+});
+Object.assign(A, {
+  runOpen:  () => { ui.sheet = 'run'; ui.err = ''; return 'focusRun'; },
+  runSave:  () => {
+    const v = id => parseFloat((document.getElementById(id) || {}).value), mi = v('runMi'), hr = v('runHr'), min = v('runMin');
+    if (!(mi > 0 && mi < 60)) { ui.err = 'Enter the distance in miles'; return 'focusRun'; }
+    if (hr && (hr < 60 || hr > 220)) { ui.err = 'Average HR looks off — check it'; return 'focusRun'; }
+    const n = currentDay, was = isDayFullyDone(getTodayDayNum());
+    dayObj(n).run = { mi: Math.round(mi * 100) / 100, hr: Math.round(hr || 0), min: Math.round((min || 0) * 10) / 10 };
+    creditWorkout(n); ui.sheet = null; ui.err = ''; sfx('pop');
+    const s = sessionFor(n);
+    toast(hr && s.hr ? (hr <= s.hr ? `Logged. ${Math.round(hr)} avg — right where it should be.` : `Logged. ${Math.round(hr)} avg, ${Math.round(hr - s.hr)} over the cap — slow the belt next time.`) : 'Run logged');
+    afterDayChange(was);
+  },
+  runDel:   () => { delete dayObj(currentDay).run; ui.sheet = null; saveStore(); },
+  liftToggle: () => { const n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n); d.lift = !d.lift; if (d.lift) { creditWorkout(n); sfx('pop'); } else delete d.lift; afterDayChange(was); },
+  mealOpen: () => { ui.sheet = 'meal'; ui.err = ''; return 'focusMeal'; },
+  mealSave: () => {
+    const g = id => (document.getElementById(id) || {}).value || '', name = g('mealN'), cal = parseFloat(g('mealCal')), p = parseFloat(g('mealP')) || 0;
+    if (!(cal >= 0) || g('mealCal') === '') { ui.err = 'Enter the calories'; return 'focusMeal'; }
+    const was = isDayFullyDone(getTodayDayNum());
+    addMeal(currentDay, name, cal, p); ui.sheet = null; ui.err = ''; sfx('pop'); afterDayChange(was);
+  },
+  foodLog:  e => { const f = T.foods()[+e.dataset.i]; if (!f) return; const was = isDayFullyDone(getTodayDayNum()); addMeal(currentDay, f.n, f.cal, f.p); ui.sheet = null; sfx('pop'); toast(`Added ${f.n}`); afterDayChange(was); },
+  mealDel:  e => {
+    const n = currentDay, was = isDayFullyDone(getTodayDayNum()), d = dayObj(n), m = (d.meals || []).splice(+e.dataset.i, 1)[0];
+    if (!d.meals.length) delete d.meals;
+    syncEat(n); afterDayChange(was);
+    if (m) toast(`Removed ${m.n}`, () => { const dd = dayObj(n); (dd.meals || (dd.meals = [])).push(m); syncEat(n); saveStore(); });
+  },
+  foodsClear: () => { if (!confirm('Clear all saved foods? Meals you already logged stay.')) return; cfg.foods = []; saveStore(); },
+  pasteOpen: () => { ui.sheet = 'paste'; ui.err = ''; return 'focusPaste'; },
+  pasteClip: () => { navigator.clipboard.readText().then(t => { const el = document.getElementById('pasteIn'); if (el) el.value = t; }).catch(() => toast('Couldn’t read the clipboard — long-press the box and Paste')); return 'keep'; },
+  pasteGo:  () => {
+    const raw = (document.getElementById('pasteIn') || {}).value || '';
+    let obj; try { obj = decodeCoachCode(raw); } catch (e) { ui.err = 'That code didn’t read. Copy the whole thing, starting with SWEEPS:'; return 'focusPaste'; }
+    const was = isDayFullyDone(getTodayDayNum()), r = applyCoachCode(obj);
+    const msg = [r.run && `${r.run} run${r.run > 1 ? 's' : ''}`, r.meal && `${r.meal} meal${r.meal > 1 ? 's' : ''}`, r.plan && `${r.plan} plan day${r.plan > 1 ? 's' : ''}`, r.setup && 'training setup'].filter(Boolean);
+    if (!msg.length) { ui.err = r.skip ? 'Nothing in that code fits a day you can log yet.' : 'That code was empty.'; return 'focusPaste'; }
+    ui.sheet = null; ui.err = ''; sfx('pop');
+    toast(`Added ${msg.join(', ')}${r.skip ? ` · skipped ${r.skip}` : ''}`);
+    afterDayChange(was);
+  },
+  coachShare: () => {
+    const text = coachWeekText();
+    (async () => {
+      try { if (navigator.share) { await navigator.share({ text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(text); toast('Copied — paste it to Claude'); } catch (e) { toast('Couldn’t copy on this device'); }
+    })();
+    return 'keep';
+  },
+  trainToggle: () => { cfg.trainOn = !T.on(); saveStore(); },
+  mealsToggle: () => { cfg.mealsOn = !T.meals(); if (cfg.mealsOn) for (let k = Math.max(1, getTodayDayNum() - 1); k <= getTodayDayNum(); k++) if ((getDayChecks(k).meals || []).length) syncEat(k); saveStore(); }
+});
+
+/** Keyboard focus for the new sheets (iOS only opens the keyboard inside the tap). */
+const _focusAfter = focusAfter;
+focusAfter = function (r) {
+  _focusAfter(r);
+  const map = { focusRun: '#runMi', focusMeal: '#mealN', focusPaste: '#pasteIn' };
+  if (map[r]) { const i = document.querySelector(map[r]); if (i) i.focus(); }
+};
+/** Enter key moves through the meal and run fields, then saves. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const order = { mealN: 'mealCal', mealCal: 'mealP', runMi: 'runHr', runHr: 'runMin' }, id = e.target.id;
+  if (order[id]) { e.preventDefault(); const nx = document.getElementById(order[id]); if (nx) nx.focus(); }
+  else if (id === 'mealP' || id === 'runMin') { e.preventDefault(); const r = (id === 'mealP' ? A.mealSave : A.runSave)(); render(); focusAfter(r); }
+});
 
 // ════════════════════════════════════════════════════════
 // SETUP FLOW
