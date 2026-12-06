@@ -364,7 +364,12 @@ h1 {
 .sub+.row,
 .inrow+.row,
 .row+.inrow {
-  border-top: .5px solid var(--line)
+  /* 1px, not .5px: half-pixel lines can vanish on screens with in-between
+     pixel densities (the iPhone Duo dropped the Exercise → Pages line) */
+  border-top: 1px solid var(--line)
+}
+@media (min-resolution: 3dppx) {
+  .row+.row, .row+.sub, .sub+.row, .inrow+.row, .row+.inrow { border-top-width: .5px }
 }
 .ic {
   width: 38px;
@@ -1435,8 +1440,8 @@ h1 {
 .qfood { display: flex; flex-wrap: wrap; gap: 6px; }
 .qfood button { min-height: 36px; border-radius: 18px; padding: 0 12px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--acc); }
 .qfood button small { color: var(--sub); font-weight: 500; margin-left: 2px; }
-.qfood.big { margin-bottom: 8px; max-height: 40dvh; overflow: auto; }
-.qfood.big button { min-height: 40px; }
+.qfood.tall { margin-bottom: 8px; max-height: 40dvh; overflow: auto; }
+.qfood.tall button { min-height: 40px; }
 .tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 6px; }
 .tgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tin { width: 100%; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 50px; margin-bottom: 8px; font-family: inherit; }
@@ -1609,6 +1614,466 @@ ol.steps code { display: block; margin: 6px 0; padding: 8px 10px; border-radius:
     height: 104px;
   }
 }
+</style>
+<style id="apple-layer">
+/* ════════════════════════════════════════════════════════
+   APPLE LAYER (beta / Duo build only)
+   Everything is scoped under html.apple, which apple.js sets.
+   The live app never loads this file.
+   Principles: system type with size-specific tracking, inset grouped
+   lists with inset hairlines, translucent glass chrome that content
+   scrolls under, instant press feedback, sheets that slide up from the
+   bottom, can be dragged down, and leave the way they came.
+   ════════════════════════════════════════════════════════ */
+html.apple {
+  --acc: light-dark(#34C759, #30D158);
+  --sep: light-dark(rgba(60, 60, 67, .29), rgba(84, 84, 88, .6));
+  --press: light-dark(#D1D1D6, #3A3A3C);
+  --glass2: light-dark(rgba(249, 249, 249, .72), rgba(30, 30, 30, .62));
+  --edge: light-dark(rgba(255, 255, 255, .8), rgba(255, 255, 255, .14));
+  --card: light-dark(#fff, #1C1C1E);
+  --bg: light-dark(#F2F2F7, #000);
+  --spring: cubic-bezier(.32, .72, 0, 1); /* iOS sheet curve, no overshoot */
+}
+html.apple body { font-family: system-ui, -apple-system, "SF Pro Text", sans-serif; font-size: 17px; letter-spacing: -.41px; }
+
+/* ── Type scale (iOS: large title 34, title 22, body 17, subhead 15, footnote 13) ── */
+html.apple .hn { font-size: 34px; font-weight: 700; letter-spacing: .37px; line-height: 41px; font-optical-sizing: auto; }
+html.apple .hi { font-size: 13px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--sub); }
+html.apple .nm { font-size: 17px; font-weight: 400; letter-spacing: -.41px; }
+html.apple .big-nm { font-size: 22px; font-weight: 700; letter-spacing: .35px; }
+html.apple .ds { font-size: 13px; letter-spacing: -.08px; }
+html.apple .sec { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: -.08px; color: var(--sub); padding: 0 16px; margin: 22px 0 7px; }
+html.apple .hero h2 { font-size: 28px; font-weight: 700; letter-spacing: .36px; }
+
+/* ── Compact nav bar: appears when the large title scrolls away ── */
+html.apple .anav {
+  position: fixed; inset: 0 0 auto 0; z-index: 6; height: calc(44px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
+  display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; letter-spacing: -.41px;
+  background: var(--glass2); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 .5px 0 var(--sep); opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .2s ease, transform .3s var(--spring);
+}
+html.apple .anav.on { opacity: 1; transform: none; }
+
+/* ── Inset grouped lists: every row gets a hairline inset to the text (fixes uneven dividers) ── */
+html.apple .card { border-radius: 26px; }
+html.apple .row + .row, html.apple .row + .sub, html.apple .sub + .row, html.apple .inrow + .row, html.apple .row + .inrow { border-top: 0; }
+html.apple .card > :is(.row, .inrow, .sub):not(:first-child),
+html.apple .card > .set:not(:first-child),
+html.apple .card > :is(button, div).set:not(:first-child) {
+  background-image: linear-gradient(var(--sep), var(--sep)); background-size: calc(100% - 66px) 1px; background-position: 66px 0; background-repeat: no-repeat;
+}
+html.apple .card > .set:not(:first-child) { background-size: calc(100% - 16px) 1px; background-position: 16px 0; }
+html.apple .row { min-height: 60px; padding: 11px 16px; }
+html.apple .ic { width: 34px; height: 34px; border-radius: 9px; }
+html.apple .ic svg.i { width: 20px; height: 20px; }
+
+/* ── Press feedback on pointer-down, instant ── */
+html.apple :is(.row, .set):active { background-color: var(--press); transition: none; }
+html.apple :is(button.big, .ghost, .pill, .chip, .iconbtn, .av, .tbtns button, .qfood button, .dy, .moods button):active { transform: scale(.96); transition: transform .1s ease-out; }
+html.apple :is(button.big, .ghost, .pill, .chip, .iconbtn, .av, .tbtns button, .qfood button, .dy, .moods button) { transition: transform .35s var(--spring); }
+
+/* ── Checkmarks: iOS circle, spring pop when it changes ── */
+html.apple .ck { width: 28px; height: 28px; border-width: 1.5px; }
+html.apple .ck.pop { animation: ckpop .42s var(--spring); }
+@keyframes ckpop { 0% { transform: scale(.7); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* ── Switches: exact iOS proportions ── */
+html.apple .swui { width: 51px; height: 31px; border-radius: 16px; }
+html.apple .swui.on { background: #34C759; }
+
+/* ── Buttons: iOS 26 capsules ── */
+html.apple button.big { border-radius: 999px; min-height: 50px; font-size: 17px; font-weight: 600; letter-spacing: -.41px; }
+html.apple .tbtns button { border-radius: 999px; }
+html.apple .iconbtn, html.apple .av { width: 40px; height: 40px; }
+html.apple .iconbtn { background: var(--glass2); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 .5px 0 var(--edge); }
+
+/* ── Week strip: Calendar-style day circles ── */
+html.apple .dy { background: none !important; }
+html.apple .dy b { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; font-size: 17px; font-weight: 500; }
+html.apple .dy.sel b { background: var(--ink); color: var(--bg); font-weight: 600; }
+html.apple .dy.today:not(.sel) b { color: var(--acc); font-weight: 600; }
+html.apple .dy small { font-size: 11px; font-weight: 600; letter-spacing: .06px; }
+
+/* ── Activity-style rings hero ── */
+html.apple .hero.ahero { display: flex; align-items: center; gap: 18px; text-align: left; background: var(--card); border-radius: 26px; padding: 16px 18px; }
+html.apple .ahero .htxt { flex: 1; }
+html.apple .ahero h2 { font-size: 22px; margin: 0 0 2px; }
+html.apple .ahero p { font-size: 13px; margin: 0 0 8px; }
+html.apple .rleg { display: grid; gap: 2px; }
+html.apple .rleg div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 15px; }
+html.apple .rleg b { font-size: 20px; font-weight: 600; letter-spacing: .38px; font-variant-numeric: tabular-nums; }
+html.apple .rleg b small { font-size: 13px; font-weight: 600; opacity: .8; }
+html.apple .arings circle.p { transition: stroke-dasharray .7s var(--spring); }
+
+/* ── Tab bar: floating Liquid-Glass-style capsule with icon over label ── */
+html.apple .tabs {
+  background: var(--glass2); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 0; box-shadow: inset 0 .5px 0 var(--edge), 0 8px 30px rgba(0, 0, 0, .14); border-radius: 999px; padding: 4px; gap: 0;
+}
+html.apple .tabs button { flex-direction: column; gap: 1px; min-height: 52px; min-width: 76px; padding: 4px 12px; font-size: 10px; font-weight: 600; letter-spacing: .1px; border-radius: 999px; color: var(--ink); opacity: .75; }
+html.apple .tabs button svg.i { width: 24px; height: 24px; }
+html.apple .tabs button.on { opacity: 1; color: var(--acc); background: light-dark(rgba(0, 0, 0, .06), rgba(255, 255, 255, .1)); }
+
+/* ── Sheets: grabber, iOS corners, slide up; drag down to dismiss ── */
+html.apple .ov { background: rgba(0, 0, 0, .4); }
+html.apple .ov.enter { animation: ovin .35s ease; }
+html.apple .sheet { border-radius: 38px 38px 0 0; padding-top: 6px; position: relative; will-change: transform; }
+html.apple .sheet.enter { animation: shin .5s var(--spring); }
+html.apple .grab { height: 30px; margin: 0 -20px 4px; display: flex; justify-content: center; align-items: center; touch-action: none; cursor: grab; }
+html.apple .grab::before { content: ""; width: 36px; height: 5px; border-radius: 3px; background: light-dark(rgba(60, 60, 67, .3), rgba(235, 235, 245, .3)); }
+html.apple .sheet h2 { font-size: 28px; font-weight: 700; letter-spacing: .36px; }
+@keyframes shin { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes ovin { from { background: rgba(0, 0, 0, 0); } }
+@media (min-width: 640px) {
+  html.apple .sheet { border-radius: 38px; }
+  html.apple .sheet.enter { animation: shin2 .5s var(--spring); }
+  @keyframes shin2 { from { transform: translateY(40px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+
+/* ── apple.com tiles: one idea per tile, headline + subhead + actions ── */
+html.apple { --act: light-dark(#0071E3, #2997FF); }
+html.apple .card.atile { padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 8px; border-radius: 28px; }
+html.apple .aeye { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--sub); }
+html.apple .ahead { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: .005em; text-wrap: balance; }
+html.apple .asub { margin: 0; font-size: 17px; line-height: 1.35; color: var(--sub); letter-spacing: -.02em; }
+html.apple .aacts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; }
+html.apple .apill { background: var(--act); color: #fff; font-size: 15px; font-weight: 500; min-height: 36px; padding: 0 18px; border-radius: 999px; letter-spacing: -.02em; }
+html.apple .alink { color: var(--act); font-size: 15px; font-weight: 400; min-height: 36px; letter-spacing: -.02em; }
+html.apple .alink:active, html.apple .apill:active { transform: scale(.96); }
+html.apple .aok { color: #30D158; } html.apple .awarn { color: #FF9F0A; }
+html.apple .afine { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
+html.apple .afine.awarn { color: #FF9F0A; }
+/* Dark tile: inverts in light mode, lifts slightly in dark mode */
+html.apple .atile.adark { background: light-dark(#000, #1C1C1E); color: #F5F5F7; --ink: #F5F5F7; --sub: #A1A1A6; --track: rgba(255, 255, 255, .16); --line: rgba(255, 255, 255, .14); --sep: rgba(255, 255, 255, .14); --act: #2997FF; --empty: rgba(255, 255, 255, .35); }
+html.apple .atile.acenter { text-align: center; align-items: center; padding: 34px 22px; }
+html.apple .abig { margin: 0; font-size: clamp(44px, 12vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -.015em; }
+html.apple .alift { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 12px 0 0; border-top: .5px solid var(--line); margin-top: 6px; color: inherit; }
+html.apple .alift b { display: block; font-size: 15px; font-weight: 600; }
+html.apple .alift small { display: block; font-size: 12px; color: var(--sub); line-height: 1.4; }
+html.apple .abars { display: flex; gap: 8px; margin-top: 8px; }
+html.apple .aday { flex: 1; text-align: center; }
+html.apple .aday small { display: block; margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--sub); }
+html.apple .aday.now small { color: var(--ink); }
+html.apple .acol { position: relative; height: 56px; border-radius: 8px; background: color-mix(in srgb, var(--track) 45%, transparent); overflow: hidden; }
+html.apple .acol i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; }
+html.apple .acol i.p { background: var(--track); } html.apple .acol i.d { background: var(--acc); }
+html.apple .ameter { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 10px; font-size: 13px; color: var(--sub); }
+html.apple .ameter b { color: var(--ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+html.apple .ameter .wbar { margin: 0; height: 8px; }
+html.apple .agal { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 6px -20px 0; padding: 2px 20px 4px; scrollbar-width: none; }
+html.apple .agal::-webkit-scrollbar { display: none; }
+html.apple .agal > * { scroll-snap-align: start; flex: none; }
+html.apple .agal button { text-align: left; background: var(--bg); border-radius: 18px; padding: 12px 14px; min-width: 150px; max-width: 190px; }
+html.apple .agal button b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.apple .agal button small { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+html.apple .aweigh { display: flex; align-items: baseline; gap: 10px; padding-top: 10px; border-top: .5px solid var(--line); font-size: 15px; color: var(--sub); }
+html.apple .aweigh input { flex: 1; text-align: right; font-size: 22px; font-weight: 600; border: 0; background: transparent; color: var(--ink); font-family: inherit; padding: 0; }
+html.apple .aweigh input:focus { outline: none; color: var(--act); }
+/* Stats story */
+html.apple .astory { margin-bottom: 18px; }
+html.apple .astat { margin: 0 -16px; padding: 4px 16px; }
+html.apple .astat > div { background: var(--card); border-radius: 22px; padding: 16px 18px; min-width: 150px; }
+html.apple .astat small { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: var(--sub); }
+html.apple .astat b { display: block; font-size: 34px; font-weight: 700; letter-spacing: .01em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+html.apple .astat span { font-size: 13px; color: var(--sub); }
+/* Footnotes */
+html.apple .afoot { margin: 18px 4px 0; padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--sub); display: grid; gap: 6px; }
+/* Actions are blue; progress stays green */
+html.apple button.big { background: var(--act); }
+html.apple .tbtns button.pri { background: var(--act); }
+/* Rise-in on first view */
+html.apple .rv { opacity: 0; transform: translateY(18px); }
+html.apple .rv.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .8s var(--spring); }
+@media (prefers-reduced-motion: reduce) { html.apple .rv { transform: none; } html.apple .rv.in { transition: opacity .3s ease; } }
+@media (min-width: 640px) { html.apple .ahead { font-size: 30px; } }
+
+/* ── Accessibility: gentler motion, solid surfaces, stronger contrast ── */
+@media (prefers-reduced-motion: reduce) {
+  html.apple .sheet.enter, html.apple .ov.enter, html.apple .ck.pop { animation: fade .2s ease; }
+  html.apple .anav { transition: opacity .2s ease; transform: none; }
+  @keyframes fade { from { opacity: 0; } }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html.apple .tabs, html.apple .anav, html.apple .iconbtn { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html.apple .tabs, html.apple .anav { background: var(--card); box-shadow: 0 0 0 1px var(--ink); }
+}
+
+/* ════════════════════════════════════════════════════════
+   BOLD TODAY — full-width hero, habit tiles, full-bleed bands
+   ════════════════════════════════════════════════════════ */
+html.apple body:has(.xbold) { background: light-dark(#fff, #000); }
+html.apple .xbold { --tilebg: light-dark(#F5F5F7, #161617); }
+html.apple .xtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+html.apple .xdate { font-size: 15px; font-weight: 600; color: var(--sub); letter-spacing: -.01em; }
+html.apple .xpast { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--sub); margin: 8px 0; }
+html.apple .xpast button { color: var(--act); font-size: 15px; }
+/* Hero */
+html.apple .xhero { text-align: center; padding: 18px 0 6px; }
+html.apple .xrings { display: block; margin: 0 auto; max-width: 70vw; height: auto; }
+html.apple .xrings circle.p { transition: stroke-dasharray .8s var(--spring); }
+html.apple .xh1 { margin: 26px 0 6px; font-size: 56px; line-height: 1.02; font-weight: 700; letter-spacing: -.035em; }
+html.apple .xsub { margin: 0 auto; max-width: 30ch; font-size: 21px; line-height: 1.3; color: var(--sub); letter-spacing: -.02em; text-wrap: balance; }
+html.apple .xmeta { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+html.apple .xmeta span { display: inline-flex; align-items: center; gap: 4px; }
+html.apple .xmeta svg.i { width: 17px; height: 17px; }
+html.apple .xmeta button { color: var(--red); font-size: 15px; font-weight: 500; }
+/* Week strip */
+html.apple .xstrip { display: grid; grid-template-columns: repeat(7, 1fr); margin: 26px 0 30px; }
+html.apple .xd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; position: relative; }
+html.apple .xd small { font-size: 12px; font-weight: 600; color: var(--sub); }
+html.apple .xd b { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 500; }
+html.apple .xd.now b { color: var(--acc); font-weight: 700; }
+html.apple .xd.sel b { background: var(--ink); color: var(--bg); }
+html.apple .xd.done::after, html.apple .xd.sw::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+html.apple .xd.sw::after { background: var(--swap); }
+html.apple .xd.miss b { box-shadow: inset 0 0 0 1.5px var(--red); }
+html.apple .xd:disabled b { color: var(--empty); }
+/* Habit tiles */
+html.apple .xtiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+html.apple .xt { position: relative; border-radius: 28px; background: var(--tilebg); min-height: 138px; transition: background-color .35s var(--spring), transform .35s var(--spring); }
+html.apple .xt:active { transform: scale(.97); transition: transform .1s ease-out; }
+html.apple .xmain { width: 100%; height: 100%; min-height: inherit; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px 16px 16px; gap: 2px; color: var(--ink); border-radius: inherit; }
+html.apple .xic { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--hc) 18%, transparent); color: var(--hc); margin-bottom: auto; }
+html.apple .xic svg.i { width: 21px; height: 21px; }
+html.apple .xmain b { margin-top: 14px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html.apple .xmain small { font-size: 13px; color: var(--sub); line-height: 1.3; }
+html.apple .xt.on { background: var(--hc); }
+html.apple .xt.on .xmain, html.apple .xt.on .xmain small { color: var(--hon); }
+html.apple .xt.on .xmain small { opacity: .85; }
+html.apple .xt.on .xic { background: color-mix(in srgb, var(--hon) 22%, transparent); color: var(--hon); }
+html.apple .xt.half { box-shadow: inset 0 0 0 2px var(--hc); }
+html.apple .xbadge { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--hon); color: var(--hc); display: flex; align-items: center; justify-content: center; pointer-events: none; animation: ckpop .45s var(--spring); }
+html.apple .xbadge svg.i { width: 16px; height: 16px; stroke-width: 3; }
+html.apple .xcorner { position: absolute; right: 12px; bottom: 12px; min-width: 34px; height: 30px; padding: 0 10px; border-radius: 999px; background: light-dark(rgba(0, 0, 0, .06), rgba(255, 255, 255, .1)); color: var(--ink); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+html.apple .xcorner svg.i { width: 16px; height: 16px; }
+html.apple .xcorner.sel { background: #FF9F0A; color: #fff; }
+html.apple .xt.on .xcorner:not(.sel) { background: color-mix(in srgb, var(--hon) 22%, transparent); color: var(--hon); }
+html.apple .xdots { display: flex; gap: 5px; margin-top: 8px; }
+html.apple .xdots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--hc) 25%, transparent); }
+html.apple .xdots i.f { background: var(--hc); }
+html.apple .xt.on .xdots i { background: color-mix(in srgb, var(--hon) 40%, transparent); }
+html.apple .xt.on .xdots i.f { background: var(--hon); }
+html.apple .xbar { display: block; width: 100%; height: 6px; border-radius: 3px; margin-top: 8px; background: color-mix(in srgb, var(--hc) 22%, transparent); overflow: hidden; }
+html.apple .xbar i { display: block; height: 100%; background: var(--hc); border-radius: 3px; }
+html.apple .xt.on .xbar { background: color-mix(in srgb, var(--hon) 30%, transparent); }
+html.apple .xt.on .xbar i { background: var(--hon); }
+html.apple .xswap { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 18px 0 6px; color: var(--act); font-size: 15px; }
+html.apple .xswap svg.i { width: 17px; height: 17px; }
+/* Bands: Training / Fuel / Body run edge to edge, one big idea each */
+html.apple .xbands { margin-top: 26px; }
+html.apple .xbold .duo2 { display: block; }
+html.apple .xbold .nowide { display: block !important; }
+html.apple .xbold .narrowonly { display: none !important; }
+html.apple .xbold .card.atile { margin: 0 -16px; border-radius: 0; padding: 48px 24px 44px; gap: 10px; background: light-dark(#fff, #000); }
+html.apple .xbold .card.atile.agray { background: var(--tilebg); }
+html.apple .xbold .card.atile.adark { background: light-dark(#000, #1C1C1E); }
+html.apple .xbold .aeye { font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: -.01em; color: #FF9F0A; }
+html.apple .xbold .ahead { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }
+html.apple .xbold .asub { font-size: 19px; line-height: 1.35; }
+html.apple .xbold .apill { min-height: 44px; padding: 0 22px; font-size: 17px; }
+html.apple .xbold .alink { font-size: 17px; }
+html.apple .xbold .abars .acol { height: 72px; }
+html.apple .xbold .card:not(.atile) { border-radius: 28px; background: var(--tilebg); margin: 16px 0 0; }
+html.apple .xbold .race { margin: 0 0 16px; }
+/* Duo inner, upright: three tiles across; bands become big rounded panels */
+@media (min-width: 640px) {
+  html.apple .xtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.apple .xbold .card.atile { margin: 0 0 16px; border-radius: 34px; padding: 40px 32px; }
+  html.apple .xbold .card.atile:not(.agray):not(.adark) { background: var(--tilebg); }
+  html.apple .xh1 { font-size: 64px; }
+}
+/* Duo inner, sideways: hero stays put on the left, everything else scrolls on the right */
+@media (min-width: 820px) {
+  html.apple .xgrid2 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+  html.apple .xleft { position: sticky; top: 16px; }
+  html.apple .xtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.apple .xbands { margin-top: 16px; }
+  html.apple .xh1 { font-size: 52px; }
+}
+@media (min-width: 820px) and (max-height: 700px) {
+  html.apple .xrings { width: 190px; height: 190px; }
+  html.apple .xh1 { margin-top: 16px; font-size: 46px; }
+  html.apple .xstrip { margin: 16px 0 0; }
+}
+/* Outer screen (short): smaller hero so the tiles start sooner */
+@media (max-height: 720px) and (max-width: 639px) {
+  html.apple .xrings { width: 180px; height: 180px; }
+  html.apple .xh1 { font-size: 44px; margin-top: 18px; }
+  html.apple .xsub { font-size: 18px; }
+  html.apple .xt { min-height: 120px; }
+}
+html.apple .xt:has(.xcorner) .xmain { padding-bottom: 50px; }
+
+/* ── Native feel: transitions, fills, depth ── */
+html.apple .tabs { view-transition-name: tabbar; }
+html.apple .tabs button.on { view-transition-name: tabpill; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+html[data-dir="fwd"]::view-transition-old(root) { animation-name: vt-out-l; }
+html[data-dir="fwd"]::view-transition-new(root) { animation-name: vt-in-r; }
+html[data-dir="back"]::view-transition-old(root) { animation-name: vt-out-r; }
+html[data-dir="back"]::view-transition-new(root) { animation-name: vt-in-l; }
+@keyframes vt-out-l { to { transform: translateX(-28%); opacity: 0; } }
+@keyframes vt-in-r { from { transform: translateX(28%); opacity: 0; } }
+@keyframes vt-out-r { to { transform: translateX(28%); opacity: 0; } }
+@keyframes vt-in-l { from { transform: translateX(-28%); opacity: 0; } }
+::view-transition-group(tabpill), ::view-transition-group(morph) { animation-duration: .45s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-group(tabbar) { animation: none; }
+/* Checked tile fills with a spring */
+html.apple .xt.fillin { animation: fillin .5s cubic-bezier(.32, .72, 0, 1); }
+@keyframes fillin { 0% { transform: scale(.93); filter: saturate(.4) brightness(1.15); } 55% { transform: scale(1.025); } 100% { transform: none; filter: none; } }
+/* Depth: soft color behind the hero, rings float above */
+html.apple .xhero { position: relative; isolation: isolate; }
+html.apple .xhero::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: min(420px, 110%); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side at 35% 40%, color-mix(in srgb, var(--acc) 30%, transparent), transparent), radial-gradient(closest-side at 68% 42%, color-mix(in srgb, #0A84FF 26%, transparent), transparent), radial-gradient(closest-side at 50% 68%, color-mix(in srgb, #FF375F 22%, transparent), transparent);
+  filter: blur(28px); opacity: .9; pointer-events: none; }
+html.apple .xrings { transform-origin: 50% 70%; will-change: transform; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .12)); }
+/* Liquid-glass edge on the tab bar */
+html.apple .tabs { border: 1px solid transparent; background: linear-gradient(var(--glass2), var(--glass2)) padding-box, linear-gradient(140deg, light-dark(rgba(255,255,255,.95), rgba(255,255,255,.35)), light-dark(rgba(255,255,255,.2), rgba(255,255,255,.04)) 45%, light-dark(rgba(255,255,255,.7), rgba(255,255,255,.18))) border-box; }
+/* Training band gets a little light */
+html.apple .xbold .card.atile.adark { background: radial-gradient(120% 90% at 100% 0%, rgba(41, 151, 255, .28), transparent 55%), light-dark(#000, #0d0d0f); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html.apple .xt.fillin { animation: none; }
+}
+
+/* ════════════════════════════════════════════════════════
+   LIQUID GLASS (approximation) — only on controls that float over content:
+   tab bar, header buttons, compact title bar, sheets.
+   Layers: blur + saturation, a tint, a bright rim, an inner glow, and a
+   specular highlight that follows your finger (or the phone's tilt).
+   iPhone Safari can't refract the background, so the edges don't bend.
+   ════════════════════════════════════════════════════════ */
+html.apple { --gx: 30%; --gy: 0%; --lg-tint: light-dark(rgba(255, 255, 255, .42), rgba(40, 40, 44, .38)); --lg-rim: light-dark(rgba(255, 255, 255, .95), rgba(255, 255, 255, .38)); }
+html.apple .iconbtn { position: relative; }
+html.apple :is(.tabs, .iconbtn, .anav) {
+  isolation: isolate;
+  background: var(--lg-tint) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.06); backdrop-filter: blur(14px) saturate(200%) brightness(1.06);
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 -1px 0 light-dark(rgba(255,255,255,.35), rgba(255,255,255,.08)), inset 0 0 0 .5px light-dark(rgba(255,255,255,.5), rgba(255,255,255,.14)), inset 0 0 18px light-dark(rgba(255,255,255,.35), rgba(255,255,255,.05)), 0 10px 30px rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .08) !important;
+  overflow: hidden;
+}
+/* Specular highlight: a soft spot of light that moves */
+html.apple :is(.tabs, .iconbtn)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 90% at var(--gx) var(--gy), light-dark(rgba(255,255,255,.75), rgba(255,255,255,.22)), transparent 55%);
+  mix-blend-mode: soft-light; transition: background-position .2s;
+}
+/* Sheen along the top edge */
+html.apple :is(.tabs, .iconbtn)::after {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 45%; border-radius: 999px; pointer-events: none; z-index: -1;
+  background: linear-gradient(light-dark(rgba(255,255,255,.55), rgba(255,255,255,.12)), transparent);
+}
+/* Press: the glass squishes, brightens, and springs back */
+html.apple :is(.tabs button, .iconbtn) { transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), filter .3s; }
+html.apple :is(.tabs button, .iconbtn):active { transform: scale(.9); filter: brightness(1.18); transition: transform .12s ease-out, filter .12s; }
+html.apple .tabs button.on { background: light-dark(rgba(255,255,255,.55), rgba(255,255,255,.14)) !important; box-shadow: inset 0 1px 0 var(--lg-rim), 0 2px 8px rgba(0,0,0,.08); }
+/* Sheets become glass over the dimmed screen */
+html.apple .sheet {
+  background: light-dark(rgba(255, 255, 255, .78), rgba(28, 28, 30, .74));
+  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
+  box-shadow: inset 0 1px 0 var(--lg-rim), 0 -10px 40px rgba(0, 0, 0, .18);
+}
+html.apple .ov { background: rgba(0, 0, 0, .28); }
+@media (prefers-reduced-transparency: reduce) {
+  html.apple :is(.tabs, .iconbtn, .anav, .sheet) { background: var(--card) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.apple :is(.tabs, .iconbtn)::before, html.apple :is(.tabs, .iconbtn)::after { display: none; }
+}
+
+/* ── History link on bands ── */
+html.apple .atile { position: relative; }
+html.apple .amore { position: absolute; top: 20px; right: 20px; color: var(--act); font-size: 15px; min-height: 32px; }
+html.apple .xbold .amore { top: 44px; right: 24px; font-size: 15px; }
+@media (min-width: 640px) { html.apple .xbold .amore { top: 36px; right: 30px; } }
+/* ── Dynamic Island-style confirmations ── */
+html.apple .toast { top: calc(env(safe-area-inset-top) + 10px); bottom: auto; background: #000; color: #fff; border-radius: 999px; padding: 10px 10px 10px 20px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); max-width: min(92vw, 420px); z-index: 60; animation: island .6s cubic-bezier(.32, .72, 0, 1); }
+html.apple .toast:not(:has(button)) { padding: 12px 22px; }
+@keyframes island { 0% { clip-path: inset(0 35% round 999px); opacity: .6; transform: translateX(-50%) scale(.6, .7); } 100% { clip-path: inset(0 0 round 999px); opacity: 1; transform: translateX(-50%); } }
+/* ── Long-press menu ── */
+#ctx { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); animation: ctxin .25s ease; }
+#ctx.out { animation: ctxout .2s ease forwards; }
+@keyframes ctxin { from { background: rgba(0,0,0,0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+@keyframes ctxout { to { opacity: 0; } }
+#ctx .ctx-tile { position: fixed; margin: 0; pointer-events: none; animation: ctxtile .45s cubic-bezier(.34, 1.4, .64, 1) forwards; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
+@keyframes ctxtile { to { transform: scale(1.05); } }
+#ctx .ctx-menu { position: fixed; width: 228px; border-radius: 16px; overflow: hidden; background: light-dark(rgba(250, 250, 250, .82), rgba(44, 44, 46, .82)); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: 0 14px 44px rgba(0, 0, 0, .25), inset 0 1px 0 var(--lg-rim); animation: ctxmenu .4s cubic-bezier(.32, .72, 0, 1); }
+@keyframes ctxmenu { from { transform: scale(.6); opacity: 0; } }
+#ctx .ctx-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 16px; font-size: 17px; color: var(--ink); text-align: left; }
+#ctx .ctx-menu button + button { border-top: .5px solid var(--sep); }
+#ctx .ctx-menu button:active { background: var(--press); }
+#ctx .ctx-menu svg.i { width: 20px; height: 20px; }
+/* ── Pull to sync ── */
+.pull { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 6px); z-index: 7; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--sub); background: var(--lg-tint); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 var(--lg-rim), 0 6px 16px rgba(0,0,0,.12); opacity: 0; transform: translate(-50%, 0); pointer-events: none; }
+.pull svg.i { width: 20px; height: 20px; }
+.pull.ready { color: var(--act); }
+/* ── Detail pages ── */
+html.apple .sheet.full { min-height: 88dvh; }
+html.apple .dhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+html.apple .dtitle { font-size: 40px !important; letter-spacing: -.03em !important; margin: 0 !important; }
+html.apple .drow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: .5px solid var(--sep); font-size: 15px; }
+html.apple .drow b { display: block; font-size: 19px; font-weight: 600; }
+html.apple .drow small { display: block; font-size: 13px; color: var(--sub); }
+html.apple .drow small.inl { display: inline; font-weight: 400; }
+html.apple .dchart { position: relative; margin: 8px 0 12px; }
+/* ── Chart scrubbing ── */
+html.apple svg.wchart { touch-action: pan-y; cursor: crosshair; }
+html.apple .scrub { position: absolute; width: 1.5px; background: var(--ink); opacity: .55; pointer-events: none; transform: translateX(-50%); }
+html.apple .scrub span { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -6px); white-space: nowrap; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 4px 10px; font-size: 13px; font-weight: 600; text-align: center; opacity: 1; }
+html.apple .scrub small { display: block; font-size: 11px; font-weight: 500; opacity: .75; }
+/* ── Celebration: rings close with a burst ── */
+html.apple .celwrap { position: relative; width: 170px; height: 170px; margin: 6px auto 4px; }
+html.apple :is(.celrings, .onbmark) circle.cl { animation: ringclose 1.1s cubic-bezier(.32, .72, 0, 1) forwards; }
+@keyframes ringclose { to { stroke-dashoffset: var(--to, 0); } }
+html.apple .burst { position: absolute; inset: 0; pointer-events: none; }
+html.apple .burst i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--c); opacity: 0; transform: rotate(var(--a)) translateY(0); animation: burst .9s cubic-bezier(.2, .8, .2, 1) 1s forwards; }
+@keyframes burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-60px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-118px) scale(.3); } }
+/* ── Welcome screens: full screen, big type ── */
+html.apple .ov.onbfull { background: var(--bg); align-items: stretch; }
+html.apple .ov.onbfull .sheet { max-width: none; width: 100%; max-height: none; min-height: 100dvh; border-radius: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; display: flex; flex-direction: column; justify-content: center; padding: calc(env(safe-area-inset-top) + 32px) 28px calc(env(safe-area-inset-bottom) + 28px); text-align: center; }
+html.apple .ov.onbfull .sheet > * { max-width: 520px; margin-left: auto; margin-right: auto; width: 100%; }
+html.apple .ov.onbfull .grab { display: none; }
+html.apple .ov.onbfull h2 { font-size: 40px; line-height: 1.05; letter-spacing: -.03em; font-weight: 700; margin: 18px auto 10px; }
+html.apple .ov.onbfull p { font-size: 19px; line-height: 1.4; color: var(--sub); margin-bottom: 26px; }
+html.apple .ov.onbfull .dots { position: absolute; top: calc(env(safe-area-inset-top) + 18px); left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+html.apple .ov.onbfull .onbmark { display: block; margin: 0 auto 6px; }
+html.apple .onbin { animation: onbin .6s cubic-bezier(.32, .72, 0, 1) both; }
+@keyframes onbin { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  html.apple .toast, #ctx, #ctx .ctx-tile, #ctx .ctx-menu, html.apple .onbin { animation: none !important; }
+  html.apple :is(.celrings, .onbmark) circle.cl { animation-duration: .01s; }
+  html.apple .burst { display: none; }
+}
+
+/* ── Polish pass ── */
+html.apple .atile:has(.amore) .aeye { padding-right: 96px; }
+html.apple .xbold .agal { margin: 6px -24px 0; padding: 2px 24px 6px; }
+html.apple .xbold .agal button { background: light-dark(#fff, #2C2C2E); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+@media (min-width: 640px) { html.apple .xbold .agal { margin: 6px -32px 0; padding: 2px 32px 6px; } }
+html.apple .anav { height: calc(38px + env(safe-area-inset-top)); font-size: 15px; font-weight: 600; }
+/* Swap with tiles */
+html.apple .xt.pick { box-shadow: inset 0 0 0 2px var(--swap); background: color-mix(in srgb, var(--swap) 8%, var(--tilebg)); }
+html.apple .xt.pick.sel { background: var(--swap); box-shadow: none; }
+html.apple .xt.pick.sel .xmain, html.apple .xt.pick.sel .xmain small { color: #fff; }
+html.apple .xt.pick.sel .xic { background: rgba(255,255,255,.22); color: #fff; }
+html.apple .xt.dim { opacity: .35; }
+html.apple .xt.dim .xmain { cursor: default; }
+html.apple .xswapbar { display: flex; justify-content: space-between; align-items: center; margin: 16px 2px 4px; font-size: 15px; color: var(--sub); }
+html.apple .xswapbar button { color: var(--act); font-size: 15px; font-weight: 500; }
+html.apple .xswapcard { margin-top: 14px; padding: 18px; border-radius: 26px; background: var(--tilebg); box-shadow: inset 0 0 0 2px var(--swap); display: flex; flex-direction: column; gap: 10px; }
+html.apple .xswapcard label { font-size: 15px; font-weight: 600; color: var(--swap); }
+html.apple .xswapcard input { font-size: 19px; padding: 12px 14px; border-radius: 14px; border: 0; background: light-dark(#fff, #2C2C2E); color: var(--ink); font-family: inherit; }
+html.apple .xswapcard input:focus { outline: 2px solid var(--swap); }
+html.apple .xswapcard .aacts { margin-top: 2px; }
+
+/* Stats: plant, this week, milestone and why moved here from Today */
+html.apple .astatpanels .wideonly { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 18px; }
+html.apple .astatpanels .wideonly > .card { margin: 0; }
+@media (min-width: 640px) { html.apple .astatpanels .wideonly { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -2737,6 +3202,7 @@ function render() {
   else if (ui.sheet === 'paste') sheet = pasteSheet();
   else if (ui.sheet === 'health') sheet = healthSheet();
   else if (ui.sheet === 'shoe') sheet = shoeSheet();
+  else if (ui.sheet && ui.sheet.detail && window.appleDetail) sheet = window.appleDetail(ui.sheet.detail); // Duo build only
   appEl().innerHTML = scr + tabs + sheet;
   drawToast();
 }
@@ -3543,7 +4009,7 @@ function mealSheet() {
     <div class="tgrid two"><div><label class="lbl" for="mealCal">Calories</label><input id="mealCal" class="tin" type="number" inputmode="numeric" min="0" placeholder="650"></div><div><label class="lbl" for="mealP">Protein (g)</label><input id="mealP" class="tin" type="number" inputmode="numeric" min="0" placeholder="45"></div></div>
     ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
     <button class="big" data-a="mealSave">Add meal</button>
-    ${foods.length ? `<div class="lbl">Saved foods · tap to add</div><div class="qfood big">${foods.map((f, i) => `<button data-a="foodLog" data-i="${i}">${esc(f.n)} <small>${f.cal} kcal · ${f.p} g</small></button>`).join('')}</div>` : '<p class="ds">Every meal you add is saved here for one-tap logging next time.</p>'}
+    ${foods.length ? `<div class="lbl">Saved foods · tap to add</div><div class="qfood tall">${foods.map((f, i) => `<button data-a="foodLog" data-i="${i}">${esc(f.n)} <small>${f.cal} kcal · ${f.p} g</small></button>`).join('')}</div>` : '<p class="ds">Every meal you add is saved here for one-tap logging next time.</p>'}
     <p class="ds">Not sure of the numbers? Send Claude a photo with the total weight, then paste the code it gives you.</p>
     <button class="ghost" data-a="pasteOpen">Paste a code instead</button><button class="ghost" data-a="closeSheet">Cancel</button></div></div>`;
 }
@@ -3806,7 +4272,8 @@ function weightChart(n, span, h) {
   const all = pts.map(p => p[1]).concat(B.goal()), lo = Math.min(...all) - 1, hi = Math.max(...all) + 1, k0 = Math.max(1, n - span + 1);
   const X = k => ((k - k0) / Math.max(1, n - k0)) * 300, Y = w => h - 6 - ((w - lo) / (hi - lo)) * (h - 12);
   const gy = Y(B.goal());
-  return `<svg class="wchart" viewBox="-6 0 312 ${h}" preserveAspectRatio="none" role="img" aria-label="Weight trend">
+  const ptsData = esc(JSON.stringify(pts.map(p => [p[0], p[1], Math.round(X(p[0]) / 300 * 1000) / 1000])));
+  return `<svg class="wchart" viewBox="-6 0 312 ${h}" preserveAspectRatio="none" role="img" aria-label="Weight trend" data-pts="${ptsData}">
     <line x1="0" x2="300" y1="${gy}" y2="${gy}" stroke="var(--acc)" stroke-dasharray="4 4" stroke-width="1.5"/><text x="300" y="${gy - 4}" text-anchor="end" class="wlab">${B.goal()} goal</text>
     <polyline fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${avg.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/>
     ${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="var(--sub)"/>`).join('')}</svg>`;
@@ -4303,6 +4770,707 @@ function checkForWeekCelebration() {
       });
     });
   }
+</script>
+<script id="apple-layer-js">
+// ════════════════════════════════════════════════════════
+// APPLE TILES (beta / Duo build only) — apple.com's card language:
+// one idea per tile, a short headline that ends in a period, a one-line
+// subhead, then a filled blue action and a "›" text link. Progress stays
+// green; actions are blue. Replaces the Training / Fuel / Body cards and
+// adds a story header to Stats. Reads data only; never changes storage.
+// ════════════════════════════════════════════════════════
+(function () {
+  const fmt = x => Math.round(x).toLocaleString();
+  const r1 = x => Math.round(x * 10) / 10;
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  /** "Three miles" for whole numbers up to ten, "3.5 miles" otherwise. */
+  const milesWords = mi => `${Number.isInteger(mi) && mi <= 10 ? WORDS[mi] : mi} mile${mi === 1 ? '' : 's'}`;
+  const cta = (a, label, attrs = '') => `<button class="apill" data-a="${a}" ${attrs}>${label}</button>`;
+  const link = (a, label, attrs = '') => `<button class="alink" data-a="${a}" ${attrs}>${label}<span aria-hidden="true"> ›</span></button>`;
+  const tile = (cls, eyebrow, head, sub, body = '', actions = '', more = '') =>
+    `<div class="card atile ${cls}">${more ? `<button class="amore" data-a="detailOpen" data-k="${more}">History<span aria-hidden="true"> ›</span></button>` : ''}<div class="aeye">${eyebrow}</div><h3 class="ahead">${head}</h3>${sub ? `<p class="asub">${sub}</p>` : ''}${body}${actions ? `<div class="aacts">${actions}</div>` : ''}</div>`;
+
+  // ── Training: session tile (dark) + this-week tile ──
+  trainingCard = function (n, fut) {
+    const s = sessionFor(n), meta = SESS[s.t], d = getDayChecks(n), today = getTodayDayNum(), iso = isoOfDay(n);
+    const k = T.raceDate() ? daysUntil(T.raceDate()) : null, b = blockFor(iso), ph = racePhase();
+    const eye = [n === today ? 'Today' : fmtDate(n, { weekday: 'long' }), ph === 'taper' ? 'Taper' : b && esc(b.name), T.race() && k > 0 ? `${esc(T.race())} in ${k} days` : ''].filter(Boolean).join(' · ');
+    let head, sub, acts;
+    if (d.run) {
+      const r = d.run, cap = s.hr, over = cap && r.hr ? r.hr - cap : 0;
+      head = 'Run logged.';
+      sub = [`${r.mi} mi`, r.min && `${Math.round(r.min)} min`, paceText(r.mi, r.min), r.hr && (cap ? (over <= 0 ? `<span class="aok">${r.hr} avg, under ${cap}</span>` : `<span class="awarn">${r.hr} avg, ${over} over ${cap}</span>`) : `${r.hr} avg`)].filter(Boolean).join(' · ');
+      acts = fut ? '' : link('runOpen', 'Edit run') + link('coachShare', 'Send week to coach');
+    } else if (meta.run) {
+      head = `${meta.l}. ${s.mi ? milesWords(s.mi) + '.' : ''}`;
+      sub = [s.note && esc(s.note), s.hr && `Keep your heart rate under ${s.hr}.`].filter(Boolean).join(' · ');
+      acts = fut ? '' : cta('runOpen', 'Log run') + link('coachShare', 'Send week to coach');
+    } else if (s.t === 'strength') {
+      head = s.s === 'full' ? 'Strength. Full circuit.' : 'Strength. Twenty minutes.';
+      sub = 'Legs and core. Do it right after work or after a run.';
+      acts = fut ? '' : link('coachShare', 'Send week to coach');
+    } else {
+      head = 'Rest day.';
+      sub = 'Recovery is part of the plan.';
+      acts = fut ? '' : link('runOpen', 'Log a run anyway');
+    }
+    const needLift = !!s.s || s.t === 'strength';
+    const lift = needLift ? `<button class="alift${d.lift ? ' on' : ''}" data-a="liftToggle" ${fut ? 'disabled' : ''} aria-pressed="${!!d.lift}"><span class="ck sm" style="${d.lift ? 'background:var(--acc);border-color:var(--acc);color:#fff' : ''}">${d.lift ? ico('check') : ''}</span><span class="grow"><b>Strength${s.s === 'full' ? ' · full circuit' : ''}</b><small>${STRENGTH[s.s] || STRENGTH.short}</small></span></button>` : '';
+    const session = tile('adark', eye, head, sub, lift, acts, 'training');
+
+    // This week: planned vs run, per day
+    const wk = calWeek(n), pmOf = x => { if (x < 1) return 0; const q = sessionFor(x); return SESS[q.t].run ? q.mi || 0 : 0; };
+    let plan = 0, done = 0;
+    const top = Math.max(1, ...wk.map(x => Math.max(pmOf(x), x >= 1 ? (getDayChecks(x).run || {}).mi || 0 : 0)));
+    const bars = wk.map(x => {
+      const pm = pmOf(x), dm = x >= 1 ? (getDayChecks(x).run || {}).mi || 0 : 0; plan += pm; done += dm;
+      return `<div class="aday${x === today ? ' now' : ''}"><div class="acol"><i class="p" style="height:${pm / top * 100}%"></i><i class="d" style="height:${dm / top * 100}%"></i></div><small>${x >= 1 ? fmtDate(x, { weekday: 'narrow' }) : ''}</small></div>`;
+    }).join('');
+    const sh = activeShoe();
+    const shoe = sh ? (() => { const m = shoeMiles(sh), lim = sh.limit || 350; return `<p class="afine${m >= lim - 50 ? ' awarn' : ''}">${esc(sh.n)}: ${m} of ${lim} miles${m >= lim ? '. Time to replace them.' : m >= lim - 50 ? `. ${r1(lim - m)} left.` : '.'}</p>`; })() : '';
+    const week = tile('agray', 'This week', `<span data-roll="mi">${r1(done)}</span> of ${r1(plan)} miles.`, plan - done > 0 ? `${r1(plan - done)} to go before Sunday.` : 'Week complete.', `<div class="abars">${bars}</div>${shoe}`);
+    return session + week;
+  };
+
+  // ── Fuel ──
+  mealCard = function (n, fut) {
+    const tg = T.targets(), type = dayType(n), cap = tg[type], tot = mealTotals(n), meals = getDayChecks(n).meals || [];
+    const left = cap - tot.cal, pOk = tot.p >= tg.pMin;
+    const label = { rest: 'Rest day', run: 'Run day', long: 'Long-run day' }[type];
+    const head = left >= 0 ? `<span data-roll="cal">${fmt(left)}</span> calories left.` : `<span data-roll="cal">${fmt(-left)}</span> calories over.`;
+    const sub = `${tot.p} g of ${tg.pMin} g protein${pOk ? ', done.' : '.'} Today’s target is ${fmt(cap)}.`;
+    const bars = `<div class="ameter"><span>Calories</span><div class="wbar"><i style="width:${Math.min(100, tot.cal / cap * 100)}%;background:${left < 0 ? '#FF9F0A' : 'var(--acc)'}"></i></div><b>${fmt(tot.cal)}</b></div>
+      <div class="ameter"><span>Protein</span><div class="wbar"><i style="width:${Math.min(100, tot.p / tg.pMax * 100)}%;background:#0A84FF"></i></div><b>${tot.p} g</b></div>`;
+    const list = meals.length ? `<div class="mlist">${meals.map((m, i) => `<div class="mrow2"><span class="grow">${esc(m.n)}</span><span class="ds">${m.cal} · ${m.p} g</span>${fut ? '' : `<button class="x" data-a="mealDel" data-i="${i}" aria-label="Remove ${esc(m.n)}">${ico('x')}</button>`}</div>`).join('')}</div>` : '';
+    const gal = fut ? '' : T.foods().length ? `<div class="agal" aria-label="Saved foods">${T.foods().slice(0, 8).map((f, i) => `<button data-a="foodLog" data-i="${i}"><b>${esc(f.n)}</b><small>${f.cal} kcal · ${f.p} g</small></button>`).join('')}</div>` : '';
+    return tile('', `Fuel · ${label}`, head, sub, bars + list + gal, fut ? '' : cta('mealOpen', 'Add meal') + link('pasteOpen', 'Paste a code'), 'fuel');
+  };
+
+  // ── Body ──
+  bodyCard = function (n, fut) {
+    const d = getDayChecks(n), a = avg7(n), prev = avg7(n - 7), goal = B.goal(), change = a && prev ? a - prev : null;
+    const head = a ? `<span data-roll="wt">${r1(a)}</span> lb.` : 'Weigh in.';
+    let sub = a ? `7-day average${change != null ? `, ${change <= 0 ? 'down' : 'up'} ${Math.abs(r1(change))} this week` : ''}.` : 'Log a few mornings to see your trend.';
+    if (a && B.goalDate() && a > goal) { const wks = daysUntil(B.goalDate()) / 7; if (wks > 0) sub += ` ${r1(a - goal)} to go by ${new Date(parseDate(B.goalDate())).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.`; }
+    const entry = fut ? '' : `<label class="aweigh"><span>Today</span><input id="weightIn" type="number" inputmode="decimal" step="0.1" min="60" max="600" value="${d.weight || ''}" placeholder="—" aria-label="Today's weight in pounds"><span>lb</span></label>`;
+    return tile('agray', 'Body', head, sub, weightChart(n, 28, 70) + entry, '', 'body');
+  };
+
+  // ── Stats story header: full-width statement tile + highlights gallery ──
+  window.appleStory = function () {
+    const today = getTodayDayNum(); let done = 0, miles = 0, swaps = 0;
+    try { done = completedDays(); } catch (e) { for (let k = 1; k < today; k++) if (isDayFullyDone(k)) done++; }
+    for (let k = 1; k <= today; k++) { const d = getDayChecks(k); if (d.run) miles += d.run.mi || 0; if (k < today && usedSwap(k)) swaps++; }
+    let streak = 0; try { streak = calcStreak(today); } catch (e) {}
+    const ws = B.on() ? weightsTo(today) : [], a = B.on() ? avg7(today) : null;
+    const hi = [
+      ['Current streak', `${streak}`, streak === 1 ? 'day' : 'days'],
+      T.on() && ['Miles run', `${r1(miles)}`, 'since day one'],
+      B.on() && a && ws.length && ['Weight change', `${a <= ws[0].w ? '−' : '+'}${Math.abs(r1(a - ws[0].w))}`, 'lb, 7-day average'],
+      ['Days to go', `${Math.max(0, getTotalGoal(today) - today)}`, 'in the challenge']
+    ].filter(Boolean);
+    return `<div class="astory"><div class="card atile adark acenter"><div class="aeye">${esc(P.challenge())}</div><h2 class="abig">Day ${today}.</h2><p class="asub">${done} complete ${done === 1 ? 'day' : 'days'} so far. Keep the chain going.</p></div>
+      <div class="agal astat">${hi.map(h => `<div><small>${h[0]}</small><b>${h[1]}</b><span>${h[2]}</span></div>`).join('')}</div>
+      <div class="astatpanels">${typeof _sidePanels === 'function' ? _sidePanels(today) : ''}</div></div>`;
+  };
+
+})();
+
+// ════════════════════════════════════════════════════════
+// BOLD TODAY (beta / Duo build only) — replaces the Today screen's layout.
+//   1. A full-width hero: big Activity rings, one huge line ("Three to go.")
+//   2. Habits as large tiles you tap (filled with the habit's color when done)
+//   3. Training / Fuel / Body as full-bleed bands, each one big idea
+// Swap mode falls back to the classic list for now (it needs the row layout).
+// Uses the app's own actions, so every tap saves exactly as before.
+// ════════════════════════════════════════════════════════
+(function () {
+  const _renderToday = renderToday;
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+
+  /** Big concentric rings (habits / water / exercise this week). */
+  function bigRings(n, S) {
+    const list = habitList(), col = id => (list.find(h => h.id === id) || {}).color, d = getDayChecks(n);
+    const water = P.waterMode() === 'owala' ? Math.min(1, (d.owala || 0) / P.owalas()) : Math.min(1, (d.waterOz || 0) / cfg.goalWater);
+    const wk = getWorkoutsUpToDay(n), goal = cfg.goalWorkouts || 4;
+    const rings = [[doneCount(n) / 5, 'var(--acc)'], [water, col('water') || '#0A84FF'], [Math.min(1, wk / goal), col('exercise') || '#FF375F']];
+    const sw = S * .105, gap = S * .018;
+    return `<svg class="xrings" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${doneCount(n)} of 5 habits, water ${Math.round(water * 100)} percent, ${wk} of ${goal} workouts">${rings.map(([p, c], i) => {
+      const r = S / 2 - sw / 2 - i * (sw + gap), C = 2 * Math.PI * r;
+      return `<circle cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="${sw}"/><circle class="p" cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${Math.max(.001, C * p)} ${C}" transform="rotate(-90 ${S / 2} ${S / 2})"/>`;
+    }).join('')}</svg>`;
+  }
+
+  /** One habit tile. Done = filled with the habit color. Corner buttons for undo / timer / cheat day. */
+  function habitTile(h, n, fut) {
+    const d = getDayChecks(n), s = getSwap(n), dis = fut ? 'disabled' : '';
+    const ic = `<span class="xic">${ico(h.icon)}</span>`;
+    // Swapped habit → purple tile with the replacement task
+    if (s && s.habit === h.id) {
+      return `<div class="xt swap${s.done ? ' on' : ''}" style="--hc:var(--swap);--hon:#fff"><button class="xmain" data-a="swapCheck" ${dis} aria-pressed="${!!s.done}">${ic}<b>${esc(s.task)}</b><small>Instead of ${esc(h.name)}${s.done ? '' : ' · tap when done'}</small></button>${fut ? '' : '<button class="xcorner" data-a="swapUndo" aria-label="Undo swap">Undo</button>'}${s.done ? `<span class="xbadge">${ico('check')}</span>` : ''}</div>`;
+    }
+    // Swap: picking which habit to replace
+    const mode = swapUI.mode;
+    if (mode === 'pick') {
+      const ok = SWAP_HABITS.includes(h.id) && isSwapEligible(n, h.id);
+      return `<div class="xt ${ok ? 'pick' : 'dim'}" style="--hc:${h.color};--hon:${onColor(h.color)}"><button class="xmain" ${ok ? `data-a="swapPick" data-id="${h.id}"` : 'disabled'} aria-label="${ok ? `Swap ${esc(h.name)}` : esc(h.name)}">${ic}<b>${esc(h.name)}</b><small>${ok ? 'Tap to swap' : 'Can’t swap'}</small></button></div>`;
+    }
+    if (mode === 'type' && swapUI.habit === h.id) {
+      return `<div class="xt pick sel" style="--hc:var(--swap);--hon:#fff"><div class="xmain">${ic}<b>${esc(h.name)}</b><small>Skipping today</small></div></div>`;
+    }
+    if (mode === 'type') return `<div class="xt dim" style="--hc:${h.color};--hon:${onColor(h.color)}"><div class="xmain">${ic}<b>${esc(h.name)}</b><small>${esc(habitSub(h))}</small></div></div>`;
+    if (h.id === 'water' && P.waterMode() === 'owala') {
+      const c = d.owala || 0, G = P.owalas(), full = !!d.water || c >= G;
+      return `<div class="xt${full ? ' on' : ''}" style="--hc:${h.color};--hon:${onColor(h.color)}"><button class="xmain" data-a="${full ? 'owalaFill' : 'owala'}" data-i="${Math.min(G, c + 1)}" ${dis} aria-label="${full ? 'Clear water' : 'Add an Owala'}">${ic}<b>${esc(h.name)}</b><small>${Math.min(c, G)} of ${G} Owalas</small><span class="xdots">${Array.from({ length: G }, (_, i) => `<i class="${i < c ? 'f' : ''}"></i>`).join('')}</span></button>${c > 0 && !full && !fut ? `<button class="xcorner" data-a="owala" data-i="${c}" aria-label="Remove an Owala">−</button>` : ''}${full ? `<span class="xbadge">${ico('check')}</span>` : ''}</div>`;
+    }
+    if (h.id === 'water') {
+      const goal = cfg.goalWater, oz = d.waterOz != null ? d.waterOz : (d.water ? goal : 0), full = !!d.water, first = P.containers()[0];
+      return `<div class="xt${full ? ' on' : ''}" style="--hc:${h.color};--hon:${onColor(h.color)}"><button class="xmain" data-a="${full ? 'waterFill' : 'pour'}" data-i="0" ${dis} aria-label="${full ? 'Undo water' : `Add ${first ? esc(first.name) : 'water'}`}">${ic}<b>${esc(h.name)}</b><small>${Math.round(waterVal(oz))} of ${waterText(goal)}${!full && first ? ` · tap +${waterVal(first.oz)}` : ''}</small><span class="xbar"><i style="width:${Math.min(100, oz / goal * 100)}%"></i></span></button>${(d.waterLog || []).length && !full && !fut ? '<button class="xcorner" data-a="unpour" aria-label="Undo last">−</button>' : ''}${full ? `<span class="xbadge">${ico('check')}</span>` : ''}</div>`;
+    }
+    if (h.id === 'exercise') {
+      const upTo = getWorkoutsUpToDay(n), goal = cfg.goalWorkouts, todayDone = getDayWorkouts(n) > 0, met = upTo >= goal;
+      return `<div class="xt${met ? ' on' : todayDone ? ' half' : ''}" style="--hc:${h.color};--hon:${onColor(h.color)}"><button class="xmain" data-a="workout" data-i="${todayDone ? upTo : Math.min(goal, upTo + 1)}" ${dis || (met && !todayDone ? 'disabled' : '')} aria-label="${todayDone ? 'Undo today’s workout' : 'Log today’s workout'}">${ic}<b>${esc(h.name)}</b><small>${upTo} of ${goal} this week${todayDone ? ' · today ✓' : ''}</small><span class="xdots">${Array.from({ length: goal }, (_, i) => `<i class="${i < upTo ? 'f' : ''}"></i>`).join('')}</span></button>${met ? `<span class="xbadge">${ico('check')}</span>` : ''}</div>`;
+    }
+    const lit = !!d[h.id] || (h.id === 'eat' && isCheatDay(n));
+    let corner = '';
+    if (!fut && h.id === 'eat') corner = `<button class="xcorner${isCheatDay(n) ? ' sel' : ''}" data-a="cheat">${isCheatDay(n) ? 'Cheat day' : 'Cheat'}</button>`;
+    else if (!fut && !lit && (h.id === 'stretch' || h.id === 'pages')) corner = `<button class="xcorner" data-a="timerOpen" data-id="${h.id}" aria-label="Start ${esc(h.name)} timer">${ico('timer')}</button>`;
+    return `<div class="xt${lit ? ' on' : ''}${h.extra ? ' extra' : ''}" style="--hc:${h.color};--hon:${onColor(h.color)}"><button class="xmain" data-a="toggle" data-id="${h.id}" ${dis} aria-pressed="${lit}">${ic}<b>${esc(h.name)}</b><small>${esc(habitSub(h))}</small></button>${corner}${lit ? `<span class="xbadge">${ico('check')}</span>` : ''}</div>`;
+  }
+
+  renderToday = function () {
+    const today = getTodayDayNum(), total = getTotalGoal(today), n = currentDay, fut = n > today, name = P.name();
+    if (swapUI.day !== n) swapUI = { day: n, mode: null, habit: null };
+    const left = SWAP_HABITS.filter(id => !covered(n, id));
+    const head = !left.length ? 'Day complete.' : `${WORDS[left.length] || left.length} to go.`;
+    const sub = !left.length ? (P.why() ? esc(P.why()) : 'Every daily habit done.') : left.map(id => esc(habitById(id).name)).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
+    const streak = calcStreak(today), pen = calcPenaltyDays(today);
+    const initials = (name || 'You').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+    const w = getWeekNum(n);
+    const strip = Array.from({ length: 7 }, (_, i) => {
+      const k = (w - 1) * 7 + 1 + i, past = k < today, missed = past && isDayFailed(k), done = k <= today && isDayFullyDone(k);
+      return `<button class="xd${k === n ? ' sel' : ''}${k === today ? ' now' : ''}${missed ? ' miss' : ''}${done ? ' done' : ''}${usedSwap(k) ? ' sw' : ''}" data-a="view" data-n="${k}" ${k > Math.min(today, total) ? 'disabled' : ''} aria-label="Day ${k}${missed ? ', missed' : ''}"><small>${fmtDate(k, { weekday: 'narrow' })}</small><b>${fmtDate(k, { day: 'numeric' })}</b></button>`;
+    }).join('');
+    const hs = habitList().filter(h => h.id !== 'meditation' || n >= medStartDay());
+    let swapLink = '';
+    if (!fut) {
+      if (swapUI.mode === 'pick') swapLink = `<div class="xswapbar"><span>Tap the habit you’re replacing.</span><button data-a="swapCancel">Cancel</button></div>`;
+      else if (swapUI.mode === 'type') { const sh = habitById(swapUI.habit); swapLink = `<div class="xswapcard"><label for="swapIn">Doing instead of ${esc(sh ? sh.name : 'it')}</label><input id="swapIn" type="text" maxlength="60" placeholder="20 min of yoga" enterkeyhint="done">${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}<div class="aacts"><button class="apill" data-a="swapSave">Save swap</button><button class="alink" data-a="swapCancel">Cancel</button></div></div>`; }
+      else if (getSwap(n)) swapLink = '';
+      else if (SWAP_HABITS.some(id => isSwapEligible(n, id))) swapLink = `<button class="xswap" data-a="swapStart">${ico('swap')} Swap a habit for something else<span aria-hidden="true"> ›</span></button>`;
+    }
+    const dateLine = new Date(parseDate(isoOfDay(n))).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const pastBar = n !== today ? `<div class="xpast"><span>${isPenaltyDay(n) ? 'Penalty day · ' : ''}Day ${n}</span><button data-a="view" data-n="${today}">Back to today ›</button></div>` : '';
+
+    return `<div class="xbold">
+      <header class="xtop"><div class="xdate">${dateLine}</div><div class="hbtns">${(T.on() || T.meals() || B.on()) && n === today ? `<button class="iconbtn" data-a="syncNow" aria-label="Sync from Health, Kitchen or Claude">${ico('sync')}</button>` : ''}<button class="iconbtn" data-a="shareOpen" aria-label="Share your progress">${ico('share')}</button><button class="av" style="background:${P.avatar()};color:${onColor(P.avatar())}" data-a="tab" data-t="settings" aria-label="Your settings">${esc(initials)}</button></div></header>
+      ${backupNudgeHtml()}${pastBar}
+      <div class="xgrid2"><div class="xleft">
+        <section class="xhero">
+          ${bigRings(n, 236)}
+          <h1 class="xh1">${head}</h1>
+          <p class="xsub">${sub}</p>
+          <p class="xmeta"><span>${ico('flame', flameColor(streak))}<span><span data-roll="streak">${streak}</span>-day streak</span></span><span><span><span data-roll="left">${Math.max(0, total - today)}</span> days to go</span></span>${cfg.showPenalty !== false && pen ? `<button data-a="penOpen">+${pen} penalty days ›</button>` : ''}</p>
+        </section>
+        <nav class="xstrip" aria-label="This week">${strip}</nav>
+      </div><div class="xright">
+        <section class="xhab"><div class="xtiles">${hs.map(h => habitTile(h, n, fut)).join('')}</div>${swapLink}</section>
+        <div class="xbands">${funTodayCards(n, fut)}</div>
+      </div></div>
+    </div>`;
+  };
+})();
+
+// ════════════════════════════════════════════════════════
+// APPLE LAYER (beta / Duo build only) — runs after the app has loaded.
+// Adds: Activity-style rings, a compact nav bar that appears on scroll,
+// labelled glass tab bar, sheet grabber + drag-to-dismiss with momentum,
+// spring "pop" on the check that changed, and sheets that animate in only
+// when they first appear. It never changes stored data.
+// ════════════════════════════════════════════════════════
+(function () {
+  document.documentElement.classList.add('apple');
+
+  let lastTap = null;   // { a, id } of the control pressed, to pop its check after re-render
+  let hadSheet = false;
+  let reveal = true;    // rise-in animation only on first load and tab switches
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); // so a sheet animates in only once, not on every re-render
+
+  // Remember what was pressed (pointer-down = instant; the click re-renders)
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-a]');
+    lastTap = b ? { a: b.dataset.a, id: b.dataset.id || '' } : null;
+    if (b && b.dataset.a === 'tab') reveal = true;
+  }, { capture: true, passive: true });
+
+  /** Activity-style concentric rings: habits (outer), water (middle), exercise this week (inner). */
+  function ringsFor(n) {
+    const list = (() => { try { return habitList(); } catch (e) { return []; } })();
+    const col = id => (list.find(h => h.id === id) || {}).color;
+    const d = getDayChecks(n);
+    const water = P.waterMode() === 'owala' ? Math.min(1, (d.owala || 0) / P.owalas()) : Math.min(1, (d.waterOz || 0) / cfg.goalWater);
+    const wk = getWeekWorkoutsTotal(getWeekNum(n)), wkGoal = cfg.goalWorkouts || 4;
+    const rings = [
+      { p: doneCount(n) / 5, c: 'var(--acc)', label: 'Habits', v: `${doneCount(n)}`, of: '/5' },
+      { p: water, c: col('water') || '#0A84FF', label: 'Water', v: P.waterMode() === 'owala' ? `${d.owala || 0}` : `${Math.round(waterVal(d.waterOz || 0))}`, of: P.waterMode() === 'owala' ? `/${P.owalas()}` : `/${Math.round(waterVal(cfg.goalWater))}` },
+      { p: Math.min(1, wk / wkGoal), c: col('exercise') || '#FF375F', label: 'Exercise', v: `${wk}`, of: `/${wkGoal}` }
+    ];
+    const S = 132, sw = 15, gap = 3;
+    const svg = `<svg class="arings" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${rings.map(r => `${r.label} ${r.v}${r.of}`).join(', ')}">${rings.map((r, i) => {
+      const rad = S / 2 - sw / 2 - i * (sw + gap), C = 2 * Math.PI * rad;
+      return `<circle cx="${S / 2}" cy="${S / 2}" r="${rad}" fill="none" stroke="${r.c}" stroke-opacity=".22" stroke-width="${sw}"/><circle class="p" cx="${S / 2}" cy="${S / 2}" r="${rad}" fill="none" stroke="${r.c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${Math.max(0.001, C * r.p)} ${C}" transform="rotate(-90 ${S / 2} ${S / 2})"/>`;
+    }).join('')}</svg>`;
+    const legend = `<div class="rleg">${rings.map(r => `<div><span>${r.label}</span><b style="color:${r.c}">${r.v}<small>${r.of}</small></b></div>`).join('')}</div>`;
+    return { svg, legend };
+  }
+
+  /** iOS-style rubber band: the further past the edge, the less it follows. */
+  const rubber = (x, dim, c = .55) => (x * dim * c) / (dim + c * Math.abs(x));
+  /** Where a flick would come to rest (Apple's projection). */
+  const project = (v, rate = .998) => (v / 1000) * rate / (1 - rate);
+
+  /** Sheet: add the grabber; drag it down to dismiss (1:1 tracking, momentum decides). */
+  function bindSheet(sh) {
+    if (!sh.querySelector('.grab')) sh.insertAdjacentHTML('afterbegin', '<div class="grab" aria-hidden="true"></div>');
+    const grab = sh.querySelector('.grab'), ov = sh.closest('.ov'), canClose = !!sh.querySelector('[data-a="closeSheet"]');
+    let y0 = null, id = null, hist = [];
+    grab.addEventListener('pointerdown', e => {
+      y0 = e.clientY; id = e.pointerId; hist = [[e.clientY, e.timeStamp]];
+      grab.setPointerCapture(id); sh.style.animation = 'none'; sh.style.transition = 'none';
+    });
+    grab.addEventListener('pointermove', e => {
+      if (y0 == null || e.pointerId !== id) return;
+      hist.push([e.clientY, e.timeStamp]); if (hist.length > 6) hist.shift();
+      const dy = e.clientY - y0, h = sh.offsetHeight;
+      const y = dy < 0 ? -rubber(-dy, h) : canClose ? dy : rubber(dy, h);
+      sh.style.transform = `translateY(${y}px)`;
+      if (ov && canClose) ov.style.background = `rgba(0,0,0,${(.4 * Math.max(0, 1 - y / h)).toFixed(3)})`;
+    });
+    const end = e => {
+      if (y0 == null) return;
+      const dy = e.clientY - y0, h = sh.offsetHeight, a = hist[0], b = hist[hist.length - 1];
+      const v = b && a && b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
+      y0 = null;
+      sh.style.transition = 'transform .45s cubic-bezier(.32,.72,0,1)';
+      if (canClose && dy + project(v) > h * .4) {
+        sh.style.transform = `translateY(${h + 40}px)`; // leave the way it came
+        if (ov) { ov.style.transition = 'background .3s ease'; ov.style.background = 'rgba(0,0,0,0)'; }
+        setTimeout(() => { if (ui.sheet && !(ui.onb >= 0)) { A.closeSheet(); hadSheet = false; render(); } }, 260);
+      } else {
+        sh.style.transform = '';
+        if (ov) { ov.style.transition = 'background .3s ease'; ov.style.background = ''; }
+      }
+    };
+    grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
+  }
+
+  /** Runs after every render: decorate what the app just drew. */
+  function enhance() {
+    const app = document.getElementById('app'); if (!app) return;
+    // Rings hero (Today only)
+    const hero = app.querySelector('.hero');
+    if (hero && typeof doneCount === 'function' && cfg) {
+      const { svg, legend } = ringsFor(currentDay);
+      const old = hero.querySelector('svg.ring'); if (old) old.outerHTML = svg;
+      hero.classList.add('ahero');
+      const t = hero.querySelector('.htxt'); if (t && !t.querySelector('.rleg')) t.insertAdjacentHTML('beforeend', legend);
+    }
+    // Week strip: mark today
+    const today = typeof getTodayDayNum === 'function' ? getTodayDayNum() : 0;
+    app.querySelectorAll('.dy[data-n]').forEach(b => { if (+b.dataset.n === today) b.classList.add('today'); });
+    // Tab bar: every tab shows its label under the icon
+    app.querySelectorAll('.tabs button').forEach(b => { if (!b.textContent.trim()) b.insertAdjacentHTML('beforeend', `<span>${b.getAttribute('aria-label')}</span>`); else if (!b.querySelector('span')) { const t = b.lastChild; if (t && t.nodeType === 3) { const s = document.createElement('span'); s.textContent = t.textContent; t.replaceWith(s); } } });
+    // Pop the check that just changed
+    if (lastTap && /^(toggle|liftToggle|quest|raceCheck|owala|water)$/.test(lastTap.a)) {
+      const sel = `[data-a="${lastTap.a}"]${lastTap.id ? `[data-id="${CSS.escape(lastTap.id)}"]` : ''}`;
+      const el = app.querySelector(sel), row = el && (el.closest('.row') || el.closest('button') || el);
+      const ck = row && (row.querySelector('.ck') || (el.classList.contains('ck') ? el : null));
+      if (ck) { ck.classList.remove('pop'); void ck.offsetWidth; ck.classList.add('pop'); }
+    }
+    // Sheets: animate in only when newly opened, then wire the grabber
+    const sh = app.querySelector('.sheet');
+    if (sh) {
+      if (!hadSheet) { sh.classList.add('enter'); const ov = sh.closest('.ov'); if (ov) ov.classList.add('enter'); }
+      bindSheet(sh);
+    }
+    hadSheet = !!sh;
+    // Apple-style headline copy on the hero
+    const h2 = app.querySelector('.hero h2');
+    if (h2) {
+      const W = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five'];
+      const m = h2.textContent.match(/^(\d) habits? left/);
+      if (m) h2.textContent = `${W[+m[1]] || m[1]} to go.`;
+      else if (/^Day complete/.test(h2.textContent)) h2.textContent = 'Day complete.';
+    }
+    // Stats: full-width story header under the title
+    if (ui.tab === 'stats' && window.appleStory && !app.querySelector('.astory')) {
+      const top = app.querySelector('.top'); if (top) top.insertAdjacentHTML('afterend', window.appleStory());
+    }
+    // Settings: Liquid Glass tilt switch in Appearance
+    if (ui.tab === 'settings' && window.appleGlassRow && !app.querySelector('[data-a="glassTilt"]')) {
+      const sec = [...app.querySelectorAll('.sec')].find(s => /appearance/i.test(s.textContent));
+      const card = sec && sec.nextElementSibling; if (card) card.insertAdjacentHTML('beforeend', window.appleGlassRow());
+    }
+    // Today: footnotes at the end, apple.com style
+    if (ui.tab === 'today' && !app.querySelector('.afoot')) {
+      const notes = ['Each missed day adds two days to the end of your challenge. A swap or a cheat day doesn’t count as missed.'];
+      if (T.meals()) notes.push('Eat checks itself off when you’re at or under your calorie target and over your protein minimum.');
+      if (T.on()) notes.push('Logging a run or strength counts as that day’s workout.');
+      const last = [...app.children].filter(e => !e.matches('.tabs, .ov, #toast')).pop();
+      (last || app).insertAdjacentHTML('afterend', `<ol class="afoot">${notes.map(t => `<li>${t}</li>`).join('')}</ol>`);
+    }
+    // Cards rise in on first view of a tab (not on every tap)
+    if (reveal) {
+      reveal = false;
+      app.querySelectorAll('.card').forEach(c => { if (c.getBoundingClientRect().top > innerHeight * .9) { c.classList.add('rv'); io.observe(c); } });
+    }
+    (window.appleHooks || []).forEach(f => { try { f(); } catch (e) {} });
+    // Compact nav bar title
+    nav.textContent = (app.querySelector('.hn, .xh1') || {}).textContent || '';
+    onScroll();
+  }
+
+  // Compact nav bar (one element, outside #app so renders don't replace it)
+  const nav = document.createElement('div'); nav.className = 'anav'; nav.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(nav);
+  function onScroll() { const hn = document.querySelector('#app .hn, #app .xh1'); nav.classList.toggle('on', !!hn && hn.getBoundingClientRect().bottom < 44); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Wrap render so every redraw gets decorated
+  const _render = render;
+  render = function () { _render(); enhance(); };
+  if (cfg) render(); else enhance();
+})();
+
+// ════════════════════════════════════════════════════════
+// NATIVE FEEL (beta / Duo build only) — as close to an iPhone app as the web allows:
+//   • haptic tick on check-offs (iOS 18+ Safari: a hidden native switch)
+//   • screens slide between tabs; the selected tab pill glides (View Transitions)
+//   • some sheets grow out of the button that opened them
+//   • rings sweep from their old value to the new one; numbers roll
+//   • a checked tile fills with a little spring
+//   • the hero rings settle back as you scroll
+// All of it turns off with Reduce Motion. Nothing here touches stored data.
+// ════════════════════════════════════════════════════════
+(function () {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Haptics: toggling a native <input switch> makes iOS 18+ tick. Must run inside the tap. ──
+  let hapLabel = null;
+  function haptic() {
+    try {
+      if (!hapLabel) {
+        const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.id = 'hap-sw'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true');
+        i.style.cssText = 'position:fixed;left:-20px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+        hapLabel = document.createElement('label'); hapLabel.htmlFor = 'hap-sw'; hapLabel.style.cssText = 'position:fixed;left:-20px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; hapLabel.setAttribute('aria-hidden', 'true');
+        document.body.append(i, hapLabel);
+      }
+      hapLabel.click();
+    } catch (e) {}
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+  }
+  const HAPTIC = /^(toggle|owala|owalaFill|workout|pour|waterFill|swapCheck|liftToggle|cheat|quest|raceCheck|mood|foodLog|runSave|mealSave|syncNow|timerDone)$/;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (b && !b.disabled && HAPTIC.test(b.dataset.a)) haptic();
+  }, { capture: true });
+
+  // ── Remember what was tapped (for transitions and fills) ──
+  let tap = null;
+  document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-a]'); tap = b ? { a: b.dataset.a, id: b.dataset.id || '', t: b.dataset.t || '', el: b } : null; }, { capture: true, passive: true });
+
+  // ── Rings sweep from their previous value ──
+  const prevDash = {};
+  function sweepRings() {
+    document.querySelectorAll('#app svg.xrings circle.p, #app svg.arings circle.p').forEach((c, i) => {
+      const key = c.ownerSVGElement.classList.contains('xrings') ? 'x' + i : 'a' + i, next = c.getAttribute('stroke-dasharray');
+      const from = prevDash[key] || ('0.001 ' + next.split(' ')[1]);
+      prevDash[key] = next;
+      if (from === next || reduce()) return;
+      c.style.transition = 'none'; c.setAttribute('stroke-dasharray', from); c.getBoundingClientRect();
+      c.style.transition = ''; requestAnimationFrame(() => c.setAttribute('stroke-dasharray', next));
+    });
+  }
+
+  // ── Numbers roll from old to new ──
+  const prevNum = {};
+  function rollNumbers() {
+    document.querySelectorAll('#app [data-roll]').forEach(el => {
+      const key = el.dataset.roll, txt = el.textContent, to = parseFloat(txt.replace(/,/g, '')), from = prevNum[key];
+      prevNum[key] = to;
+      if (from == null || from === to || isNaN(to) || reduce()) return;
+      const dec = (txt.split('.')[1] || '').length, t0 = performance.now(), dur = 650;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e;
+        el.textContent = v.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (p < 1 && el.isConnected) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ── A checked tile fills with a spring ──
+  function fillTile() {
+    if (!tap || reduce()) return;
+    const sel = `.xt [data-a="${tap.a}"]${tap.id ? `[data-id="${CSS.escape(tap.id)}"]` : ''}`;
+    const el = document.querySelector('#app ' + sel), tile = el && el.closest('.xt');
+    if (tile && (tile.classList.contains('on') || tile.classList.contains('half'))) { tile.classList.remove('fillin'); void tile.offsetWidth; tile.classList.add('fillin'); }
+  }
+
+  // ── Hero rings settle back as you scroll (phone and upright only) ──
+  function heroScroll() {
+    const r = document.querySelector('#app .xrings'); if (!r || innerWidth >= 820 || reduce()) return;
+    const k = Math.min(1, scrollY / 260);
+    r.style.transform = `scale(${1 - k * .18}) translateY(${k * 18}px)`; r.style.opacity = String(1 - k * .35);
+  }
+  addEventListener('scroll', heroScroll, { passive: true });
+
+  // ── Wrap render: tabs slide, some sheets morph out of their button ──
+  const TABS = ['today', 'stats', 'settings'];
+  const MORPH = /^(penOpen|plantOpen|healthOpen|wrapWeek|wrapAll|shareOpen|detailOpen)$/; // sheets without a keyboard
+  let lastTab = (typeof ui !== 'undefined' && ui.tab) || 'today';
+  const inner = render;
+  render = function () {
+    const vt = document.startViewTransition && !reduce();
+    const after = () => { sweepRings(); rollNumbers(); fillTile(); heroScroll(); };
+    if (vt && tap && tap.a === 'tab' && ui.tab !== lastTab) {
+      document.documentElement.dataset.dir = TABS.indexOf(ui.tab) > TABS.indexOf(lastTab) ? 'fwd' : 'back';
+      lastTab = ui.tab; tap = null;
+      const tr = document.startViewTransition(() => { inner(); scrollTo(0, 0); after(); }); tr.ready.catch(() => {}); tr.finished.catch(() => {});
+      return;
+    }
+    if (vt && tap && MORPH.test(tap.a) && tap.el && tap.el.isConnected) {
+      const src = tap.el; tap = null;
+      src.style.viewTransitionName = 'morph';
+      const tr = document.startViewTransition(() => { src.style.viewTransitionName = ''; inner(); const sh = document.querySelector('#app .sheet'); if (sh) { sh.classList.remove('enter'); sh.style.viewTransitionName = 'morph'; } after(); });
+      tr.ready.catch(() => {});
+      tr.finished.catch(() => {}).then(() => { const sh = document.querySelector('#app .sheet'); if (sh) sh.style.viewTransitionName = ''; });
+      return;
+    }
+    lastTab = ui.tab;
+    inner(); after(); tap = null;
+  };
+  setTimeout(() => { sweepRings(); rollNumbers(); }, 60);
+})();
+
+// ── Liquid Glass light: the highlight follows your finger, or the phone's tilt if turned on ──
+(function () {
+  const root = document.documentElement;
+  const set = (x, y) => { root.style.setProperty('--gx', x.toFixed(1) + '%'); root.style.setProperty('--gy', y.toFixed(1) + '%'); };
+  // Finger: light the glass from where you touch it
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.tabs, .iconbtn'); if (!g) return;
+    const r = g.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+  }, { passive: true });
+  // Tilt (opt-in, stored on this device only)
+  let on = false;
+  function onTilt(e) { if (e.gamma == null) return; set(50 + Math.max(-45, Math.min(45, e.gamma)) / 45 * 50, Math.max(0, Math.min(100, (e.beta - 20) / 60 * 100))); }
+  function startTilt() { if (on) return; on = true; addEventListener('deviceorientation', onTilt, { passive: true }); }
+  function stopTilt() { on = false; removeEventListener('deviceorientation', onTilt); set(30, 0); }
+  const KEY = 'sweeps_glass_tilt';
+  const getPref = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  if (getPref() && !(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission)) startTilt();
+  // iOS needs permission from a tap each launch, so ask on the first tap after launch
+  if (getPref() && window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) {
+    document.addEventListener('click', function once() { DeviceOrientationEvent.requestPermission().then(s => { if (s === 'granted') startTilt(); }).catch(() => {}); }, { once: true, capture: true });
+  }
+  A.glassTilt = () => {
+    const next = !getPref();
+    try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+    if (!next) { stopTilt(); return; }
+    if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) {
+      DeviceOrientationEvent.requestPermission().then(s => { if (s === 'granted') startTilt(); else { try { localStorage.setItem(KEY, '0'); } catch (e) {} toast('Motion wasn’t allowed. Try again from the beta app on your home screen.'); render(); } }).catch(() => {});
+    } else startTilt();
+  };
+  // Settings row (Duo build only), placed in the Appearance group
+  window.appleGlassRow = () => `<button class="set wide" data-a="glassTilt" role="switch" aria-checked="${getPref()}"><span class="grow">Glass reacts to tilt<span class="ds block">Highlights move as you tilt your phone</span></span><span class="swui${getPref() ? ' on' : ''}"><i></i></span></button>`;
+})();
+
+// ════════════════════════════════════════════════════════
+// GESTURES + DETAIL (beta / Duo build only)
+//   1. Swipe Today left/right to change days (1:1 tracking, momentum, rubber band)
+//   2. Long-press a habit tile for a context menu
+//   3. Dynamic Island-style confirmations (CSS) — see apple.css
+//   4. Pull down on Today to sync
+//   5. Tap a band to open its full history
+//   6. Drag along a weight chart to read each day
+//   7. Rings close with a burst when the day completes
+//   8. Apple-style welcome screens (+ a Settings row to preview them)
+// Uses the app's own actions; never writes storage directly.
+// ════════════════════════════════════════════════════════
+(function () {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rubber = (x, dim, c = .55) => (x * dim * c) / (dim + c * Math.abs(x));
+  const project = (v, rate = .998) => (v / 1000) * rate / (1 - rate);
+  const tick = () => { const l = document.querySelector('label[for="hap-sw"]'); if (l) l.click(); };
+  let suppressClick = false;
+  document.addEventListener('click', e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); suppressClick = false; } }, { capture: true });
+
+  // ── 1. Swipe between days ──
+  (function () {
+    let st = null;
+    const NO = '.agal, .wchart, .abars, input, textarea, .sheet, .tabs, .xstrip';
+    document.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const root = e.target.closest('#app .xbold'); if (!root || e.target.closest(NO) || ui.sheet) return;
+      st = { x: e.clientX, y: e.clientY, t: e.timeStamp, h: [[e.clientX, e.timeStamp]], dir: 0, root, id: e.pointerId };
+    }, { passive: true });
+    document.addEventListener('pointermove', e => {
+      if (!st || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.dir) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) st.dir = 1; else if (Math.abs(dy) > 10) { st = null; return; } else return; }
+      st.h.push([e.clientX, e.timeStamp]); if (st.h.length > 6) st.h.shift();
+      const today = getTodayDayNum(), canPrev = currentDay > 1, canNext = currentDay < today;
+      const x = (dx > 0 && !canPrev) || (dx < 0 && !canNext) ? rubber(dx, innerWidth) : dx;
+      st.root.style.transition = 'none'; st.root.style.transform = `translateX(${x}px)`; st.moved = true;
+    }, { passive: true });
+    const end = e => {
+      if (!st || e.pointerId !== st.id) return;
+      const s = st; st = null; if (!s.dir) return;
+      suppressClick = true; setTimeout(() => { suppressClick = false; }, 350);
+      const dx = e.clientX - s.x, a = s.h[0], b = s.h[s.h.length - 1], v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
+      const proj = dx + project(v), today = getTodayDayNum();
+      const go = proj > innerWidth * .35 && currentDay > 1 ? -1 : proj < -innerWidth * .35 && currentDay < today ? 1 : 0;
+      s.root.style.transition = 'transform .4s cubic-bezier(.32,.72,0,1)';
+      if (!go) { s.root.style.transform = ''; return; }
+      s.root.style.transform = `translateX(${go < 0 ? innerWidth : -innerWidth}px)`;
+      tick();
+      setTimeout(() => {
+        A.view({ dataset: { n: String(currentDay + go) } }); render();
+        const r = document.querySelector('#app .xbold'); if (!r || reduce()) return;
+        r.style.transition = 'none'; r.style.transform = `translateX(${go < 0 ? -innerWidth * .3 : innerWidth * .3}px)`; r.style.opacity = '0'; r.getBoundingClientRect();
+        r.style.transition = 'transform .45s cubic-bezier(.32,.72,0,1), opacity .3s ease'; r.style.transform = ''; r.style.opacity = '';
+      }, reduce() ? 0 : 200);
+    };
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', e => { if (st && e.pointerId === st.id) { st.root.style.transform = ''; st = null; } });
+  })();
+
+  // ── 2. Long-press menus on habit tiles ──
+  (function () {
+    let timer = null, start = null;
+    function close() { const m = document.getElementById('ctx'); if (!m) return; m.classList.add('out'); setTimeout(() => m.remove(), 220); }
+    function open(tile) {
+      const btn = tile.querySelector('.xmain'), a = btn.dataset.a, id = btn.dataset.id || '', n = currentDay, d = getDayChecks(n);
+      const items = [];
+      if (a === 'toggle') items.push([d[id] ? 'Mark not done' : 'Mark done', 'check', () => A.toggle({ dataset: { id } })]);
+      if (a === 'owala' || a === 'owalaFill') { const c = d.owala || 0; items.push(['Fill all', 'drop', () => { if (!d.water) A.owalaFill(); }]); if (c) items.push(['Remove one', 'x', () => A.owala({ dataset: { i: String(c) } })]); }
+      if (a === 'workout') items.push([getDayWorkouts(n) > 0 ? 'Undo today’s workout' : 'Log today’s workout', 'check', () => btn.click()]);
+      if (id === 'stretch' || id === 'pages') items.push(['Start timer', 'timer', () => { A.timerOpen({ dataset: { id } }); }]);
+      if (id === 'eat') items.push([isCheatDay(n) ? 'Turn off cheat day' : 'Use cheat day', 'sparkle', () => A.cheat()]);
+      if (id && SWAP_HABITS.includes(id) && isSwapEligible(n, id) && !getSwap(n)) items.push(['Swap this habit', 'swap', () => { swapUI = { day: n, mode: 'type', habit: id }; ui.err = ''; return 'focusSwap'; }]);
+      if (!items.length) return;
+      const r = tile.getBoundingClientRect(), below = r.bottom + items.length * 52 + 20 < innerHeight;
+      const m = document.createElement('div'); m.id = 'ctx'; m.setAttribute('role', 'menu');
+      const clone = tile.cloneNode(true); clone.classList.add('ctx-tile'); clone.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+      const menu = document.createElement('div'); menu.className = 'ctx-menu';
+      menu.style.cssText = `left:${Math.min(r.left, innerWidth - 236)}px;${below ? `top:${r.bottom + 10}px` : `bottom:${innerHeight - r.top + 10}px`};transform-origin:${below ? 'top' : 'bottom'} left`;
+      menu.innerHTML = items.map((it, i) => `<button data-ci="${i}" role="menuitem"><span>${it[0]}</span>${ico(it[1])}</button>`).join('');
+      m.append(clone, menu); document.body.appendChild(m);
+      m.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ci]'); ev.stopPropagation();
+        if (b) { const r2 = items[+b.dataset.ci][2](); m.remove(); render(); focusAfter(r2); tick(); } else close();
+      });
+    }
+    document.addEventListener('pointerdown', e => {
+      const tile = e.target.closest('#app .xt'); if (!tile || e.target.closest('.xcorner')) return;
+      start = [e.clientX, e.clientY];
+      timer = setTimeout(() => { timer = null; suppressClick = true; setTimeout(() => { suppressClick = false; }, 600); tick(); open(tile); }, 480);
+    }, { passive: true });
+    const cancel = e => { if (!timer) return; if (e.type === 'pointermove' && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 8) return; clearTimeout(timer); timer = null; };
+    document.addEventListener('pointermove', cancel, { passive: true }); document.addEventListener('pointerup', cancel); document.addEventListener('pointercancel', cancel);
+    document.addEventListener('contextmenu', e => { if (e.target.closest('#app .xt')) e.preventDefault(); });
+  })();
+
+  // ── 4. Pull down on Today to sync ──
+  (function () {
+    const ind = document.createElement('div'); ind.className = 'pull'; ind.innerHTML = ico('sync'); document.body.appendChild(ind);
+    let y0 = null, armed = false;
+    document.addEventListener('touchstart', e => { if (ui.tab !== 'today' || ui.sheet || scrollY > 0 || !document.querySelector('#app .xbold') || !(T.on() || T.meals() || B.on())) { y0 = null; return; } y0 = e.touches[0].clientY; armed = false; }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (y0 == null) return; const dy = e.touches[0].clientY - y0; if (dy <= 0) return;
+      const k = Math.min(1, dy / 110); ind.style.opacity = String(k); ind.style.transform = `translate(-50%, ${Math.min(dy, 140) * .55}px) rotate(${dy * 2}deg)`;
+      if (k >= 1 && !armed) { armed = true; ind.classList.add('ready'); tick(); }
+      if (k < 1 && armed) { armed = false; ind.classList.remove('ready'); }
+    }, { passive: true });
+    document.addEventListener('touchend', () => {
+      if (y0 == null) return; y0 = null;
+      ind.style.transition = 'opacity .3s, transform .4s cubic-bezier(.32,.72,0,1)'; ind.style.opacity = '0'; ind.style.transform = 'translate(-50%, 0)';
+      setTimeout(() => { ind.style.transition = ''; ind.classList.remove('ready'); }, 400);
+      if (armed) { armed = false; A.syncNow(); }
+    });
+  })();
+
+  // ── 5. Detail pages (history) ──
+  const fmtD = k => fmtDate(k, { weekday: 'short', month: 'short', day: 'numeric' });
+  window.appleDetail = function (kind) {
+    const today = getTodayDayNum(); let title = '', body = '';
+    if (kind === 'training') {
+      title = 'Training.'; const rows = [];
+      for (let k = today; k >= 1 && rows.length < 40; k--) { const r = getDayChecks(k).run; if (!r) continue; const s = sessionFor(k), over = s.hr && r.hr ? r.hr - s.hr : 0; rows.push(`<div class="drow"><span><b>${r.mi} mi</b><small>${fmtD(k)}</small></span><span class="${over > 0 ? 'awarn' : 'aok'}">${r.hr ? `${r.hr} avg` : ''}${r.min ? ` · ${Math.round(r.min)} min` : ''}</span></div>`); }
+      body = rows.length ? rows.join('') : '<p class="asub">No runs logged yet.</p>';
+    } else if (kind === 'fuel') {
+      title = 'Fuel.'; const rows = [];
+      for (let k = today; k >= Math.max(1, today - 20); k--) { const m = getDayChecks(k).meals || []; if (!m.length) continue; const t = mealTotals(k), cap = calTarget(k), ok = t.cal <= cap && t.p >= T.targets().pMin; rows.push(`<div class="drow"><span><b>${t.cal.toLocaleString()} <small class="inl">of ${cap.toLocaleString()}</small></b><small>${fmtD(k)} · ${t.p} g protein</small></span><span class="${ok ? 'aok' : 'awarn'}">${ok ? 'In range' : t.cal > cap ? `${(t.cal - cap).toLocaleString()} over` : 'Low protein'}</span></div>`); }
+      body = rows.length ? rows.join('') : '<p class="asub">No meals logged yet.</p>';
+    } else if (kind === 'body') {
+      title = 'Body.'; const ws = weightsTo(today).reverse();
+      body = `<div class="dchart">${weightChart(today, 56, 150)}</div>` + ws.slice(0, 40).map((w, i) => { const prev = ws[i + 1]; const ch = prev ? Math.round((w.w - prev.w) * 10) / 10 : null; return `<div class="drow"><span><b>${w.w.toFixed(1)} lb</b><small>${fmtD(w.k)}</small></span><span class="${ch == null ? '' : ch <= 0 ? 'aok' : 'awarn'}">${ch == null ? '' : (ch <= 0 ? '↓' : '↑') + Math.abs(ch)}</span></div>`; }).join('');
+    }
+    return `<div class="ov"><div class="sheet full" role="dialog" aria-modal="true"><div class="dhead"><h2 class="dtitle">${title}</h2><button class="iconbtn" data-a="closeSheet" aria-label="Close">${ico('x')}</button></div>${body}</div></div>`;
+  };
+  A.detailOpen = e => { ui.sheet = { detail: e.dataset.k }; };
+
+  // ── 6. Scrub the weight chart ──
+  (function () {
+    function show(svg, x) {
+      let pts; try { pts = JSON.parse(svg.dataset.pts || '[]'); } catch (e) { return; } if (!pts.length) return;
+      const r = svg.getBoundingClientRect(), fx = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      const p = pts.reduce((best, q) => Math.abs(q[2] - fx) < Math.abs(best[2] - fx) ? q : best, pts[0]);
+      let tip = svg.parentElement.querySelector('.scrub'); if (!tip) { tip = document.createElement('div'); tip.className = 'scrub'; svg.parentElement.appendChild(tip); }
+      const left = svg.offsetLeft + p[2] * svg.clientWidth;
+      tip.style.left = left + 'px'; tip.style.top = svg.offsetTop + 'px'; tip.style.height = svg.clientHeight + 'px';
+      tip.innerHTML = `<span>${p[1]} lb<small>${fmtDate(p[0], { month: 'short', day: 'numeric' })}</small></span>`;
+      if (svg._last !== p[0]) { svg._last = p[0]; tick(); }
+    }
+    let cur = null;
+    document.addEventListener('pointerdown', e => { const s = e.target.closest('#app svg.wchart'); if (!s) return; cur = s; s.parentElement.style.position = 'relative'; show(s, e.clientX); }, { passive: true });
+    document.addEventListener('pointermove', e => { if (cur) show(cur, e.clientX); }, { passive: true });
+    const end = () => { if (!cur) return; const t = cur.parentElement.querySelector('.scrub'); if (t) t.remove(); cur = null; };
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  })();
+
+  // ── 7 + 8: decorate celebration and welcome sheets after each render ──
+  let celShown = false, onbShown = -1;
+  Object.assign(ICONS, { chev: 'M9 6l6 6-6 6' });
+  (window.appleHooks = window.appleHooks || []).push(function () {
+    const sh = document.querySelector('#app .sheet');
+    // Celebration: rings close with a burst
+    if (ui.sheet === 'cel' && sh && !celShown) {
+      celShown = true;
+      const old = sh.querySelector('svg.ring');
+      if (old) {
+        const S = 170, sw = 18, gap = 4, cols = ['var(--acc)', '#0A84FF', '#FF375F'];
+        const rings = cols.map((c, i) => { const r = S / 2 - sw / 2 - i * (sw + gap), C = (2 * Math.PI * r).toFixed(1); return `<circle cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="${sw}"/><circle class="cl" style="--C:${C};animation-delay:${i * 120}ms" cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 ${S / 2} ${S / 2})"/>`; }).join('');
+        const burst = Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * (360 / 14)}deg;--c:${cols[i % 3]}"></i>`).join('');
+        old.outerHTML = `<div class="celwrap"><svg class="celrings" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" aria-hidden="true">${rings}</svg><div class="burst">${burst}</div></div>`;
+      }
+    }
+    if (ui.sheet !== 'cel') celShown = false;
+    // Welcome: full-screen pages with big rings on the first one
+    if (ui.onb >= 0 && sh) {
+      sh.closest('.ov').classList.add('onbfull');
+      if (ui.onb === 0 && !sh.querySelector('.onbmark')) sh.insertAdjacentHTML('afterbegin', `<svg class="onbmark" width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">${['var(--acc)', '#0A84FF', '#FF375F'].map((c, i) => { const r = 68 - i * 22, C = (2 * Math.PI * r).toFixed(1); return `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="18"/><circle class="cl" style="--C:${C};--to:${(C * (.35 + i * .2)).toFixed(1)};animation-delay:${200 + i * 140}ms" cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 80 80)"/>`; }).join('')}</svg>`);
+      if (onbShown !== ui.onb) { onbShown = ui.onb; const kids = [...sh.children].filter(c => !c.classList.contains('grab')); kids.forEach((c, i) => { c.style.animationDelay = (i * 60) + 'ms'; c.classList.add('onbin'); }); }
+    } else onbShown = -1;
+    // Settings: preview the welcome screens
+    if (ui.tab === 'settings' && !document.querySelector('[data-a="onbPreview"]')) {
+      const row = document.querySelector('#app [data-a="glassTilt"]');
+      if (row) row.insertAdjacentHTML('afterend', `<button class="set wide" data-a="onbPreview"><span class="grow">Preview welcome screens<span class="ds block">See the first-run setup new friends get</span></span>${ico('chev')}</button>`);
+    }
+  });
+  render();
+  A.onbPreview = () => { ui.newUser = null; ui.onb = 0; };
+})();
 </script>
 </body>
 </html>
