@@ -1466,6 +1466,7 @@ h1 {
   .wideonly > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .narrowonly { display: none; }
   .duo2 .tbtns { flex-direction: column; }
+  .duo2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   #app .cols { display: flex; flex-direction: column; }
   .colA, .colB { display: contents; }
   .colA > .wideonly { order: 2; }
@@ -1475,6 +1476,30 @@ h1 {
   .card.pad.train, .card.pad.fuel { padding: 12px 14px; gap: 4px; }
   .tcol { height: 32px; }
 }
+
+
+/* ── Body, shoes, race week, sync ── */
+.wchart { width: 100%; height: auto; display: block; overflow: visible; }
+.wlab { font-size: 10px; fill: var(--acc); font-weight: 700; }
+.win { display: flex; align-items: baseline; gap: 6px; }
+.win input { width: 110px; font-size: 26px; font-weight: 700; letter-spacing: -.5px; border: 0; border-bottom: 2px solid var(--line); background: transparent; color: var(--ink); padding: 2px 0; font-family: inherit; }
+.win input:focus { outline: none; border-color: var(--acc); }
+.warnc { color: #FF9F0A; }
+.shoe { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); }
+.shoe svg.i { width: 18px; height: 18px; }
+.shoe b { color: var(--ink); }
+.shoe.warn, .shoe.warn b { color: #FF9F0A; }
+.race { position: relative; overflow: hidden; }
+.race::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: #FFD60A; }
+.rbig { font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+.race.day { background: linear-gradient(135deg, color-mix(in srgb, #FFD60A 22%, var(--card)), var(--card)); }
+.rlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 12px; }
+.rlist button { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 40px; font-size: 14px; }
+ol.steps { padding-left: 20px; display: grid; gap: 8px; margin: 0 0 12px; font-size: 15px; }
+ol.steps code { display: block; margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 12px; word-break: break-all; }
+.shoepick { display: flex; align-items: center; gap: 12px; flex: 1; text-align: left; }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+.radio.on { border: 7px solid var(--acc); }
 
 /* ── iPhone Duo (and any short or wide screen) ──
    Outer display: ~382–466 wide but short (~580–680 tall), so the ring sits beside the headline.
@@ -2365,7 +2390,7 @@ function renderToday() {
   const initials = (name || 'You').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
   const hour = new Date().getHours(), greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
-  return `<div class="top"><div><div class="hi">${greet}${name ? `, ${esc(name)}` : ''} · ${esc(P.challenge())}</div><div class="hn">${n === today ? 'Today' : fmtDate(n, { weekday: 'long', month: 'short', day: 'numeric' })}</div></div><div class="hbtns"><button class="iconbtn" data-a="shareOpen" aria-label="Share your progress">${ico('share')}</button><button class="av" style="background:${P.avatar()};color:${onColor(P.avatar())}" data-a="tab" data-t="settings" aria-label="Your settings">${esc(initials)}</button></div></div>
+  return `<div class="top"><div><div class="hi">${greet}${name ? `, ${esc(name)}` : ''} · ${esc(P.challenge())}</div><div class="hn">${n === today ? 'Today' : fmtDate(n, { weekday: 'long', month: 'short', day: 'numeric' })}</div></div><div class="hbtns">${(T.on() || T.meals() || B.on()) && n === today ? `<button class="iconbtn" data-a="syncNow" aria-label="Sync: paste from Health, Kitchen or Claude">${ico('sync')}</button>` : ''}<button class="iconbtn" data-a="shareOpen" aria-label="Share your progress">${ico('share')}</button><button class="av" style="background:${P.avatar()};color:${onColor(P.avatar())}" data-a="tab" data-t="settings" aria-label="Your settings">${esc(initials)}</button></div></div>
   ${backupNudgeHtml()}
   <div class="strip">${strip}</div>
   <div class="cols"><div class="colA">
@@ -2469,7 +2494,7 @@ function renderStats() {
   <div class="wraps"><button data-a="wrapWeek">${ico('sparkle')}<span>Week Wrapped</span></button><button data-a="wrapAll">${ico('sparkle')}<span>${esc(P.challenge())} Wrapped</span></button></div>
   <div class="sec">Your ${total} days · tap one to open it</div><div class="grid">${g}</div>
   <div class="lg"><span><i style="background:var(--acc)"></i>Complete</span><span><i style="background:var(--swap)"></i>With a swap</span><span><i class="hatch" style="--hc:var(--red)"></i>Missed</span><span><i style="border:1.5px dashed var(--sub)"></i>Penalty day</span></div>
-  ${coachStats()}
+  ${coachStats()}${bodyStats()}
   </div><div class="colB">
   <div class="sec first">Habit success · through yesterday</div><div class="bars">${bars}</div>
   <div class="lg"><span><i style="background:var(--ink)"></i>Done</span><span><i style="background:var(--swap)"></i>Swapped</span><span><i class="hatch" style="--hc:var(--sub)"></i>Cheat day (striped)</span></div>
@@ -2538,7 +2563,7 @@ function renderSettings() {
   <div class="sgrp"><div class="sec">Appearance</div><div class="card"><div class="set">${segc([['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']], P.mode(), 'mode')}</div><div class="set wrap"><span>Accent</span><div class="grow"></div>${swatches(P.accent(), 'accent')}</div><button class="set wide" data-a="sounds" role="switch" aria-checked="${cfg.sounds !== false}"><span class="grow">Check-off sounds<span class="ds block">A little pop and a chime when you finish a day</span></span><span class="swui${cfg.sounds !== false ? ' on' : ''}"><i></i></span></button></div></div>
   <div class="sgrp"><div class="sec">Habits · tap one to change its goal</div><div class="card">${habits}${addable.map(([a, l]) => `<button class="set wide acc" data-a="${a}">${ico('plus')}<span class="grow">${l}</span></button>`).join('')}<button class="set wide acc" data-a="addHabit">${ico('plus')}<span class="grow">Add your own habit</span></button></div>
   <p class="note left">Extras are tracked, but only the five daily habits and weekly workouts count toward your streak.</p></div>
-  ${coachSettings()}
+  ${coachSettings()}${bodySettings()}
   <div class="sgrp"><div class="sec">Rewards · treat yourself at any milestone</div><div class="card">${rw}<button class="set wide acc bt" data-a="radd">${ico('plus')}<span class="grow">Add a reward</span></button></div></div>
   <div class="sgrp"><div class="sec">Backup · your data stays on this phone</div><div class="card"><button class="set wide" data-a="backup">${ico('down')}<span class="grow">Export backup<span class="ds block">${last ? `Last backup ${daysAgoText(last)}` : 'Never backed up'} · Files, AirDrop or email</span></span></button><button class="set wide" data-a="restore">${ico('up')}<span class="grow">Import backup<span class="ds block">Replaces what’s on this phone</span></span></button>${lsGet(PRE_IMPORT_KEY) ? `<button class="set wide" data-a="undoImport">${ico('undo')}<span class="grow">Undo last import</span></button>` : ''}<input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
   <div class="sgrp"><div class="sec">Danger zone</div><div class="card"><button class="set wide dang" data-a="resetStreak">${ico('flame')}<span class="grow">Reset streak<span class="ds block">Progress stays</span></span></button><button class="set wide dang" data-a="resetAll">${ico('x')}<span class="grow">Reset challenge<span class="ds block">Deletes all progress</span></span></button></div>
@@ -2710,6 +2735,8 @@ function render() {
   else if (ui.sheet === 'run') sheet = runSheet();
   else if (ui.sheet === 'meal') sheet = mealSheet();
   else if (ui.sheet === 'paste') sheet = pasteSheet();
+  else if (ui.sheet === 'health') sheet = healthSheet();
+  else if (ui.sheet === 'shoe') sheet = shoeSheet();
   appEl().innerHTML = scr + tabs + sheet;
   drawToast();
 }
@@ -2747,7 +2774,7 @@ function confetti() {
 // ════════════════════════════════════════════════════════
 /** Min/max for each − / + setting. */
 function stepLimits(k) {
-  return { challengeDays: [21, 150], owalaCount: [1, 12], dietCalTarget: [1000, 4000], dietProtein: [50, 300], goalWorkouts: [1, 7], goalPages: [1, 100], goalSteps: [1000, 30000], calRest: [1000, 4000], calRun: [1000, 4500], calLong: [1000, 5000], protMin: [40, 300], protMax: [40, 350] }[k];
+  return { challengeDays: [21, 150], owalaCount: [1, 12], dietCalTarget: [1000, 4000], dietProtein: [50, 300], goalWorkouts: [1, 7], goalPages: [1, 100], goalSteps: [1000, 30000], calRest: [1000, 4000], calRun: [1000, 4500], calLong: [1000, 5000], protMin: [40, 300], protMax: [40, 350], weightGoal: [80, 400] }[k];
 }
 /** Change the habit order: fn gets the current list of ids to rearrange; the result is saved to cfg.habitOrder. */
 function setOrder(fn) { const order = habitList().map(h => h.id); fn(order); cfg.habitOrder = order; }
@@ -2836,7 +2863,7 @@ const A = {
   step: e => {
     const k = e.dataset.k, d = +e.dataset.d;
     if (k === 'goalWater') { const ml = P.unit() === 'ml', cur = waterVal(cfg.goalWater), nv = Math.max(ml ? 1000 : 32, Math.min(ml ? 7500 : 256, cur + d)); cfg.goalWater = ml ? Math.round(nv / ML_PER_OZ) : nv; saveStore(); return; }
-    const L = stepLimits(k), cur = k === 'challengeDays' ? P.days() : k === 'owalaCount' ? P.owalas() : Number(cfg[k] || 0) || ({ dietCalTarget: 1800, dietProtein: 150, calRest: 1650, calRun: 1800, calLong: 2150, protMin: 170, protMax: 185 }[k] || 0);
+    const L = stepLimits(k), cur = k === 'challengeDays' ? P.days() : k === 'owalaCount' ? P.owalas() : Number(cfg[k] || 0) || ({ dietCalTarget: 1800, dietProtein: 150, calRest: 1650, calRun: 1800, calLong: 2150, protMin: 170, protMax: 185, weightGoal: 175 }[k] || 0);
     cfg[k] = Math.min(L[1], Math.max(L[0], cur + d)); saveStore();
   },
   waterMode: e => { cfg.waterStyle = e.dataset.k === 'owala' ? 'owala' : 'amount'; saveStore(); },
@@ -3418,6 +3445,7 @@ function trainingCard(n, fut) {
   if (T.race()) head.push(esc(T.race()));
   if (T.raceDate()) { const k = daysUntil(T.raceDate()); if (k >= 0) head.push(k === 0 ? 'today!' : `${k} days`); }
   const b = blockFor(iso); if (b) head.push(esc(b.name));
+  const ph = racePhase(); if (ph === 'taper') head.push('Taper — trust the training'); else if (ph === 'week') head.push('Race week');
 
   const when = n === today ? 'Today' : fmtDate(n, { weekday: 'long' });
   let result = '';
@@ -3446,7 +3474,7 @@ function trainingCard(n, fut) {
   return `<div class="card pad train" style="--tc:${meta.c}">
     ${head.length ? `<div class="ds thead">${ico('flag')} ${head.join(' · ')}</div>` : ''}
     <div class="row-between"><div class="grow"><div class="ds">${when}</div><div class="nm big-nm">${sessTitle(s)}</div><div class="ds">${sessDetail(s)}</div></div>${logBtn}</div>
-    ${result}${lift}
+    ${result}${lift}${shoeLine()}
     <div class="tweek"><div class="tbars">${bars}</div><div class="tsum"><b>${r1(done)}</b><span>of ${r1(plan)} mi<br>this week</span></div></div>
     <div class="tbtns"><button data-a="coachShare">${ico('share')} Send week to coach</button><button data-a="pasteOpen">${ico('paste')} Paste code</button></div>
   </div>`;
@@ -3476,7 +3504,8 @@ function mealCard(n, fut) {
  */
 funTodayCards = function (n, fut) {
   const coach2 = (T.on() ? `<div class="nowide">${trainingCard(n, fut)}</div>` : '') + (T.meals() ? mealCard(n, fut) : '');
-  return `${coach2 ? `<div class="duo2">${coach2}</div>` : ''}${fut ? '' : `<div class="duo2">${questCard(n, fut)}${moodCard(n, fut)}</div>`}<div class="narrowonly">${plantCard()}</div>`;
+  const extra = (B.on() ? bodyCard(n, fut) : '') + (fut ? '' : questCard(n, fut) + moodCard(n, fut));
+  return `${raceCard(n, fut)}${coach2 ? `<div class="duo2">${coach2}</div>` : ''}${extra ? `<div class="duo2">${extra}</div>` : ''}<div class="narrowonly">${plantCard()}</div>`;
 };
 
 /** On the Duo opened sideways, the Training card moves to the left column (beside the habits). */
@@ -3561,7 +3590,7 @@ function applyCoachCode(obj) {
   const items = Array.isArray(obj) ? obj : Array.isArray(obj.items) ? obj.items : [obj], today = getTodayDayNum(), out = { run: 0, meal: 0, plan: 0, setup: 0, skip: 0 };
   for (const it of items) {
     if (!it || typeof it !== 'object') { out.skip++; continue; }
-    const n = it.d ? dayOfIso(it.d) : currentDay;
+    const n = it.d ? dayOfIso(it.d) : today;
     if (it.k === 'run' || it.k === 'meal') { if (!(n >= 1 && n <= today)) { out.skip++; continue; } }
     if (it.k === 'run') {
       if (!(+it.mi > 0)) { out.skip++; continue; }
@@ -3730,6 +3759,247 @@ document.addEventListener('keydown', e => {
   if (order[id]) { e.preventDefault(); const nx = document.getElementById(order[id]); if (nx) nx.focus(); }
   else if (id === 'mealP' || id === 'runMin') { e.preventDefault(); const r = (id === 'mealP' ? A.mealSave : A.runSave)(); render(); focusAfter(r); }
 });
+
+// ════════════════════════════════════════════════════════
+// BODY (weigh-ins), SHOES, RACE MODE, and SYNC (Health / Kitchen / Claude)
+// All optional. Off unless turned on in Settings.
+//
+// NEW STORED FIELDS (all optional, safe defaults):
+//   cfg.bodyOn                      weigh-in card on/off (default off)
+//   cfg.weightGoal  (175)           goal weight, lb
+//   cfg.weightGoalDate ('')         'YYYY-MM-DD' to reach it by (optional)
+//   cfg.shoes   [{ id, n, base, limit, off }]   base = miles already on them
+//   cfg.shoeId                      the pair new runs are logged on
+//   cfg.raceChecks { i: true }      race-week checklist ticks
+//   cfg.racePreview                 show race week early (to try it out)
+//   day.weight  (lb)   day.stepCount   day.run.shoe (shoe id)
+//
+// SYNC: every outside source hands SWEEPS a code on the clipboard:
+//   Apple Health → an iOS Shortcut copies e.g. [{"k":"steps","n":9874},{"k":"weight","lb":"191.6"}]
+//   Kitchen app  → its "Log to SWEEPS" button copies a meal code
+//   Claude       → replies with a SWEEPS:… code
+// Then the sync button (top of Today) pastes it in one tap. Home-screen apps on
+// iOS can't read each other's storage, so the clipboard is the bridge.
+// ════════════════════════════════════════════════════════
+
+const B = {
+  on:    () => !!cfg.bodyOn,
+  goal:  () => cfg.weightGoal || 175,
+  goalDate: () => cfg.weightGoalDate || '',
+  shoes: () => (Array.isArray(cfg.shoes) ? cfg.shoes : []),
+};
+/** Turn "10,234" or "191.6 lb" into a number (NaN if there's no number). */
+const numOf = v => parseFloat(String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, ''));
+const r1 = x => Math.round(x * 10) / 10;
+
+// ── Weigh-ins ──
+/** All logged weights up to day n: [{ k, w }] in day order. */
+function weightsTo(n) { const out = []; for (let k = 1; k <= n; k++) { const w = getDayChecks(k).weight; if (w > 0) out.push({ k, w }); } return out; }
+/** Average of the weights logged in days (n-6 … n). null if none. */
+function avg7(n) { const xs = []; for (let k = Math.max(1, n - 6); k <= n; k++) { const w = getDayChecks(k).weight; if (w > 0) xs.push(w); } return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; }
+
+/** Small line chart of daily weights (dots) and the 7-day average (line) over the last `span` days. */
+function weightChart(n, span, h) {
+  const pts = [], avg = [];
+  for (let k = Math.max(1, n - span + 1); k <= n; k++) { const w = getDayChecks(k).weight; if (w > 0) pts.push([k, w]); const a = avg7(k); if (a) avg.push([k, a]); }
+  if (pts.length < 2) return `<div class="ds">Log a few mornings and your trend line shows up here.</div>`;
+  const all = pts.map(p => p[1]).concat(B.goal()), lo = Math.min(...all) - 1, hi = Math.max(...all) + 1, k0 = Math.max(1, n - span + 1);
+  const X = k => ((k - k0) / Math.max(1, n - k0)) * 300, Y = w => h - 6 - ((w - lo) / (hi - lo)) * (h - 12);
+  const gy = Y(B.goal());
+  return `<svg class="wchart" viewBox="-6 0 312 ${h}" preserveAspectRatio="none" role="img" aria-label="Weight trend">
+    <line x1="0" x2="300" y1="${gy}" y2="${gy}" stroke="var(--acc)" stroke-dasharray="4 4" stroke-width="1.5"/><text x="300" y="${gy - 4}" text-anchor="end" class="wlab">${B.goal()} goal</text>
+    <polyline fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${avg.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"/>
+    ${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="var(--sub)"/>`).join('')}</svg>`;
+}
+
+/** Today's Body card: weight entry, 7-day average, weekly change, pace needed to hit the goal. */
+function bodyCard(n, fut) {
+  const d = getDayChecks(n), a = avg7(n), prev = avg7(n - 7), goal = B.goal();
+  const change = a && prev ? a - prev : null;
+  let pace = '';
+  if (a && B.goalDate()) {
+    const weeks = daysUntil(B.goalDate()) / 7, need = a - goal;
+    if (need <= 0) pace = `<span class="okc">${ico('check')} at or under ${goal}</span>`;
+    else if (weeks > 0) pace = `<span>${r1(need)} lb to go · ${r1(need / weeks)} lb/week by ${new Date(parseDate(B.goalDate())).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>`;
+  } else if (a) pace = `<span>${r1(Math.max(0, a - goal))} lb to ${goal}</span>`;
+  return `<div class="card pad body">
+    <div class="row-between"><div class="grow"><div class="ds">Body · weigh-in</div>
+      <div class="win">${fut ? '<span class="ds">—</span>' : `<input id="weightIn" type="number" inputmode="decimal" step="0.1" min="60" max="600" value="${d.weight || ''}" placeholder="Today" aria-label="Today's weight in pounds">`}<span class="ds">lb</span></div></div>
+      <div class="right"><b class="fleft">${a ? r1(a) : '—'}</b><div class="ds">7-day avg${change != null ? ` · <span class="${change <= 0 ? 'okc' : 'warnc'}">${change <= 0 ? '↓' : '↑'}${Math.abs(r1(change))}</span>` : ''}</div></div></div>
+    ${weightChart(n, 28, 70)}
+    <div class="ds">${pace}</div>
+  </div>`;
+}
+
+// ── Shoes ──
+const activeShoe = () => B.shoes().find(s => s.id === cfg.shoeId && !s.off) || B.shoes().find(s => !s.off) || null;
+/** Miles on a pair: the starting miles plus every logged run on it. */
+function shoeMiles(s) { let m = +s.base || 0; for (let k = 1; k <= getTodayDayNum(); k++) { const r = getDayChecks(k).run; if (r && r.shoe === s.id) m += r.mi || 0; } return r1(m); }
+/** One-line status for the active pair (shown on the Training card). */
+function shoeLine() {
+  const s = activeShoe(); if (!s) return '';
+  const m = shoeMiles(s), lim = s.limit || 350, warn = m >= lim - 50;
+  return `<div class="shoe${warn ? ' warn' : ''}">${ico('shoe')}<span class="grow">${esc(s.n)} · <b>${m}</b> of ${lim} mi</span>${m >= lim ? '<span>Time to replace</span>' : warn ? `<span>${r1(lim - m)} mi left</span>` : ''}</div>`;
+}
+
+// ── Race mode ──
+const RACE_LIST = ['Bib + safety pins', 'Race shoes (broken in, not new)', 'Gels for the whole race', 'Anti-chafe (Body Glide)', 'Watch + chest strap charged', 'Race breakfast tested on a long run', 'Outfit tested on a long run', 'Sunscreen + hat', 'Start-line travel + timing planned'];
+/** Days until race, or null. */
+const raceIn = () => (T.on() && T.raceDate() ? daysUntil(T.raceDate()) : null);
+/** Race phase: 'taper' (last 3 weeks), 'week' (last 7 days), 'day', or ''. */
+function racePhase() { const k = raceIn(); if (k == null || k < 0) return ''; if (k === 0) return 'day'; if (k <= 7 || cfg.racePreview) return 'week'; if (k <= 21) return 'taper'; return ''; }
+/** Race-week card: countdown, checklist, one line of perspective. Race day gets its own message. */
+function raceCard(n, fut) {
+  const ph = racePhase(); if (ph !== 'week' && ph !== 'day') return '';
+  const k = raceIn(), checks = cfg.raceChecks || {}, done = RACE_LIST.filter((_, i) => checks[i]).length;
+  if (ph === 'day') return `<div class="card pad race day"><div class="ds">${esc(T.race() || 'Race day')}</div><div class="rbig">Today.</div><p>Start slower than you want. Fuel early. Run the last 10K with everything left. You did the work.</p></div>`;
+  return `<div class="card pad race"><div class="row-between"><div class="grow"><div class="ds">${k > 7 ? 'Race week preview' : 'Race week'} · ${esc(T.race() || 'Race')}</div><div class="rbig">${k} day${k === 1 ? '' : 's'}${k > 7 ? ' <span class="ds inl">to go</span>' : ''}</div></div><div class="right"><b class="fleft">${done}/${RACE_LIST.length}</b><div class="ds">packed</div></div></div>
+    <div class="rlist">${RACE_LIST.map((t, i) => `<button data-a="raceCheck" data-i="${i}" aria-pressed="${!!checks[i]}"><span class="ck sm" style="${checks[i] ? 'background:#FFD60A;border-color:#FFD60A;color:#000' : ''}">${checks[i] ? ico('check') : ''}</span>${esc(t)}</button>`).join('')}</div>
+    <p class="ds">Sleep is the workout now. Nothing new on race day: shoes, food or gels.</p></div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// SYNC (clipboard bridge)
+// ════════════════════════════════════════════════════════
+/**
+ * Codes from Health/Kitchen may use these extra item kinds:
+ *   { k:'steps', n }      step count for the day (checks Steps when it meets the goal)
+ *   { k:'weight', lb }    the day's weight
+ * Items without a date apply to today. Returns true if anything was applied.
+ */
+function applyBodyItem(it, out) {
+  const today = getTodayDayNum(), n = it.d ? dayOfIso(it.d) : today;
+  if (!(n >= 1 && n <= today)) { out.skip++; return true; }
+  if (it.k === 'steps') {
+    const v = numOf(it.n); if (!(v >= 0)) { out.skip++; return true; }
+    const d = dayObj(n); d.stepCount = Math.round(v);
+    if (v >= (cfg.goalSteps || 10000)) d.steps = true;
+    out.steps = (out.steps || 0) + 1; return true;
+  }
+  if (it.k === 'weight') {
+    const v = numOf(it.lb != null ? it.lb : it.w); if (!(v > 60 && v < 600)) { out.skip++; return true; }
+    dayObj(n).weight = r1(v); out.weight = (out.weight || 0) + 1; return true;
+  }
+  return false;
+}
+/** Wrap applyCoachCode so the same paste handles steps and weight too. */
+const _applyCoachCode = applyCoachCode;
+applyCoachCode = function (obj) {
+  const items = Array.isArray(obj) ? obj : Array.isArray(obj.items) ? obj.items : [obj];
+  const out = { run: 0, meal: 0, plan: 0, setup: 0, skip: 0 }, rest = [];
+  for (const it of items) if (!(it && (it.k === 'steps' || it.k === 'weight') && applyBodyItem(it, out))) rest.push(it);
+  if (rest.length) { const r = _applyCoachCode(rest); for (const key in r) out[key] = (out[key] || 0) + r[key]; }
+  // Runs logged by code go on the active pair of shoes
+  const s = activeShoe(); if (s) items.forEach(it => { if (it && it.k === 'run') { const n = it.d ? dayOfIso(it.d) : getTodayDayNum(); const r = getDayChecks(n).run; if (r && !r.shoe) r.shoe = s.id; } });
+  return out;
+};
+/** Summary text for a toast. */
+function codeSummary(r) {
+  return [r.run && `${r.run} run${r.run > 1 ? 's' : ''}`, r.meal && `${r.meal} meal${r.meal > 1 ? 's' : ''}`, r.steps && 'steps', r.weight && 'weight', r.plan && `${r.plan} plan day${r.plan > 1 ? 's' : ''}`, r.setup && 'training setup'].filter(Boolean);
+}
+
+/** Health sync how-to (an iOS Shortcut that copies today's steps and weight). */
+function healthSheet() {
+  return `<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Apple Health sync</h2>
+    <p>An iOS Shortcut copies today’s steps and weight; the sync button pastes them in. Nothing leaves your phone.</p>
+    <ol class="steps">
+      <li>Shortcuts app → <b>+</b> → name it <b>SWEEPS sync</b>.</li>
+      <li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>.</li>
+      <li>Add <b>Calculate Statistics</b>: <b>Sum</b> of Health Samples.</li>
+      <li>Add <b>Find Health Samples</b>: Type <b>Weight</b>, Start Date <b>is today</b>, Limit <b>1</b>.</li>
+      <li>Add <b>Text</b> and type:<code>[{"k":"steps","n":"<i>Statistics</i>"},{"k":"weight","lb":"<i>Health Samples</i>"}]</code>tapping the variables in where they’re in italics.</li>
+      <li>Add <b>Copy to Clipboard</b>, then <b>Open App</b> → SWEEPS (or just open it yourself).</li>
+    </ol>
+    <p class="ds">In SWEEPS, tap the sync button at the top of Today. Steps checks itself off when you hit ${(cfg.goalSteps || 10000).toLocaleString()}.</p>
+    <button class="big" data-a="closeSheet">Got it</button></div></div>`;
+}
+/** Add/edit a pair of shoes. */
+function shoeSheet() {
+  return `<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Add shoes</h2>
+    <label class="lbl" for="shoeN">Name</label><input id="shoeN" class="tin" type="text" maxlength="30" placeholder="ASICS GT-2000">
+    <div class="tgrid two"><div><label class="lbl" for="shoeBase">Miles already on them</label><input id="shoeBase" class="tin" type="number" inputmode="decimal" min="0" placeholder="0"></div><div><label class="lbl" for="shoeLim">Replace at (mi)</label><input id="shoeLim" class="tin" type="number" inputmode="numeric" min="50" placeholder="350"></div></div>
+    ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+    <button class="big" data-a="shoeSave">Add shoes</button><button class="ghost" data-a="closeSheet">Cancel</button></div></div>`;
+}
+
+// ── Stats + Settings pieces ──
+function bodyStats() {
+  let out = '';
+  if (B.on()) {
+    const today = getTodayDayNum(), ws = weightsTo(today), a = avg7(today), first = ws.length ? ws[0].w : null;
+    out += `<div class="sec">Body</div><div class="card pad">${weightChart(today, 56, 120)}
+      <div class="tiles in"><div class="tile"><b>${a ? r1(a) : '—'}</b><span>7-day avg (lb)</span></div><div class="tile"><b style="color:${a && first && a <= first ? '#30D158' : 'var(--ink)'}">${a && first ? (a <= first ? '−' : '+') + Math.abs(r1(a - first)) : '—'}</b><span>since first weigh-in</span></div><div class="tile"><b>${ws.length}</b><span>weigh-ins</span></div></div></div>`;
+  }
+  if (T.on() && B.shoes().length) {
+    out += `<div class="sec">Shoes</div><div class="card pad">${B.shoes().map(s => { const m = shoeMiles(s), lim = s.limit || 350; return `<div class="row-between"><span class="grow">${esc(s.n)}${s.off ? ' <span class="ds inl">· retired</span>' : ''}</span><span class="ds">${m} / ${lim} mi</span></div><div class="wbar"><i style="width:${Math.min(100, m / lim * 100)}%;background:${m >= lim - 50 ? '#FF9F0A' : '#AC8E68'}"></i></div>`; }).join('')}</div>`;
+  }
+  return out;
+}
+function bodySettings() {
+  const sw = (a, on, title, sub) => `<button class="set wide" data-a="${a}" role="switch" aria-checked="${on}"><span class="grow">${title}<span class="ds block">${sub}</span></span><span class="swui${on ? ' on' : ''}"><i></i></span></button>`;
+  let h = sw('bodyToggle', B.on(), 'Weigh-ins', 'Daily weight, 7-day average and your trend');
+  if (B.on()) h += `<div class="set">${stepper('Goal weight (lb)', 'weightGoal', B.goal(), 1)}</div><div class="set"><label for="f-wdate">Goal date</label><div class="grow"></div><input id="f-wdate" type="date" class="date" value="${esc(B.goalDate())}" data-f="weightGoalDate"></div>`;
+  if (T.on()) {
+    h += B.shoes().map(s => `<div class="set"><button class="shoepick" data-a="shoePick" data-id="${s.id}" aria-pressed="${activeShoe() && activeShoe().id === s.id}"><span class="radio${activeShoe() && activeShoe().id === s.id ? ' on' : ''}"></span><span class="grow">${esc(s.n)}<span class="ds block">${shoeMiles(s)} of ${s.limit || 350} mi${s.off ? ' · retired' : ''}</span></span></button><button class="x" data-a="shoeRetire" data-id="${s.id}" aria-label="${s.off ? 'Bring back' : 'Retire'} ${esc(s.n)}">${s.off ? ico('plus') : ico('x')}</button></div>`).join('')
+      + `<button class="set wide acc" data-a="shoeOpen">${ico('plus')}<span class="grow">Add shoes</span></button>`
+      + sw('racePreview', !!cfg.racePreview, 'Preview race week', 'See the race-week card now');
+  }
+  h += `<button class="set wide acc" data-a="healthOpen">${ico('paste')}<span class="grow">Set up Apple Health sync<span class="ds block">Steps + weight through an iOS Shortcut</span></span></button>`;
+  return `<div class="sgrp"><div class="sec">Body, shoes & sync · optional</div><div class="card">${h}</div></div>`;
+}
+
+// ── Actions ──
+Object.assign(ICONS, { shoe: 'M3 16h18v3H3zM3 16l1-8 5 2 3 4 9 2', sync: 'M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4' });
+Object.assign(A, {
+  bodyToggle: () => { cfg.bodyOn = !B.on(); saveStore(); },
+  racePreview: () => { cfg.racePreview = !cfg.racePreview; saveStore(); },
+  raceCheck: e => { const c = { ...(cfg.raceChecks || {}) }, i = +e.dataset.i; if (c[i]) delete c[i]; else { c[i] = true; sfx('pop'); } cfg.raceChecks = c; saveStore(); },
+  healthOpen: () => { ui.sheet = 'health'; },
+  shoeOpen: () => { ui.sheet = 'shoe'; ui.err = ''; return 'focusShoe'; },
+  shoeSave: () => {
+    const g = id => (document.getElementById(id) || {}).value || '', n = g('shoeN').trim();
+    if (!n) { ui.err = 'Give them a name'; return 'focusShoe'; }
+    const id = 's' + Date.now().toString(36), list = B.shoes().concat({ id, n: n.slice(0, 30), base: Math.max(0, numOf(g('shoeBase')) || 0), limit: Math.max(50, numOf(g('shoeLim')) || 350) });
+    cfg.shoes = list; cfg.shoeId = id; ui.sheet = null; ui.err = ''; saveStore(); toast(`${n} added — new runs go on them`);
+  },
+  shoePick: e => { cfg.shoeId = e.dataset.id; cfg.shoes = B.shoes().map(s => s.id === e.dataset.id ? { ...s, off: false } : s); saveStore(); },
+  shoeRetire: e => { cfg.shoes = B.shoes().map(s => s.id === e.dataset.id ? { ...s, off: !s.off } : s); saveStore(); },
+  /** One tap: read the clipboard and apply it if it's a code; otherwise open the paste box. */
+  syncNow: () => {
+    const open = () => { ui.sheet = 'paste'; ui.err = ''; render(); focusAfter('focusPaste'); };
+    if (!(navigator.clipboard && navigator.clipboard.readText)) { open(); return 'keep'; }
+    navigator.clipboard.readText().then(t => {
+      let obj; try { obj = decodeCoachCode(t); } catch (e) { open(); return; }
+      const was = isDayFullyDone(getTodayDayNum()), r = applyCoachCode(obj), msg = codeSummary(r);
+      if (!msg.length) { open(); return; }
+      sfx('pop'); toast(`Synced ${msg.join(', ')}`); afterDayChange(was);
+    }).catch(open);
+    return 'keep';
+  }
+});
+/** The paste box's own button uses the same summary (so steps/weight show up in the toast). */
+A.pasteGo = () => {
+  const raw = (document.getElementById('pasteIn') || {}).value || '';
+  let obj; try { obj = decodeCoachCode(raw); } catch (e) { ui.err = 'That code didn’t read. Copy the whole thing, starting with SWEEPS: or ['; return 'focusPaste'; }
+  const was = isDayFullyDone(getTodayDayNum()), r = applyCoachCode(obj), msg = codeSummary(r);
+  if (!msg.length) { ui.err = r.skip ? 'Nothing in that code fits a day you can log yet.' : 'That code was empty.'; return 'focusPaste'; }
+  ui.sheet = null; ui.err = ''; sfx('pop'); toast(`Added ${msg.join(', ')}${r.skip ? ` · skipped ${r.skip}` : ''}`); afterDayChange(was);
+};
+
+/** Saving a run by hand puts it on the active shoes. */
+const _runSave = A.runSave;
+A.runSave = function () { const r = _runSave(); const run = getDayChecks(currentDay).run, s = activeShoe(); if (run && s && !run.shoe && !r) { run.shoe = s.id; saveStore(); } return r; };
+
+/** Weight saves when the field loses focus (or Enter). */
+document.addEventListener('change', e => {
+  if (e.target.id !== 'weightIn') return;
+  const v = numOf(e.target.value), d = dayObj(currentDay);
+  if (v > 60 && v < 600) { d.weight = r1(v); sfx('pop'); } else if (!e.target.value) delete d.weight; else { toast('That weight looks off'); return; }
+  saveStore(); render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'weightIn') { e.preventDefault(); e.target.blur(); } });
+const _focusAfter2 = focusAfter;
+focusAfter = function (r) { _focusAfter2(r); if (r === 'focusShoe') { const i = document.getElementById('shoeN'); if (i) i.focus(); } };
 
 // ════════════════════════════════════════════════════════
 // SETUP FLOW
